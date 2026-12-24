@@ -1,0 +1,81 @@
+# What makes a mascot good
+
+Learned the slow way: most of the first versions were sent back.
+
+## One of everything
+
+One shape, one colour, one thing. People remember "the strawberry with the chef's hat". They do not remember a creature
+with three features and a scarf. When you want to add something, first try to take something off.
+
+Start from what the product does for somebody, not from an animal. "Developers explain their bugs to a rubber duck, so
+it is a duck, and it has a magnifying glass" is a mascot. "A cute fox" is clip art.
+
+Give it a name and one trait of character. The trait decides the pose, the eyes and later how it moves: proud, sleepy,
+loud, shy, too helpful.
+
+## Proportions that work
+
+A body is 2 units wide.
+
+| | |
+| --- | --- |
+| Height | 2.2 to 3.2. A lump is wider than it is high, a creature a little higher |
+| Head | half of the whole thing, or all of it |
+| Eyes | a little over the middle: 55 to 65 % of the way up, 72 % at most, `apart` 0.45 to 0.6. Higher and wider apart looks like an insect |
+| Mouth | close under the eyes and small, unless a big mouth is the point |
+| Arms | short and plump: at most 0.9 from the shoulder to the hand, a radius of 0.23 to 0.3, the same all along, plush hands or none. Long thin arms look like sticks, and raised hands stay below the top of the head |
+| Feet | big, close together, flat on the ground |
+| Hat | as wide as the head (`wear()` measures it), a little crooked (`lean` 4 to 8), never down to the eyes |
+
+## One skin
+
+Arms, legs, ears and tail grow out of the body. The fur runs on from the belly to the hand without a line, as on a plush
+toy that was sewn from one piece. Two shapes that touch, each with its own outline, look like a stick man with parts
+glued on, however good the fur is. That is what `m.limb()` is for; `join()` with a wide `soft` does the same for a part
+that never moves.
+
+## Eyes
+
+They are what people look at. Always in the round, dark, wet, with light in them. Never flat shapes laid on the face, and
+no stars or sparkles as pupils: that reads as a machine made it.
+
+- `bead` for lumps and for whoever is inside a costume. `glow` puts a colour in the lower half; take one that is far from
+  the face colour (cyan on blue, orange on yellow).
+- `goggle` for monsters: a white ball and an iris that is the opposite of the fur.
+
+## Fur
+
+- The tip is much lighter than the root; that is what makes it look soft. Without a tip the library makes one.
+- 0.08 to 0.12 long for lumps and costumes, 0.13 to 0.2 for monsters. Longer hides the shape, and turns to mush small.
+- White fur needs a tinted lower half (`low`), or it has no form. Black fur has no form at all: take a dark blue.
+
+## Colour
+
+- Decide it on the page where it will live. It has to stand off the background in the light theme and in the dark one.
+- Body, one accent for the thing it has, and white. The accent is across the colour wheel: teal and coral, blue and
+  yellow, red and green.
+- Several mascots for one product each get their own colour and their own silhouette, and share the eyes, the light and
+  the length of the fur. That is what makes them a family.
+- A round brown lump is always seen as something else. Give it another shape or colour.
+
+## Costumes
+
+- The opening is a wide oval in the middle of the head, with a thick, lighter edge of fur round it.
+- Who is inside is smooth and in a colour that the suit does not have.
+- The suit has something of its own that says what it is: a beak over the opening, horns, ears, small eyes.
+
+## It has to be yours
+
+Never copy somebody's character, also not "in the style of" one, or with the colours changed. When the person sends a
+picture they like, take the kind of thing from it (round, short arms, a costume, a big mouth) and build that from the
+product up. Say so if they ask for the character itself, and offer the original one.
+
+Before you show a design, ask whom it reminds you of. Some traits belong together in people's heads: a round green one
+with one eye; a tall blue one with purple spots and horns; a yellow capsule with goggles; a red one with an orange nose;
+a grey one with a white belly and pointed ears; pink and white bears on a colour that smells of fruit. Change the shape,
+the colour and the thing it has until the answer is nobody.
+
+## Showing it
+
+Three directions as quick drafts, whole, side by side, each on a colour that fits it. Ask which one, and what is off
+about it. After that change only what was said: if somebody likes the body and not the hands, the body stays.

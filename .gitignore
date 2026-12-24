@@ -1,0 +1,8 @@
+# renders, and the folder that Blender goes into
+out/
+.mascot-env/
+
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store

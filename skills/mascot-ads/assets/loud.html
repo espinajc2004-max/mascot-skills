@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <!-- One word, over and over, and the mascot in the middle of it: whatever it covers can still be read next to it.
+       Slots: mascot, headline (one or two short words), line, brand. Variables: color, ink, quiet (the other rows),
+       bar and bartext (the strip at the bottom), display (the font, a heavy one), weight. -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Loud</title>
+    <style>
+      :root {
+        --color: #ffc93c;
+        --ink: #2a1140;
+        --quiet: #f4a81d;
+        --bar: #2a1140;
+        --bartext: #ffffff;
+        --display: system-ui;
+        --m: 6.4vmin;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      [hidden] { display: none !important; }
+      body { height: 100vh; overflow: hidden; position: relative; background: var(--color); color: var(--ink); font: 500 3.7vmin/1.35 system-ui, sans-serif; }
+      .rows { position: absolute; inset: 0 0 17vmin; overflow: hidden; display: flex; flex-direction: column; justify-content: center; font: var(--weight, 900) 10vmin/0.86 var(--display), sans-serif; letter-spacing: -0.045em; white-space: nowrap; }
+      .rows > * { padding-left: calc(var(--m) * 0.7); font: inherit; }
+      .rows > :not(h1) { color: var(--quiet); }
+      .mascot { position: absolute; left: 50%; bottom: 14.6vmin; translate: -50%; width: 90vw; height: 64vh; object-fit: contain; object-position: bottom; z-index: 1; }
+      .bar { position: absolute; inset: auto 0 0; height: 17vmin; display: flex; align-items: center; justify-content: space-between; gap: 5vmin; padding: 0 var(--m); background: var(--bar); color: var(--bartext); }
+      .brand { font: var(--weight, 900) 5vmin/1 var(--display), sans-serif; }
+      .line { text-wrap: balance; }
+
+      @media (max-aspect-ratio: 0.62) {
+        /* The top and the bottom of a story belong to the app that shows it: no words there. */
+        .rows { inset-block: 0 30vh; }
+        .bar { height: 30vh; align-items: flex-start; padding: 5vmin 7.5vmin; font-size: 4.6vmin; }
+        .mascot { bottom: 28.4vh; height: 46vh; width: 98vw; }
+      }
+      @media (min-aspect-ratio: 1.1) {
+        .mascot { left: auto; right: 2vw; translate: 0; width: 50vw; height: 82vh; }
+        .bar { font-size: 4.6vmin; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rows"><h1 data-slot="headline">Louder.</h1></div>
+    <img class="mascot" data-slot="mascot" alt="" />
+    <div class="bar"><p class="line" data-slot="line"></p><p class="brand" data-slot="brand">Tugtog</p></div>
+    <script>
+      // As wide as the page, and as many rows of it as there is room for; the third one is the one to read.
+      addEventListener("load", async () => {
+        await document.fonts.ready;
+        const rows = document.querySelector(".rows");
+        const h = rows.querySelector("h1");
+        const size = parseFloat(getComputedStyle(h).fontSize);
+        const range = document.createRange();
+        range.selectNodeContents(h);
+        rows.style.fontSize = `${(size * innerWidth * (innerWidth > innerHeight * 1.1 ? 0.5 : 0.91)) / range.getBoundingClientRect().width}px`;
+        const n = Math.ceil(rows.clientHeight / h.offsetHeight) + 1;
+        for (let i = 1; i < n; i++) {
+          const p = document.createElement("p");
+          p.textContent = h.textContent;
+          p.ariaHidden = "true";
+          rows.append(p);
+        }
+        // The dark one is the first that can be read whole; in a story, the first below what the app puts there.
+        const top = innerHeight * (innerHeight > innerWidth * 1.6 ? 0.135 : 0.02);
+        const first = [...rows.children].find((r) => r.getBoundingClientRect().top >= top);
+        if (first && first !== h) first.after(h);
+      });
+    </script>
+  </body>
+</html>

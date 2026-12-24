@@ -1,0 +1,12 @@
+{
+  "name": "mascot-skills",
+  "interface": { "displayName": "Mascot skills" },
+  "plugins": [
+    {
+      "name": "mascot-skills",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    }
+  ]
+}

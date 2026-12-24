@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <!-- To look at a rig: serve the project and open demo.html?rig=/mascots/duck.json -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A mascot</title>
+    <style>
+      :root { color-scheme: light dark; font: 500 15px/1.4 system-ui, sans-serif; background: light-dark(#f3efe8, #16161d); }
+      body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: 1fr auto; justify-items: center; }
+      mascot-puppet { width: min(74vw, 440px); align-self: center; cursor: pointer; }
+      nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 20px; max-width: 700px; }
+      button { font: inherit; padding: 8px 14px; border: 0; border-radius: 99px; background: light-dark(#fff, #2a2a35); color: inherit; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { MascotPuppet } from "./mascot-puppet.js";
+      const m = document.createElement("mascot-puppet");
+      m.setAttribute("src", new URLSearchParams(location.search).get("rig") ?? "/mascots/mascot.json");
+      m.setAttribute("enter", "drop");
+      m.onclick = () => m.play("jump");
+      const nav = document.createElement("nav");
+      const button = (text, fn) => nav.append(Object.assign(document.createElement("button"), { textContent: text, onclick: fn }));
+      m.addEventListener("mascot-ready", () => {
+        for (const act of Object.keys(MascotPuppet.acts)) if (m.can(act)) button(act, () => m.play(act));
+        for (const mood of Object.keys(m._pieces.left?.moods ?? {})) button(`mood ${mood}`, () => (m.mood = mood));
+        button("talk", () => m.talk(2000));
+        button("light or dark", () => (document.documentElement.style.colorScheme = getComputedStyle(document.documentElement).colorScheme === "dark" ? "light" : "dark"));
+      }, { once: true });
+      document.body.append(m, nav);
+    </script>
+  </body>
+</html>

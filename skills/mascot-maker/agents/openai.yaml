@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mascot maker"
+  short_description: "Design and render original 3D mascots with real fur"
+  brand_color: "#7b45f5"
+  default_prompt: "Design three mascots for this product and show them to me side by side."

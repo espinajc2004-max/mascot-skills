@@ -1,0 +1,16 @@
+{
+  "name": "mascot-skills",
+  "description": "Skills that design, render and animate original 3D mascots",
+  "owner": {
+    "name": "John Carlo Espina",
+    "url": "https://www.jcportfolio.dev/"
+  },
+  "plugins": [
+    {
+      "name": "mascot-skills",
+      "source": "./",
+      "description": "Design, render and animate original 3D mascots with real fur, for apps, websites and ads.",
+      "category": "design"
+    }
+  ]
+}

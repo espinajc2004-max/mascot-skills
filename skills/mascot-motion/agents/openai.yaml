@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mascot motion"
+  short_description: "Make a mascot wave, look, dance and react on a page"
+  brand_color: "#7b45f5"
+  default_prompt: "Put our mascot on this page. It waves when somebody arrives and jumps when a form is sent."
