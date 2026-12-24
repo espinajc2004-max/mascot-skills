@@ -2,7 +2,7 @@
 
 > A mascot for our bug tracker. Developers explain their bugs to a rubber duck, so: a duck. Smart, calm, on your side.
 
-Made with [this recipe](../../skills/mascot-maker/recipes/itik.py). It is a costume: fur outside, somebody smooth inside.
+Made by Claude Opus 5.6, with [this recipe](../../skills/mascot-maker/recipes/itik.py). It is a costume: fur outside, somebody smooth inside.
 
 <p>
   <img src="film.webp" width="49%" alt="Itik, somebody small in a furry duck suit, with a magnifying glass, waves" />

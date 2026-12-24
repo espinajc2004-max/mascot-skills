@@ -1,6 +1,6 @@
 # jcportfolio.dev
 
-JC, a carabao costume with somebody smaller inside, runs [this portfolio](https://www.jcportfolio.dev/). Open it to see him move.
+JC, a carabao costume with somebody smaller inside, runs [this portfolio](https://www.jcportfolio.dev/). Open it to see him move. Claude Opus 5.6 made him and all the others on the site.
 
 <p align="center">
   <img src="jc.webp" width="480" alt="JC from head to toe, waving: a blue furry carabao suit with horns, and a violet face that laughs in its opening" />

@@ -1,6 +1,6 @@
 # Any body you can think of
 
-Twelve mascots, and the brief each of them was made from. The recipe is what your AI starts from when you ask for something like it.
+Twelve mascots by Claude Opus 5.6, and the brief each of them was made from. The recipe is what your AI starts from when you ask for something like it.
 
 | | | |
 | --- | --- | --- |

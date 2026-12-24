@@ -1,0 +1,36 @@
+# Who made these mascots
+
+An AI made every one of them. They are sorted by the model that did it, so that you can see what to expect from yours.
+
+## <picture><img src="../docs/apps/claude-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; Claude Opus 5.6
+
+JC came first, for [jcportfolio.dev](https://www.jcportfolio.dev/), and the skills were written from him. The others were made with the skills.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="jcportfolio"><img src="jcportfolio/jc.webp" width="190" alt="JC, a blue furry carabao suit with somebody violet inside, waves" /></a><br /><b>JC</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/mais.webp" width="190" alt="Kalaro, a small orange toy in a corn suit, jumps" /></a><br /><b>Kalaro, in corn</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/pating.webp" width="190" alt="The same toy in a shark suit, running" /></a><br /><b>Kalaro, in a shark</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/kaktus.webp" width="190" alt="The same toy in a cactus suit" /></a><br /><b>Kalaro, in a cactus</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/multo.webp" width="190" alt="A furry ghost with a glowing light bulb" /></a><br /><b>Multo</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/ulap.webp" width="190" alt="A furry cloud under an umbrella" /></a><br /><b>Ulap</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/siga.webp" width="190" alt="A furry flame with dark glasses" /></a><br /><b>Siga</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/telebot.webp" width="190" alt="A small television with arms and legs" /></a><br /><b>Telebot</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/kahon.webp" width="190" alt="An open parcel with blue shoes, running" /></a><br /><b>Kahon</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/halo.webp" width="190" alt="A glass of halo-halo with a face" /></a><br /><b>Halo</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/pugita.webp" width="190" alt="A pink octopus with a headset" /></a><br /><b>Pugita</b></td>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/ipon.webp" width="190" alt="A furry turtle with a coin in its shell" /></a><br /><b>Ipon</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="kinds"><img src="kinds/balyena.webp" width="190" alt="A furry whale in a hard hat" /></a><br /><b>Balyena</b></td>
+    <td align="center" width="25%"><a href="presa"><img src="presa/film.webp" width="190" alt="A furry strawberry lifts her chef's hat" /></a><br /><b>Presa</b></td>
+    <td align="center" width="25%"><a href="itik"><img src="itik/film.webp" width="190" alt="Somebody small in a furry duck suit waves" /></a><br /><b>Itik</b></td>
+    <td align="center" width="25%"><a href="tugtog"><img src="tugtog/film.webp" width="190" alt="A teal monster with headphones dances" /></a><br /><b>Tugtog</b></td>
+  </tr>
+</table>
+
+JC is only here to look at: he is not part of the MIT license of this repository.

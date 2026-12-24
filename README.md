@@ -45,6 +45,8 @@ This is JC. He came first: he lives at [jcportfolio.dev](https://www.jcportfolio
 
 With feet or without. Furry, smooth or made of glass. Two arms or eight. Each of these twelve is a short recipe in this repository, so your AI starts from the one that is nearest and makes it yours. [See them up close](examples/kinds)
 
+These twelve were made by Claude Opus 5.6. [See which AI made which mascot](examples)
+
 ## Things, not only characters
 
 <picture>

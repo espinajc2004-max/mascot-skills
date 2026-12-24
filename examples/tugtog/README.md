@@ -2,7 +2,7 @@
 
 > A mascot for a music app for teenagers. Loud, warm, a bit silly. It has to dance.
 
-Made with [this recipe](../../skills/mascot-maker/recipes/tugtog.py). It is a creature: arms, feet, horns and a big mouth.
+Made by Claude Opus 5.6, with [this recipe](../../skills/mascot-maker/recipes/tugtog.py). It is a creature: arms, feet, horns and a big mouth.
 
 <p>
   <img src="film.webp" width="49%" alt="Tugtog, a teal monster with horns and headphones, dances" />

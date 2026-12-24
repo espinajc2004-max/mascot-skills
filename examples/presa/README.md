@@ -2,7 +2,7 @@
 
 > A mascot for a small bakery. Sweet, a little proud of its bread, and easy to spot on a paper bag.
 
-Made with [this recipe](../../skills/mascot-maker/recipes/presa.py). It is a lump: one shape, one colour, one hat.
+Made by Claude Opus 5.6, with [this recipe](../../skills/mascot-maker/recipes/presa.py). It is a lump: one shape, one colour, one hat.
 
 <p>
   <img src="film.webp" width="49%" alt="Presa, a furry strawberry with a chef's hat, lifts her chef's hat" />
