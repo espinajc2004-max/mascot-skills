@@ -395,7 +395,12 @@ class Mascot:
             P, N, L, root, tip, lift = P[ok], N[ok], (L * k)[ok], root[ok], tip[ok], lift[ok]
         L *= rng.uniform(0.72, 1.12, len(P))
         comb = np.asarray(j["comb"], float)
-        D = F.lean(P, N, comb, j["mess"], j["tuft"], j["seed"] + 2)
+        mess = j["mess"]
+        if hood:
+            # Tidy along the opening: a tuft that leans to the side there would lie across it.
+            e = ((P[:, 0] - hood["x"]) / hood["rx"]) ** 2 + ((P[:, 2] - hood["z"]) / hood["rz"]) ** 2
+            mess = mess * np.where((e < 1.5) & (P[:, 1] < hood["y"] + 0.6), 0.45, 1)[:, None]
+        D = F.lean(P, N, comb, mess, j["tuft"], j["seed"] + 2)
         # In a puppet a hat can come off, so only what is in the same part is in the way.
         hard = [o for o in bpy.context.scene.objects if o.get("hard") and o.type == "MESH" and (not self.taken_apart or (o["part"] == j["part"] and not o["face"]))]
         if hard:
