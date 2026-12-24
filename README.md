@@ -103,7 +103,7 @@ codex plugin add mascot-skills@mascot-skills
 
 ### The Claude app and ChatGPT
 
-Download the three files: [mascot-maker.zip](https://github.com/espinajc2004-max/mascot-skills/releases/latest/download/mascot-maker.zip), [mascot-motion.zip](https://github.com/espinajc2004-max/mascot-skills/releases/latest/download/mascot-motion.zip) and [mascot-ads.zip](https://github.com/espinajc2004-max/mascot-skills/releases/latest/download/mascot-ads.zip). Then upload them one by one:
+Download the three files: [mascot-maker.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-maker.zip), [mascot-motion.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-motion.zip) and [mascot-ads.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-ads.zip). Then upload them one by one:
 
 - **Claude**: open [claude.ai/plugins](https://claude.ai/plugins), choose Add, then Upload plugin. Code execution has to be on. [Help from Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - **ChatGPT**: open Skills, choose Create, then Upload from your computer. This is for Business, Enterprise, Healthcare and Edu plans. [Help from OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
