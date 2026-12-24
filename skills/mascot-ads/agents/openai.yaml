@@ -1,5 +1,5 @@
 interface:
   display_name: "Mascot ads"
-  short_description: "Turn a mascot into ads, stories, stickers and films"
+  short_description: "Make mascot posters, galleries, stickers and short films"
   brand_color: "#7b45f5"
-  default_prompt: "Make a launch ad with our mascot as a feed post, a story and a web banner."
+  default_prompt: "Use $mascot-ads to create a short looping mascot video and an animated preview for my README."

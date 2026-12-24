@@ -1,5 +1,5 @@
 interface:
   display_name: "Mascot motion"
-  short_description: "Make a mascot wave, look, dance and react on a page"
+  short_description: "Bring a mascot to life with accessible web interactions"
   brand_color: "#7b45f5"
-  default_prompt: "Put our mascot on this page. It waves when somebody arrives and jumps when a form is sent."
+  default_prompt: "Use $mascot-motion to make my mascot wave on arrival and cheer when a form succeeds."

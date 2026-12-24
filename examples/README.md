@@ -1,6 +1,6 @@
-# Who made these mascots
+# Mascot showcases
 
-An AI made every one of them. They are sorted by the model that did it, so that you can see what to expect from yours.
+Explore the [Claude Opus 5.6 collection](kinds) and the [ChatGPT 6.3 Astra collection](mascot-gpt). Each uses different briefs. The galleries show creative examples, with no model ranking.
 
 ## <picture><img src="../docs/apps/claude-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; Claude Opus 5.6
 
@@ -34,3 +34,15 @@ JC came first, for [jcportfolio.dev](https://www.jcportfolio.dev/), and the skil
 </table>
 
 JC is only here to look at: he is not part of the MIT license of this repository.
+
+## <picture><img src="../docs/apps/chatgpt-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; ChatGPT 6.3 Astra
+
+The Astra showcase was built in Codex using the same five skills and Blender Cycles.
+
+<p>
+  <a href="mascot-gpt#sindi"><img src="mascot-gpt/motion/sindi.webp" width="32%" alt="Sindi, a firefly courier, waving" /></a>
+  <a href="mascot-gpt#buko"><img src="mascot-gpt/motion/buko.webp" width="32%" alt="Buko in a furry T-rex suit" /></a>
+  <a href="mascot-gpt#pip"><img src="mascot-gpt/motion/pip.webp" width="32%" alt="Pip, a knight in blue armor, jumping" /></a>
+</p>
+
+[Sindi](mascot-gpt#sindi) · [Buko](mascot-gpt#buko) · [Pip](mascot-gpt#pip) · [30 objects and 12 hats](mascot-gpt#props-and-hats) · [Icons](mascot-gpt#app-icons-and-favicons)

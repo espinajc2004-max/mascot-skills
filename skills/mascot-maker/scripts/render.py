@@ -34,6 +34,7 @@ def arguments():
     a.add_argument("--turn", type=float, default=0, help="walk round it: degrees to its left (-25 is a nice three-quarter view)")
     a.add_argument("--up", type=float, default=10, help="how high the camera is, in degrees")
     a.add_argument("--ground", action="store_true", help="with a soft shadow under it, for posters and cards")
+    a.add_argument("--blend", action="store_true", help="also save the editable pose, camera and lights beside each still")
     a.add_argument("--taken-apart", action="store_true", help="every part and every mood of the face on its own, for publish.py")
     a.add_argument("--gpu", action="store_true", help="use the graphics card")
     argv = sys.argv[1:]
@@ -54,6 +55,8 @@ def recipe(path):
 
 def main():
     o = arguments()
+    if o.blend and o.taken_apart:
+        sys.exit("Use --blend for a complete still pose. Run --taken-apart separately for the web puppet.")
     try:
         import bpy  # noqa: F401
         import numpy as np
@@ -63,7 +66,8 @@ def main():
     from mascot.studio import Studio, camera_at
 
     stem, r = recipe(o.recipe)
-    name, out = o.name or stem, pathlib.Path(o.out)
+    # Blender on Windows can resolve relative paths against the drive root.
+    name, out = o.name or stem, pathlib.Path(o.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     size = o.size or (480 if o.draft else 1600 if o.final else 900)
     samples = o.samples or (8 if o.draft else 22 if o.final else 14)
@@ -119,6 +123,12 @@ def main():
                     near = m.where(f.on.at(f.x, (f.z + f.mouth_z) / 2 + 0.04)[0])
                     info["near"] = [*s.spot(near), round((f.apart / 2 + 0.36 * f.size) * 1.5 * px, 1)]
                 file.with_suffix(".json").write_text(json.dumps(info), encoding="utf-8")
+                if o.blend:
+                    # Save a copy without making it the active file for subsequent renders.
+                    scene_file = file.with_suffix(".blend")
+                    s.sc.render.filepath = "//" + file.name
+                    bpy.ops.wm.save_as_mainfile(filepath=str(scene_file), copy=True, compress=True)
+                    print(scene_file, flush=True)
             print(f"{file}  {s.size[0]} x {s.size[1]}  {m.hairs // 1000}k hairs, {built:.0f} s to build, {time.time() - t - built:.0f} s to render", flush=True)
             t = time.time()
 

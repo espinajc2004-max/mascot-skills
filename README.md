@@ -25,6 +25,13 @@
 
 <br />
 
+<p align="center">
+  <a href="#install">Install</a> &nbsp; · &nbsp;
+  <a href="examples">Browse examples</a> &nbsp; · &nbsp;
+  <a href="skills/mascot-maker/references/hands.md">Hands and grips</a> &nbsp; · &nbsp;
+  <a href="#what-is-inside">All five skills</a>
+</p>
+
 ## Say who you need
 
 <picture>
@@ -45,7 +52,27 @@ This is JC. He came first: he lives at [jcportfolio.dev](https://www.jcportfolio
 
 With feet or without. Furry, smooth or made of glass. Two arms or eight. Each of these twelve is a short recipe in this repository, so your AI starts from the one that is nearest and makes it yours. [See them up close](examples/kinds)
 
-These twelve were made by Claude Opus 5.6. [See which AI made which mascot](examples)
+**Claude Opus 5.6** made these twelve characters. [See the Claude gallery](examples/kinds)
+
+## ChatGPT 6.3 Astra
+
+<a href="examples/mascot-gpt"><img src="examples/mascot-gpt/trio.webp" width="100%" alt="Sindi carries a letter, Buko peeks out of a dinosaur suit, and Pip reaches out in blue armor" /></a>
+
+Three briefs from the Astra showcase, rendered in Blender with Codex. Sindi started with a job, delivering the last letter of the night. Buko started with a costume. Pip started with a knight reference.
+
+<p align="center">
+  <img src="examples/mascot-gpt/motion/sindi.webp" width="32%" alt="Sindi waves and cheers" />
+  <img src="examples/mascot-gpt/motion/buko.webp" width="32%" alt="Buko laughs while the eyes of the dinosaur hood stay open" />
+  <img src="examples/mascot-gpt/motion/pip.webp" width="32%" alt="Pip waves and jumps" />
+</p>
+
+[See all three recipes, videos and icons](examples/mascot-gpt) · [Browse both showcases](examples)
+
+## Hands that hold on
+
+<img src="examples/mascot-gpt/hands.webp" width="100%" alt="Pip grips the edges of a 404 sign from the front and side, then wraps one glove around a trophy stem" />
+
+For a sign, the palms sit behind the board and the fingertips curl around the edges. For a trophy, the thumb meets the fingers on the other side of the stem. [How to pose the hands](skills/mascot-maker/references/hands.md) · [Try the recipe](skills/mascot-maker/recipes/pip.py)
 
 ## Things, not only characters
 
@@ -258,15 +285,19 @@ Put it on the login page. It should look away while somebody types a password.
 We launch on Friday. Make a feed post, a story and a web banner with it.
 ```
 
-You see quick sketches first, whole characters side by side. You pick one, say what is off, and only then it makes the big, clean pictures.
+Ask for different characters to explore shapes, or for several poses to keep one character recognizable. If you already know what you want, describe the final files too.
+
+```text
+Make one small mascot in a dinosaur costume. Show it peeking out, roaring and holding a donut. Keep the hood's eyes still while the face inside changes. Include the editable Blender pose.
+```
 
 > [!TIP]
-> **Use the strongest model you have.** Your AI is the designer here: it writes the recipe, looks at its own sketches and corrects them. A bigger model sees more and fixes more, so the mascot comes out better. In Claude that is Opus or Fable rather than Haiku; in other apps, the largest one with reasoning. A small model works too, but plan for more rounds.
+> **Use the strongest model you have and ask it to inspect its drafts.** A model that can run Python and view images can check the silhouette, try another camera angle and correct a grip before spending time on a large render.
 
 ## Questions people ask
 
 **Do I have to know Blender?**
-No. Your AI writes a short recipe and Blender works in the background, without a window.
+No. Your AI writes a Python recipe and Blender renders in the background. Ask for an editable scene to get a `.blend` alongside the PNG. The renderer's `--blend` option saves the pose, camera, materials and lights.
 
 **Can it make the whole body?**
 Yes. Head, arms, hands, feet, suit, hat and whatever it holds, as one 3D character, in every pose and mood you ask for.
@@ -278,7 +309,7 @@ Nearly. Animals, monsters, food, robots, ghosts, your own product with a face. I
 A sketch takes about 15 seconds. A large, final picture takes 4 to 6 minutes on two processor cores without a graphics card.
 
 **What does my computer need?**
-An AI app that may run commands. The first time it fetches Blender: 400 MB to download and 1 GB on disk, in one folder of your project, and it tells you before it does. If you have Blender 4.2 or later, it uses that. For ads and films it also needs Chrome or Edge, and ffmpeg for MP4. It is tested on Linux with Blender 4.2 and 5.3. Blender exists for Windows and macOS as well, but we have not tried it there yet.
+An AI app that can run commands. An existing Blender 4.2 or newer works. A project-local installation takes roughly 400 MB to download and 1 GB on disk. Still ads need a browser. Films use Playwright with Chromium and FFmpeg for MP4. Rendering has been tested on Linux with Blender 4.2 and 5.3 and on Windows with the Blender 5.3.1 Python module.
 
 **Will it make my website slow?**
 A mascot that moves is 105 to 130 KB, with a script of 8 KB and no library. Nothing shifts when it appears, and nothing runs while nobody sees it. The details are in the notes on [pictures](skills/mascot-maker/references/performance.md) and on [motion](skills/mascot-motion/references/performance.md).
@@ -296,7 +327,7 @@ Yes, and you may sell what you make with it.
 | [mascot&#8209;motion](skills/mascot-motion/SKILL.md) | Bring it to life on a page. For plain HTML, React, Next.js, Vue and Svelte |
 | [mascot&#8209;ads](skills/mascot-ads/SKILL.md) | Make posts, stories, banners, stickers and short films |
 
-Three finished examples with all their pictures: [Presa](examples/presa), a strawberry for a bakery, [Itik](examples/itik), a duck for a bug tracker, and [Tugtog](examples/tugtog), a monster for a music app.
+[Presa](examples/presa), [Itik](examples/itik) and [Tugtog](examples/tugtog) show how a brief becomes a character. [Sindi, Buko and Pip](examples/mascot-gpt) show how the same recipe carries a character through poses, props, animation and app icons.
 
 ## License
 

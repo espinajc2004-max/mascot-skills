@@ -131,7 +131,13 @@ def puppet(folder, to, size, kb):
                 rim = np.clip(blur(a[..., 3], max(0.8, 0.0042 * max(w, h))) / 255 * 1.2, 0, 1) * 0.3 * (1 - al)
                 A = al + rim
                 rgb = (a[..., :3] * al[..., None] + np.array([30, 12, 34.0]) * rim[..., None]) / np.maximum(A, 1e-4)[..., None]
-                put(f"{which}.{mood}", np.dstack([rgb, A * 255]))
+                key = f"{which}.{mood}"
+                put(key, np.dstack([rgb, A * 255]))
+                # A face can have no mouth at rest but laugh in another mood.
+                # Keep the mood addressable without borrowing another expression.
+                if key not in pieces:
+                    pieces[key] = np.zeros((1, 1, 4), dtype=np.float32)
+                    places[key] = [0, 0]
     sizes = {n: (a.shape[1], a.shape[0]) for n, a in pieces.items()}
     # The same mouth in two moods only once.
     same = {}

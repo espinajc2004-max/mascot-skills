@@ -131,6 +131,9 @@ A nose is a `ball` at `body.at(0, z)` in `gloss`. A beak is two flat balls joine
 
 ## Arms, legs, ears, tails
 
+For a wave, claws, a curled grip, or a board in both hands, see [Hands and grips](hands.md).
+The complete `pip.py` recipe has `reach`, `prize` and `sign` poses to compare.
+
 ```python
 body = m.limb(body, "arm-right", shoulder=(0.74, -0.1, 1.3), hand=(1.5, -0.4, 1.6), r=0.36, r2=0.29, soft=0.34)
 body = m.limb(body, "arm-left", (-0.74, -0.1, 1.3), (-1.5, -0.4, 1.1), 0.36, 0.29, soft=0.34)

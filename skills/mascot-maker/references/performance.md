@@ -17,7 +17,7 @@ Many arms, glass and a lot of small pieces (the kernels of a corn suit) cost tim
 
 - **Do not raise the samples.** The denoiser makes 14 look like 64, and 64 take five times as long. Fur is so busy that
   what is left of the noise cannot be seen.
-- Design in drafts only. A final is for a design that somebody has said yes to.
+- Use drafts to settle the design and test contact. Spend final render time on the chosen poses.
 - Several drafts at once are slower than one after the other: each one already uses all cores.
 - `--gpu` uses a graphics card if Blender finds one, and says so if it does not.
 - Hair is made for the size of the picture: thinner than a pixel is never grown, and nothing grows on the side that faces

@@ -1,10 +1,12 @@
 ---
 name: mascot-ads
-description: Turn a rendered mascot into finished marketing - posters, feed posts, stories, web banners, display ads, sticker packs for WhatsApp and Telegram, and short looping films (MP4, WebP, GIF) - at the exact size of every channel, from one HTML page. Use it whenever somebody wants an ad, post, story, banner, poster, promo, launch picture, sticker or animated clip with their mascot or character in it, or wants one design in many sizes.
+description: Create posters, social images, banners, sticker packs, looping GIFs, WebPs and MP4 videos featuring a mascot. Use for campaign layouts, documentation galleries, multi-size exports and recordings of a web puppet or HTML page.
 license: MIT
 ---
 
 # Mascot ads
+
+Choose the output from the brief. A poster starts with a transparent still. A gesture needs the **mascot-motion** rig. A page animation needs the HTML page and its assets. A documentation gallery needs a clean lineup, accurate labels and accessible descriptions. Skip promotional copy for a gallery or a character-only clip.
 
 One page of HTML becomes every size. You choose the idea, the words, the font and the colours; the scripts do the cutting.
 
@@ -13,7 +15,7 @@ shadow makes it stand somewhere). A browser takes the pictures: Chrome or Edge t
 
 ## 1. One idea
 
-Write one sentence before you open a file: **who sees it, what they should feel, what they do next.** Then the words:
+For a campaign, settle the idea in one sentence: **who sees it, what they should feel, what they do next.** Then the words:
 
 - A headline of two to five words that only this product could say. "Warm at seven." is a bakery. "Fresh and delicious"
   is every bakery.
@@ -61,17 +63,28 @@ Then look at every size, not at one: `python <mascot-maker>/scripts/sheet.py ads
 - Does the mascot look at the words or at you, not out of the picture?
 - Is there one thing you could take off?
 
+### Documentation and galleries
+
+Give every character the same visual weight and a baseline. For three poses, keep the identity and change the action. For a prop collection, fit the longest dimension into each cell and preserve the image proportions. Inspect the sheet at phone width. Split dense sheets into rows or supply a link to the full image. Keep labels in HTML or Markdown where possible.
+
 ## 4. Stickers and films
 
+Replace `<mascot-maker>` with the installed maker folder. Use its doctor command to render and the published rig from **mascot-motion** to record actions.
+
+Replace `<mascot-maker>` with the installed maker folder. Use its doctor command to render and the published rig from **mascot-motion** to record actions.
+
 ```bash
-<render command> duck.py --moods && python scripts/stickers.py out/duck-*.png --to stickers
-python scripts/film.py --rig public/mascots/duck.json --act wave --on "#d9ecff" --size 1080x1080 --out duck.mp4
-python scripts/film.py --rig public/mascots/duck.json --act dance --size 512x512 --kb 500 --out duck.webp      # clear, for a sticker
+<render command> <mascot-maker>/recipes/itik.py --moods && python scripts/stickers.py out/itik-*.png --to stickers
+python scripts/film.py --rig public/mascots/itik.json --act wave --on "#d9ecff" --size 1080x1080 --out itik.mp4
+python scripts/film.py --rig public/mascots/itik.json --act dance --size 512x512 --kb 500 --out itik.webp      # clear, for a sticker
 python scripts/film.py --page my-ad.html --size 1080x1920 --seconds 6 --out story.mp4
 ```
 
-`film.py` steps the page frame by frame, so nothing is ever late, and what it makes loops without a jump. It needs
-Playwright, ffmpeg for MP4, and a rig (`--taken-apart` in mascot-maker). Two to four seconds and one act are enough.
+`film.py` records the page frame by frame. For rig mode use the published JSON and atlas from **mascot-motion**. For page mode use `--page` with a self-contained layout. Both need Playwright with Chromium. MP4 and WebM also need FFmpeg. A short greeting can be one wave. Use a sequence such as `--act wave,jump` when a second beat makes the action clearer.
+
+Let the actions set the duration unless a fixed runtime is required. A jump needs extra space above the head. Start with `--room 0.72` and inspect the peak. Set `--on` for an opaque MP4. On a slow machine test a short 720x720 export before increasing resolution.
+
+Play the finished file. Inspect the first frame, the largest movement and the loop seam. Verify the file decodes, the action finishes and the dimensions, timing and weight match the request. Pair a short animated WebP with a linked MP4 for a repository gallery. Describe it as a web puppet recording when that is the source.
 
 ## 5. Hand over
 

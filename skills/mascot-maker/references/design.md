@@ -13,6 +13,24 @@ it is a duck, and it has a magnifying glass" is a mascot. "A cute fox" is clip a
 Give it a name and one trait of character. The trait decides the pose, the eyes and later how it moves: proud, sleepy,
 loud, shy, too helpful.
 
+## Explore a brief or keep a character consistent
+
+For a set of new ideas, change the silhouette and how each one acts. Imagine three guides for a language app.
+
+| Guide | Outline and materials | When a word is learned |
+| --- | --- | --- |
+| A shy hermit crab | Low and wide, smooth shell, two short claws | Peeks out and offers a flashcard |
+| A pocket radio | Rounded square, vinyl case and a bright screen | Its antenna springs up and the screen smiles |
+| A cloud that collects vowels | Floating tufts of wool with a long ribbon | Unrolls the ribbon to show the new word |
+
+Imagine each one as a shadow. If they look interchangeable, change the biggest mass, where the weight sits
+or how the character moves. Adding another accessory rarely fixes the outline.
+
+For a family, share a visual rule such as eye highlights, soft edges and the same studio lighting. Give each
+member a different outline and role. For one character in several scenes, preserve the body and face code.
+Define a pose table for wrists, feet and props. A useful sequence is greeting, doing the job, then reacting
+to the result. See `sindi.py` for a letter delivery and `buko.py` for a wearer inside a costume.
+
 ## Which body
 
 Choose the body by what it has to do, not by which animal it is.
@@ -102,5 +120,6 @@ the colour and the thing it has until the answer is nobody.
 
 ## Showing it
 
-Three directions as quick drafts, whole, side by side, each on a colour that fits it. Ask which one, and what is off
-about it. After that change only what was said: if somebody likes the body and not the hands, the body stays.
+For a choice of directions, show complete drafts side by side at equal height. Ask which one to refine when
+the decision belongs to the user. When they have already chosen or delegated the choice, finish the requested
+assets. If the user likes the body and asks for new hands, keep the body and change the grip.

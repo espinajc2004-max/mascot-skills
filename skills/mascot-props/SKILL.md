@@ -1,10 +1,19 @@
 ---
 name: mascot-props
-description: Make 3D objects in the same soft, toy-like look as the mascots, with Blender driven by a short Python recipe - 46 ready ones (mug, iced drink, gift, trophy, rocket, phone, laptop, bell, lock, camera, glasses, cactus and more), twelve hats, and any other thing you can describe - as pictures with a clear background for feature sections, empty states, onboarding, badges, ads and app icons, or for a mascot to hold, wear or sit on. Use it whenever somebody wants 3D icons, 3D illustrations, props, items, accessories, hats, glasses, rewards or a matching set of objects, or wants their mascot to hold or wear something new, even if they only say "make these icons 3D".
+description: Create toy-like 3D objects, matching illustration sets, hats, glasses and rewards in Blender. Use when a mascot should hold, wear or sit on something, or for transparent product illustrations. Use mascot-icons for app and favicon exports.
 license: MIT
 ---
 
 # Mascot props
+
+Start with the job the object has in the picture. Use the existing character recipe when dressing a mascot. For a new character, build the body with **mascot-maker** first.
+
+| Request | What to make |
+| --- | --- |
+| A single object | Render one transparent PNG. Pick a view that shows the identifying feature. |
+| A collection | Share the palette, lighting and scale. Save each PNG separately, then make a comparison sheet. |
+| The same mascot in hats | Keep one head and face. Change only the hat unless the brief calls for different characters. |
+| A character carrying something | Work from the handle or edges back to the wrist and elbow. Check the grip at two angles. |
 
 Things, without a character: a cup, a rocket, a pair of glasses. They come out of the same studio as the mascots, so on one
 page they belong together.
@@ -16,7 +25,7 @@ They are made with the library of **mascot-maker**, which has to be installed to
 npx skills add espinajc2004-max/mascot-skills --skill mascot-maker
 ```
 
-`python ../mascot-maker/scripts/doctor.py` prints the command to render with, and gets Blender if it is missing. Run the
+`python ../mascot-maker/scripts/doctor.py` reports the render command. If Blender is missing, follow the setup in **mascot-maker**. Run the
 commands from the project you work in; pictures go to `out/`.
 
 ## 1. Is it there already?
@@ -84,6 +93,13 @@ differs, and look at them side by side: `python ../mascot-maker/scripts/sheet.py
 
 ## 4. With a mascot
 
+Read **mascot-maker**'s [hands guide](../mascot-maker/references/hands.md) for placement and grip examples. Pick a method before adjusting fingers.
+
+- A mug or trophy has one grip. Create the limb first, then use `m.hold` once. If the handle is buried, increase `out` a little. If it floats, reduce it. Use `by` for a different point on the object.
+- A sign or a box spans two hands. Place it once, compute the two edges from its dimensions, and bring the fingertips just over those edges. Keep words and labels clear. See `pip.py --pose sign` in mascot-maker.
+- A custom cuff, glove or claw moves with its arm inside `with m.holding(arm):`. Put a separate call to `m.hold` outside the block.
+- A hat needs the actual head surface. Choose the height of its rim first, then adjust lean. For headphones or a band around the body use a named part with `cut=True` when exporting motion.
+
 ```python
 m.hold("arm-right", mug("#2f6bff"), 0.7, lean=-6)         # in a hand that m.limb() made; the fur closes round it
 m.put(cactus(), (1.5, -0.2, 0), 0.9)                      # next to it, on the ground
@@ -91,13 +107,15 @@ m.wear(cap("#2468f5"), body, 1.7, lean=-5)                # on its head, measure
 m.glasses(body, 1.9, apart=0.5, lens="#0b0b12")           # on its nose
 ```
 
-One thing per mascot is usually right. If it needs several, give it more arms, not more hats.
+Check at the intended size. The prop should read clearly without covering the face. For a series, compare the same object in each hand or outfit before rendering the full set. A donut already stands upright in this library. Inspect each object's default orientation before rotating it.
 
 ## 5. Hand over
 
 ```bash
 python ../mascot-maker/scripts/publish.py out/things-mug.png --to public/things --sizes 240,480 --kb 40     # light WebP and the <img>
 ```
+
+For a gallery include a contact sheet, short names and one transparent file per object. Check the first, middle and last item against the requested size. The renderer can share the first item's pixel scale across a batch. Render individually when exact longest sides matter.
 
 For a feature section 240 pixels wide on screen, 480 is enough. A thing as an app icon or in the browser tab:
 **mascot-icons**. In posts, stories and banners: **mascot-ads**.

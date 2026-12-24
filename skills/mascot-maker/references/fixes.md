@@ -26,3 +26,6 @@
 | Puppet: headphones or a scarf lie on top of everything | they go round the body on both sides | `m.part("headphones", pin=..., cut=True)` |
 | Puppet: an arm drags something along that it does not hold | it passes in front of it | another pose for the arm, or that thing in a `part` |
 | Puppet: the hand is in the wrong place when it waves | the limb was rendered all the way up or down | render it out to the side, in the middle of what it has to do |
+| Fingers hide the lettering | the hand is too far toward the center | place the palm behind the side edge and curl the fingertips forward, as in [the sign grip](hands.md) |
+| A handle floats beside the fist | a bad grip point or too much depth offset | adjust `by` in prop space and reduce `out`, then check the side view |
+| A face in a costume cannot smile | the hood reacts instead of the wearer | give the hood eyes a fixed mood and let the inner face use the requested mood |

@@ -1,5 +1,5 @@
 interface:
   display_name: "Mascot props"
-  short_description: "3D objects in the same look: icons, rewards, hats, things to hold"
+  short_description: "Make matching 3D objects, hats and hand-held props"
   brand_color: "#7b45f5"
-  default_prompt: "Make a matching set of 3D objects for the features on this page."
+  default_prompt: "Use $mascot-props to give my mascot a trophy and check the grip from two angles."

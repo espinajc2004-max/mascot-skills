@@ -1,5 +1,5 @@
 interface:
   display_name: "Mascot icons"
-  short_description: "App icon, favicon and every size of both from one picture"
+  short_description: "Export app icons and favicons with small-size previews"
   brand_color: "#7b45f5"
-  default_prompt: "Make the app icon and the browser tab icon of this project from its mascot."
+  default_prompt: "Use $mascot-icons to make an app icon and favicon from my mascot and show both at their actual sizes."
