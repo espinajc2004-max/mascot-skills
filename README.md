@@ -54,6 +54,56 @@ With feet or without. Furry, smooth or made of glass. Two arms or eight. Each of
 
 **Claude Opus 5.6** made these twelve characters. [See the Claude gallery](examples/kinds)
 
+## Claude Opus 5.6
+
+<a href="examples/mascot-claude"><img src="examples/mascot-claude/family.webp" width="100%" alt="Fifteen mascots in one picture, with JC in his furry carabao suit in the middle. Round him are a cloud with an umbrella, a flame with dark glasses, a glass of halo-halo, a ghost with a lamp, a duck, a television with arms, an octopus with a headset, a monster with headphones, a turtle, a toy in a corn suit and in a shark suit, a strawberry, a running parcel and a whale" /></a>
+
+Made by Claude Opus 5.6. JC, in the middle, came first. Everybody round him started with a brief of one or two sentences: a hero to dress up for a game, a helper for an app, a merienda that gets delivered.
+
+<p align="center">
+  <img src="examples/mascot-claude/motion/kalaro.webp" width="32%" alt="Kalaro waves and jumps in a corn suit" />
+  <img src="examples/mascot-claude/motion/telebot.webp" width="32%" alt="Telebot, a small television, waves and cheers" />
+  <img src="examples/mascot-claude/motion/halo.webp" width="32%" alt="Halo, a glass of halo-halo, jumps and dances" />
+</p>
+
+[See everybody, with recipes and videos](examples/mascot-claude) · [Browse both showcases](examples)
+
+### Claude's app icons and favicons
+
+Made by Claude Opus 5.6. Open a preview to see the icon on a phone, in a light and a dark tab, and at 16 pixels.
+
+| Kalaro | Telebot | Halo |
+| :---: | :---: | :---: |
+| <a href="examples/mascot-claude/icons/kalaro-1024.png"><img src="examples/mascot-claude/icons/kalaro.png" width="116" alt="The app icon of Kalaro" /></a> | <a href="examples/mascot-claude/icons/telebot-1024.png"><img src="examples/mascot-claude/icons/telebot.png" width="116" alt="The app icon of Telebot" /></a> | <a href="examples/mascot-claude/icons/halo-1024.png"><img src="examples/mascot-claude/icons/halo.png" width="116" alt="The app icon of Halo" /></a> |
+| <a href="examples/mascot-claude/icons/kalaro-16.png"><img src="examples/mascot-claude/icons/kalaro-16.png" width="16" alt="The favicon of Kalaro, 16 px" /></a> &nbsp; <a href="examples/mascot-claude/icons/kalaro-32.png"><img src="examples/mascot-claude/icons/kalaro-32.png" width="32" alt="The favicon of Kalaro, 32 px" /></a> &nbsp; <a href="examples/mascot-claude/icons/kalaro-48.png"><img src="examples/mascot-claude/icons/kalaro-48.png" width="48" alt="The favicon of Kalaro, 48 px" /></a> | <a href="examples/mascot-claude/icons/telebot-16.png"><img src="examples/mascot-claude/icons/telebot-16.png" width="16" alt="The favicon of Telebot, 16 px" /></a> &nbsp; <a href="examples/mascot-claude/icons/telebot-32.png"><img src="examples/mascot-claude/icons/telebot-32.png" width="32" alt="The favicon of Telebot, 32 px" /></a> &nbsp; <a href="examples/mascot-claude/icons/telebot-48.png"><img src="examples/mascot-claude/icons/telebot-48.png" width="48" alt="The favicon of Telebot, 48 px" /></a> | <a href="examples/mascot-claude/icons/halo-16.png"><img src="examples/mascot-claude/icons/halo-16.png" width="16" alt="The favicon of Halo, 16 px" /></a> &nbsp; <a href="examples/mascot-claude/icons/halo-32.png"><img src="examples/mascot-claude/icons/halo-32.png" width="32" alt="The favicon of Halo, 32 px" /></a> &nbsp; <a href="examples/mascot-claude/icons/halo-48.png"><img src="examples/mascot-claude/icons/halo-48.png" width="48" alt="The favicon of Halo, 48 px" /></a> |
+| <a href="examples/mascot-claude/icons/kalaro-preview.webp"><img src="examples/mascot-claude/icons/kalaro-preview.webp" width="260" alt="Kalaro on a phone, and in a light and a dark tab" /></a> | <a href="examples/mascot-claude/icons/telebot-preview.webp"><img src="examples/mascot-claude/icons/telebot-preview.webp" width="260" alt="Telebot on a phone, and in a light and a dark tab" /></a> | <a href="examples/mascot-claude/icons/halo-preview.webp"><img src="examples/mascot-claude/icons/halo-preview.webp" width="260" alt="Halo on a phone, and in a light and a dark tab" /></a> |
+| [PNG](examples/mascot-claude/icons/kalaro-1024.png) · [ICO](examples/mascot-claude/icons/kalaro.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-claude/icons/kalaro-icons.zip) | [PNG](examples/mascot-claude/icons/telebot-1024.png) · [ICO](examples/mascot-claude/icons/telebot.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-claude/icons/telebot-icons.zip) | [PNG](examples/mascot-claude/icons/halo-1024.png) · [ICO](examples/mascot-claude/icons/halo.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-claude/icons/halo-icons.zip) |
+
+[Every size](examples/mascot-claude/icons) · [Make your own](skills/mascot-icons/SKILL.md)
+
+### Claude's 46 tools and props
+
+<a href="examples/mascot-claude/props"><picture>
+  <source media="(max-width: 600px)" srcset="examples/mascot-claude/all46-phone.webp" />
+  <img src="examples/mascot-claude/all46.webp" width="100%" alt="All 46 things, from a mug, a donut and a gift to a rocket, a camera, a laptop, a gamepad, a cactus and a shield" />
+</picture></a>
+
+Made by Claude Opus 5.6. [Open them as PNG, with a clear background](examples/mascot-claude/props) · [The recipe](skills/mascot-props/recipes/things.py)
+
+### Claude's 12 hats and accessories
+
+<a href="examples/mascot-claude/hats"><picture>
+  <source media="(max-width: 600px)" srcset="examples/mascot-claude/hats12-phone.webp" />
+  <img src="examples/mascot-claude/hats12.webp" width="100%" alt="Twelve hats alone: cap, beanie, chef, hard hat, sun hat, party hat, crown, graduate, nightcap, headphones, flowers and leaves" />
+</picture></a>
+
+<a href="examples/mascot-claude/hats"><picture>
+  <source media="(max-width: 600px)" srcset="docs/hats-phone.webp" />
+  <img src="docs/hats.webp" width="100%" alt="The same twelve hats, each on a little furry mascot" />
+</picture></a>
+
+Made by Claude Opus 5.6. [Open them as PNG, alone and on somebody](examples/mascot-claude/hats) · [The recipe](examples/mascot-claude/wardrobe.py)
+
 ## ChatGPT 6.3 Astra
 
 <a href="examples/mascot-gpt"><img src="examples/mascot-gpt/trio.webp" width="100%" alt="Sindi carries a letter, Buko peeks out of a dinosaur suit, and Pip reaches out in blue armor" /></a>

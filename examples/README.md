@@ -35,6 +35,8 @@ JC came first, for [jcportfolio.dev](https://www.jcportfolio.dev/), and the skil
 
 JC is only here to look at: he is not part of the MIT license of this repository.
 
+[Everybody in one picture](mascot-claude) · [Kalaro](mascot-claude#kalaro) · [Telebot](mascot-claude#telebot) · [Halo](mascot-claude#halo) · [46 tools and props](mascot-claude/props) · [12 hats](mascot-claude/hats) · [App icons and favicons](mascot-claude/icons)
+
 ## <picture><img src="../docs/apps/chatgpt-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; ChatGPT 6.3 Astra
 
 The Astra showcase was built in Codex using the same five skills and Blender Cycles.
