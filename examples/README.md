@@ -45,4 +45,4 @@ The Astra showcase was built in Codex using the same five skills and Blender Cyc
   <a href="mascot-gpt#pip"><img src="mascot-gpt/motion/pip.webp" width="32%" alt="Pip, a knight in blue armor, jumping" /></a>
 </p>
 
-[Sindi](mascot-gpt#sindi) · [Buko](mascot-gpt#buko) · [Pip](mascot-gpt#pip) · [30 objects and 12 hats](mascot-gpt#props-and-hats) · [Icons](mascot-gpt#app-icons-and-favicons)
+[Sindi](mascot-gpt#sindi) · [Buko](mascot-gpt#buko) · [Pip](mascot-gpt#pip) · [30 tools and props](mascot-gpt/props) · [12 hats](mascot-gpt/hats) · [App icons and favicons](mascot-gpt/icons)

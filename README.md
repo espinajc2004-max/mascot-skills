@@ -68,6 +68,42 @@ Three briefs from the Astra showcase, rendered in Blender with Codex. Sindi star
 
 [See all three recipes, videos and icons](examples/mascot-gpt) · [Browse both showcases](examples)
 
+### App icons and favicons
+
+Open a preview to see the mascot on a phone and in light and dark tabs. The small icons below each face are 16, 32 and 48 pixels wide.
+
+| Sindi | Buko | Pip |
+| :---: | :---: | :---: |
+| <a href="examples/mascot-gpt/icons/sindi-1024.png"><img src="examples/mascot-gpt/icons/sindi.png" width="116" alt="Sindi app icon" /></a> | <a href="examples/mascot-gpt/icons/buko-1024.png"><img src="examples/mascot-gpt/icons/buko.png" width="116" alt="Buko app icon" /></a> | <a href="examples/mascot-gpt/icons/pip-1024.png"><img src="examples/mascot-gpt/icons/pip.png" width="116" alt="Pip app icon" /></a> |
+| <a href="examples/mascot-gpt/icons/sindi-16.png"><img src="examples/mascot-gpt/icons/sindi-16.png" width="16" alt="Sindi 16 px favicon" /></a> &nbsp; <a href="examples/mascot-gpt/icons/sindi-32.png"><img src="examples/mascot-gpt/icons/sindi-32.png" width="32" alt="Sindi 32 px favicon" /></a> &nbsp; <a href="examples/mascot-gpt/icons/sindi-48.png"><img src="examples/mascot-gpt/icons/sindi-48.png" width="48" alt="Sindi 48 px favicon" /></a> | <a href="examples/mascot-gpt/icons/buko-16.png"><img src="examples/mascot-gpt/icons/buko-16.png" width="16" alt="Buko 16 px favicon" /></a> &nbsp; <a href="examples/mascot-gpt/icons/buko-32.png"><img src="examples/mascot-gpt/icons/buko-32.png" width="32" alt="Buko 32 px favicon" /></a> &nbsp; <a href="examples/mascot-gpt/icons/buko-48.png"><img src="examples/mascot-gpt/icons/buko-48.png" width="48" alt="Buko 48 px favicon" /></a> | <a href="examples/mascot-gpt/icons/pip-16.png"><img src="examples/mascot-gpt/icons/pip-16.png" width="16" alt="Pip 16 px favicon" /></a> &nbsp; <a href="examples/mascot-gpt/icons/pip-32.png"><img src="examples/mascot-gpt/icons/pip-32.png" width="32" alt="Pip 32 px favicon" /></a> &nbsp; <a href="examples/mascot-gpt/icons/pip-48.png"><img src="examples/mascot-gpt/icons/pip-48.png" width="48" alt="Pip 48 px favicon" /></a> |
+| <a href="examples/mascot-gpt/icons/sindi-preview.png"><img src="examples/mascot-gpt/icons/sindi-preview.png" width="260" alt="Sindi on a phone and in light and dark browser tabs" /></a> | <a href="examples/mascot-gpt/icons/buko-preview.png"><img src="examples/mascot-gpt/icons/buko-preview.png" width="260" alt="Buko on a phone and in light and dark browser tabs" /></a> | <a href="examples/mascot-gpt/icons/pip-preview.png"><img src="examples/mascot-gpt/icons/pip-preview.png" width="260" alt="Pip on a phone and in light and dark browser tabs" /></a> |
+| [PNG](examples/mascot-gpt/icons/sindi-1024.png) · [ICO](examples/mascot-gpt/icons/sindi.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-gpt/icons/sindi-icons.zip) | [PNG](examples/mascot-gpt/icons/buko-1024.png) · [ICO](examples/mascot-gpt/icons/buko.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-gpt/icons/buko-icons.zip) | [PNG](examples/mascot-gpt/icons/pip-1024.png) · [ICO](examples/mascot-gpt/icons/pip.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-gpt/icons/pip-icons.zip) |
+
+[Browse the icon packs](examples/mascot-gpt/icons) · [Make your own](skills/mascot-icons/SKILL.md) · [Icon generator](skills/mascot-icons/scripts/icons.py)
+
+### 30 tools and props
+
+<a href="examples/mascot-gpt/props"><picture>
+  <source media="(max-width: 600px)" srcset="examples/mascot-gpt/props-grid-960x1080.jpg" />
+  <img src="examples/mascot-gpt/props-2000x660.jpg" width="100%" alt="30 Blender props including a microphone, camera, laptop, trophy and gamepad" />
+</picture></a>
+
+[Choose a transparent PNG](examples/mascot-gpt/props) · [Blender recipe](skills/mascot-props/recipes/things.py) · [Change the colors](skills/mascot-props/references/things.md)
+
+### 12 hats and accessories
+
+<a href="examples/mascot-gpt/hats"><picture>
+  <source media="(max-width: 600px)" srcset="examples/mascot-gpt/hats-grid-900x1060.jpg" />
+  <img src="examples/mascot-gpt/hats-grid-1560x500.jpg" width="100%" alt="12 standalone accessories from a baseball cap and beanie to headphones and a flower crown" />
+</picture></a>
+
+<a href="examples/mascot-gpt/hats"><picture>
+  <source media="(max-width: 600px)" srcset="examples/mascot-gpt/wardrobe-mobile-900x1370.jpg" />
+  <img src="examples/mascot-gpt/hats-1800x696.jpg" width="100%" alt="12 plush mascots wearing the same accessories" />
+</picture></a>
+
+[Get the hats alone or on a mascot](examples/mascot-gpt/hats) · [Wardrobe recipe](examples/mascot-gpt/wardrobe.py) · [Fit a hat to a new head](skills/mascot-maker/references/library.md#hats)
+
 ## Hands that hold on
 
 <img src="examples/mascot-gpt/hands.webp" width="100%" alt="Pip grips the edges of a 404 sign from the front and side, then wraps one glove around a trophy stem" />
@@ -76,19 +112,24 @@ For a sign, the palms sit behind the board and the fingertips curl around the ed
 
 ## Things, not only characters
 
+The library includes [46 objects](skills/mascot-props/references/things.md) and [12 hats](skills/mascot-maker/references/library.md#hats). Pick an object, choose its colors and tell your AI how the mascot should hold it.
+
+<details>
+<summary>See the original Claude Opus 5.6 props and hats</summary>
+
 <picture>
   <source media="(max-width: 600px)" srcset="docs/things-phone.webp" />
   <img src="docs/things.webp" width="100%" alt="Thirty 3D things, among them a mug, an iced drink, a gift, a trophy, a rocket, a camera, a phone, a laptop, a light bulb, a bell, a gamepad and glasses" />
 </picture>
-
-3D icons for your landing page, rewards for your app, or something for your mascot to hold. 46 are ready, in your colours. For anything else, say what it is.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/hats-phone.webp" />
   <img src="docs/hats.webp" width="100%" alt="Twelve hats on twelve little furry mascots: cap, beanie, chef, hard hat, sun hat, party hat, crown, graduate, nightcap, headphones, flowers and leaves" />
 </picture>
 
-Twelve hats fit every head, because the head is measured first.
+The wardrobe recipe measures the head before fitting each hat.
+
+</details>
 
 ## Your app icon, and the little picture in the browser tab
 

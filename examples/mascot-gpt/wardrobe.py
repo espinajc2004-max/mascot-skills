@@ -20,6 +20,12 @@ LOOKS = {
 
 
 def build(m, pose):
+    # Reuse the same colors for the standalone accessory and the dressed character.
+    if pose.startswith("only-"):
+        key = pose.removeprefix("only-")
+        _, _, hat, rim, lean, _ = LOOKS[key]
+        m.put(worn(hat(), tall=1.956 - rim), size=2, spin=-16, lean=lean)
+        return
     root, tip, hat, z, lean, mood = LOOKS["cap" if pose == "plain" else pose]
     body = (
         ball((0, 0, 1.04), (0.893, 0.816, 0.916)).join(ball((0, 0, 0.621), (0.975, 0.882, 0.631)), soft=0.52).flat()

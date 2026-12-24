@@ -47,22 +47,37 @@ The sign pose starts with the width of the board. The wrists follow its edges an
 
 ## Props and hats
 
-![Thirty toy props including drinks, a rocket, a camera and a gamepad](props-2000x660.jpg)
+<a href="props"><picture>
+  <source media="(max-width: 600px)" srcset="props-grid-960x1080.jpg" />
+  <img src="props-2000x660.jpg" width="100%" alt="30 Blender props including a microphone, camera, laptop, trophy and gamepad" />
+</picture></a>
 
-[Object recipe](../../skills/mascot-props/recipes/things.py) · [Object and color options](../../skills/mascot-props/references/things.md)
+[30 transparent PNGs](props) · [Object recipe](../../skills/mascot-props/recipes/things.py) · [Object and color options](../../skills/mascot-props/references/things.md)
 
-![Twelve headwear options on small fuzzy mascots](hats-1800x696.jpg)
+<a href="hats"><picture>
+  <source media="(max-width: 600px)" srcset="hats-grid-900x1060.jpg" />
+  <img src="hats-grid-1560x500.jpg" width="100%" alt="12 standalone accessories from a baseball cap and beanie to headphones and a flower crown" />
+</picture></a>
 
-[Wardrobe recipe](wardrobe.py) · [How to fit a hat](../../skills/mascot-maker/references/library.md#hats)
+<a href="hats"><picture>
+  <source media="(max-width: 600px)" srcset="wardrobe-mobile-900x1370.jpg" />
+  <img src="hats-1800x696.jpg" width="100%" alt="12 plush mascots wearing the same accessories" />
+</picture></a>
+
+[12 hats alone and on mascots](hats) · [Wardrobe recipe](wardrobe.py) · [How to fit a hat](../../skills/mascot-maker/references/library.md#hats)
 
 ## App icons and favicons
 
-Click a preview to inspect the light and dark tabs, phone masks and enlarged 16 and 32 pixel crops.
+Each ZIP has web, iOS and browser extension assets. Pip also includes an Android launcher set. Click any phone preview for a closer look at the masks and tabs.
 
 | Sindi | Buko | Pip |
-| --- | --- | --- |
-| [![Sindi icon](icons/sindi.png)](icons/sindi-preview.png) | [![Buko icon](icons/buko.png)](icons/buko-preview.png) | [![Pip icon](icons/pip.png)](icons/pip-preview.png) |
-| [PNG](icons/sindi.png) · [ICO](icons/sindi.ico) | [PNG](icons/buko.png) · [ICO](icons/buko.ico) | [PNG](icons/pip.png) · [ICO](icons/pip.ico) |
+| :---: | :---: | :---: |
+| <a href="icons/sindi-1024.png"><img src="icons/sindi.png" width="116" alt="Sindi app icon" /></a> | <a href="icons/buko-1024.png"><img src="icons/buko.png" width="116" alt="Buko app icon" /></a> | <a href="icons/pip-1024.png"><img src="icons/pip.png" width="116" alt="Pip app icon" /></a> |
+| <a href="icons/sindi-16.png"><img src="icons/sindi-16.png" width="16" alt="Sindi 16 px favicon" /></a> &nbsp; <a href="icons/sindi-32.png"><img src="icons/sindi-32.png" width="32" alt="Sindi 32 px favicon" /></a> &nbsp; <a href="icons/sindi-48.png"><img src="icons/sindi-48.png" width="48" alt="Sindi 48 px favicon" /></a> | <a href="icons/buko-16.png"><img src="icons/buko-16.png" width="16" alt="Buko 16 px favicon" /></a> &nbsp; <a href="icons/buko-32.png"><img src="icons/buko-32.png" width="32" alt="Buko 32 px favicon" /></a> &nbsp; <a href="icons/buko-48.png"><img src="icons/buko-48.png" width="48" alt="Buko 48 px favicon" /></a> | <a href="icons/pip-16.png"><img src="icons/pip-16.png" width="16" alt="Pip 16 px favicon" /></a> &nbsp; <a href="icons/pip-32.png"><img src="icons/pip-32.png" width="32" alt="Pip 32 px favicon" /></a> &nbsp; <a href="icons/pip-48.png"><img src="icons/pip-48.png" width="48" alt="Pip 48 px favicon" /></a> |
+| <a href="icons/sindi-preview.png"><img src="icons/sindi-preview.png" width="260" alt="Sindi on a phone and in light and dark browser tabs" /></a> | <a href="icons/buko-preview.png"><img src="icons/buko-preview.png" width="260" alt="Buko on a phone and in light and dark browser tabs" /></a> | <a href="icons/pip-preview.png"><img src="icons/pip-preview.png" width="260" alt="Pip on a phone and in light and dark browser tabs" /></a> |
+| [PNG](icons/sindi-1024.png) · [ICO](icons/sindi.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-gpt/icons/sindi-icons.zip) | [PNG](icons/buko-1024.png) · [ICO](icons/buko.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-gpt/icons/buko-icons.zip) | [PNG](icons/pip-1024.png) · [ICO](icons/pip.ico) · [ZIP](https://github.com/espinajc2004-max/mascot-skills/raw/main/examples/mascot-gpt/icons/pip-icons.zip) |
+
+[Browse individual sizes](icons) · [Icon generator](../../skills/mascot-icons/scripts/icons.py)
 
 ## Run the examples
 
