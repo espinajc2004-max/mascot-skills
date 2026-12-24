@@ -157,6 +157,7 @@ def puppet(folder, to, size, kb):
         frame=[w, h],
         sheet=[sw, sh],
         ground=rig["ground"],
+        **({"floats": True} if rig.get("floats") else {}),
         parts=[dict(name=p["name"], pin=p["pin"], cut=where(p["name"]), **({"on": p["on"]} if p["on"] else {}), **({"under": True} if p["under"] else {}), **({"with": p["with"]} if "with" in p else {}), **({"bend": p["bend"]} if "bend" in p else {})) for p in rig["parts"]],
         face=dict(on=rig["face"]["on"], pieces={q: {mood: where(f"{q}.{mood}") for mood in f["moods"]} for q, f in rig["face"]["pieces"].items()}) if rig["face"] else None,
     )

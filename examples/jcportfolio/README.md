@@ -2,6 +2,9 @@
 
 JC, a carabao costume with somebody smaller inside, runs [this portfolio](https://www.jcportfolio.dev/). Open it to see him move.
 
+<p align="center">
+  <img src="jc.webp" width="480" alt="JC from head to toe, waving: a blue furry carabao suit with horns, and a violet face that laughs in its opening" />
+</p>
 <p>
   <img src="film.webp" width="98.5%" alt="Two eyes light up in the dark, JC steps into the light, and a hard hat lands on his head" />
 </p>

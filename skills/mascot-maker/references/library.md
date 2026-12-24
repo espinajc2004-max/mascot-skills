@@ -3,7 +3,8 @@
 Everything comes with `from mascot import *` (also `np`, `math` and `rad` for degrees). Contents: [space](#space),
 [shapes](#shapes), [measuring](#measuring), [fur](#fur), [hard things](#hard-things), [faces](#faces),
 [arms, legs, ears, tails](#arms-legs-ears-tails), [costumes](#costumes), [hats](#hats),
-[other things to wear and hold](#other-things-to-wear-and-hold), [parts](#parts), [poses and moods](#poses-and-moods).
+[other things to wear and hold](#other-things-to-wear-and-hold), [things](#things), [parts](#parts),
+[poses and moods](#poses-and-moods).
 
 ## Space
 
@@ -18,6 +19,7 @@ A shape is a solid that knows how far any point is from it. That is why shapes c
 | --- | --- |
 | `ball(c, r)` | ball; an egg when `r` is `(x, y, z)` |
 | `limb(a, b, ra, rb)` | sausage from a to b with its radius at both ends. For arms use `m.limb()` |
+| `cord(points, r)` | a sausage along several points; `r` may be a list, one for each |
 | `box(c, (w, d, h), round=0.08)` | box with soft edges |
 | `disc(c, r, thick, axis="z")` | coin; `axis="y"` faces you |
 | `ring(c, r, thick, axis="z")` | doughnut |
@@ -26,6 +28,9 @@ A shape is a solid that knows how far any point is from it. That is why shapes c
 | `foot(x, y=-0.22, size=(0.4, 0.54, 0.28))` | soft foot on the ground |
 | `paw(at, way, side=1, size=1, fingers=3)` | plush hand; `way` is where the fingers point, `side=-1` for the hand on the left |
 | `on_skin(body, edge, out, (x0, x1, z0, z1))` | something flat that follows the front: `edge(X, Z)` is below 0 where it is |
+| `slab(edge, thick, (x0, x1, z0, z1), round, puff=0)` | a flat shape that stands up, as if cut out of a board: screens, fins, signs. `puff=0.25` makes it a cushion |
+| `corners([(x, z), ...], round=0.03)` `round_edge(w, h, r, c)` `star_edge(r, inner)` `heart_edge(r, c)` | the edges for it, and for `on_skin()` |
+| `sheet(a, b, c, thick)` | a stiff triangle between three points |
 | `above(z)` `below(z)` `ahead(y)` `within(x)` | half of everything, for `keep()` and `cut()` |
 | `Shape(lambda X, Y, Z: distance, lo, hi)` | your own, with a box that holds it |
 
@@ -38,7 +43,11 @@ Putting them together. All of these give a new shape:
 | `a.flat(z=0, soft=0.1)` | stands flat. Do this last |
 | `a.both()` | with its mirror image: `limb(...).both()` is two ears |
 | `a.grow(0.1)` | thicker all round: clothes for `a`. `a.hollow(0.1)` is only its skin |
+| `a.shaped(lambda d, X, Y, Z: ..., more=0.03)` | the same, changed point by point: ribs, waves, a hem. `d` is the distance it has there |
 | `a.move(x, y, z)` `a.turn(deg, "y", about)` `a.scale(k, about)` | turning about `"y"` leans to a side, about `"x"` nods, about `"z"` spins |
+
+Patterns on a smooth body are thin layers of the body itself: `body.grow(0.015).keep(region)` is a sticker that follows it.
+Stripes with `above()` and `below()`, dots with a `ball()`, a belly with a big one.
 
 Lines and turned things are finished meshes, for `m.add()` only: `tube(points, r, closed=False, taper=lambda u: 1 - u)`
 goes smoothly through its points, `lathe([(radius, z), ...])` is a pot or a bell, from the bottom up, `curve(points, n)` gives
@@ -87,9 +96,13 @@ m.words("404", high=0.5, color="#24104f", at=(0, -1.2, 0.8), nod=-10, font="Fred
 | `clay` | matt, a little handmade. The normal one |
 | `soft` | smoother: noses, seeds, petals |
 | `cloth` | hats, bags, ties |
+| `vinyl` | a smooth toy: bodies without fur |
 | `gloss` | plastic, rubber boots, beaks |
 | `wet` | eyes, glass, lips |
 | `metal` `rubber` `flat` | |
+| `glass` | see-through, also in the finished picture. `clear=0.9` nearly invisible, `0.4` thick |
+| `jelly` | coloured and see-through: drops, gummy things, lamps |
+| `light` | shines by itself: screens, flames, the white stroke on glass. `glow=0.6` to `2` |
 
 `color` can be a list from the bottom to the top: `("#3f9a35", "#74cc55")`. `at` moves the shape, `bare=True` keeps the
 fur round something small from falling over it. In `more`: `rough`, `coat`, `sss` (light goes in), `sheen`, `bump`,
@@ -108,6 +121,7 @@ m.face(on, z, apart=0.5, size=1.0, eyes="bead", mouth="smile", mouth_z=None, ...
 | `on`, `z` | the shape it is on and the height of the eyes. `x=0.1` puts it off the middle |
 | `eyes="bead"` | dark, wet, with glints. `glow="#5fd0ff"` lights the lower half; `ink` is the dark colour |
 | `eyes="goggle"` | white ball of radius `r=0.2` with an `iris="#ff9417"` (or two colours, outside and inside). `lid="#hex"` and `drop=0.1` to `0.4` for an eyelid; `look_at=(0.1, 0)`; `pupil=1.3` makes iris and pupil bigger, which is sweeter |
+| `eyes="light"` | a face on a screen, for robots: flat and bright, `ink` is the colour of the light. Give it the screen as `on` |
 | `mood="calm"` | this face never changes, whatever `--mood` says. For the eyes of a costume, with `mouth=None`: somebody inside laughs, the suit goes on looking as it does |
 | `mouth` | `smile` `laugh` `grin` (teeth) `fang` `cat` `small` `flat` `o`, or `None` |
 | `mouth_z` `mouth_size` | where and how big; without it, close under the eyes |
@@ -131,7 +145,12 @@ its own: you see the line where it was stuck on, and it looks like a stick man.*
 
 On a page the limb bends where it leaves the body, up to about 80 degrees each way, so give arms the pose in the middle:
 out to the side, a little up or down. Names: `arm-left`, `arm-right`, `leg-left`, `leg-right`, `tail`, `ear-left`,
-`ear-right`; left and right are those of the picture. At most four of them move. `elbow=(x, y, z)` gives a limb a bend.
+`ear-right`; left and right are those of the picture. At most four of them move. `elbow=(x, y, z)` gives a limb a bend, and a
+list of points makes it a tentacle or a curled tail (`recipes/pugita.py`).
+
+Without fur it is the same: `m.add(body, "#ff7d3c", "vinyl")` in place of `m.fur()`. Only a hard body may have arms that are
+pieces of their own, of another stuff: `m.joint(case, "arm-left", shoulder, hand, "#241a3d", r=0.17)`, with a `disc` as a socket
+round its beginning and the hand made in `m.holding("arm-left")`. See `recipes/telebot.py`.
 
 ## Costumes
 
@@ -181,8 +200,21 @@ and its rim is at `z = 0`; `tall` is how high the head goes on above it; `covers
 | `m.sign("SALE", at, size=(1.9, 0.8), color, ink, nod=-10, lean=4)` | a board with fat letters that fit it. For arms that hold it, `m.limb()` from the shoulder to the edge of the sign, `(±0.86, -1.02, 0.8)` |
 | `m.sign("Hi!", at, size=(1.1, 0.8), kind="bubble")` | speech bubble |
 
-Anything else is a few shapes: a mug is a `lathe`, a phone is a `box` with an `on_skin` screen, a magnifying glass is a
-`ring`, a `disc` and a `tube` (`recipes/itik.py`).
+## Things
+
+46 are ready, each a function that nearly always takes colours: `mug` `glass` `boba` `donut` `icecream` `cupcake`, `gift`
+`balloon` `trophy` `medal` `star` `heart` `coin` `bolt` `tick`, `rocket` `plane` `pin` `umbrella` `parcel` `suitcase`, `bulb` `book`
+`books` `pencil` `clock` `calendar` `camera` `phone` `laptop` `lock` `key` `bell` `mail` `megaphone` `mic` `gamepad` `magnifier`, `bag`
+`glasses` `plant` `cactus` `cloud` `sun` `moon` `shield`.
+
+| | |
+| --- | --- |
+| `m.hold("arm-right", mug("#2f6bff"), 0.7, lean=-6)` | in a hand, at the place where such a thing is held. `out=1` puts it in front of the hand |
+| `m.put(cactus(), (1.5, -0.2, 0), 0.9, spin=-20)` | anywhere; things are about 1 high and stand on `z = 0` |
+| `m.lamp(at, "#ffd27a", power=25)` | a real light where a bulb, a candle or a screen is |
+
+Your own is a list: `Thing((shape, "#hex", "clay"), (shape, "#hex", "gloss"), grip=(0, 0, 0.4))`. The **mascot-props** skill is
+about nothing else: all arguments, how to build new ones, sets for a page.
 
 ## Parts
 
@@ -203,6 +235,9 @@ moves `hat`, `bag` and `prop` by itself.
 
 `build(m, pose)` gets what `--pose` says, `"idle"` without it (or `POSE = "wave"` at the top of the recipe). Use it to choose
 where the arms go; see `recipes/tugtog.py`.
+
+`m.tip(lean=12, nod=0, spin=-18, up=0.3)` at the end of `build()` leans, turns and lifts the whole mascot with everything it
+has on: running, jumping, falling over. For pictures only; on a page the page moves it.
 
 `--mood` changes the face and needs nothing in the recipe: `calm`, `cheer` (open mouth), `happy` (eyes shut with joy),
 `wow`, `wink`, `sleepy`, `sad`, `grumpy`. `MOOD = "cheer"` at the top of the recipe is its normal one.

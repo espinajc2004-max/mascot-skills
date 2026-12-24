@@ -13,6 +13,31 @@ it is a duck, and it has a magnifying glass" is a mascot. "A cute fox" is clip a
 Give it a name and one trait of character. The trait decides the pose, the eyes and later how it moves: proud, sleepy,
 loud, shy, too helpful.
 
+## Which body
+
+Choose the body by what it has to do, not by which animal it is.
+
+| It has to | Body | See |
+| --- | --- | --- |
+| be small, or one of a set | a lump: one shape, no arms | `presa.py` `balyena.py` |
+| have a story and change its face | a furry suit with somebody smooth inside | `itik.py` |
+| dance, wave, hold up signs | a creature with arms and feet | `tugtog.py` |
+| run, jump, and wear something new every month | a toy: a round smooth body, short legs, suits to change | `kalaro.py` |
+| be calm, light, of the night or of the air | no feet: it floats, and its shadow lies under it | `multo.py` `ulap.py` |
+| be a sign that is alive: a streak, a score, a drop | one shape without arms or feet | `siga.py` |
+| be the product | the thing itself with a face: a parcel, a glass, a book | `kahon.py` `halo.py` |
+| answer, work, know things | a hard shell and a face made of light | `telebot.py` |
+| do many things at once | many arms, each with something in it | `pugita.py` |
+| go slowly, guard, carry | four feet, the head in front | `ipon.py` |
+
+Feet are for who goes somewhere. Without them it is gentler, and simpler to put on a page: nothing has to stand on a line.
+A floater wants a hem or a flat underside (`shaped()`, `flat(0.7, 0.3)`), and about 0.3 to 0.5 of air below it. On a page it goes
+up and down by itself.
+
+A toy is nearly all head. Its suit goes over all of it, with a thick soft edge round the face, and shows with one or two big
+things what it is: the husk of the corn, the fin of the shark, the pot of the cactus. Tip it (`m.tip()`): a toy that stands
+straight is a figure on a shelf, one that leans 10 degrees is going somewhere.
+
 ## Proportions that work
 
 A body is 2 units wide.
@@ -72,7 +97,7 @@ product up. Say so if they ask for the character itself, and offer the original 
 
 Before you show a design, ask whom it reminds you of. Some traits belong together in people's heads: a round green one
 with one eye; a tall blue one with purple spots and horns; a yellow capsule with goggles; a red one with an orange nose;
-a grey one with a white belly and pointed ears; pink and white bears on a colour that smells of fruit. Change the shape,
+a grey one with a white belly and pointed ears; a smooth bean whose face is a pale plate with two black ovals; pink and white bears on a colour that smells of fruit. Change the shape,
 the colour and the thing it has until the answer is nobody.
 
 ## Showing it

@@ -152,6 +152,43 @@ class Studio:
         r.filepath = str(path)
         with quiet():
             bpy.ops.render.render(write_still=True)
+        glass = [o for o in self.things() if o.type == "MESH" and not o.hide_render and any(m and m.get("clear") for m in o.data.materials)]
+        if glass:
+            self.clean(path, glass)
+
+    def clean(self, path, glass):
+        """How much shows through glass comes out grainy with few samples, and the denoiser leaves that alone. So it is evened
+        out here, along the picture itself, and only inside of what is glass."""
+        a = read(path)
+        h, w = a.shape[:2]
+        al, r = a[..., 3].astype(np.float64), max(3, round(max(w, h) / 150))
+        rgb = a[..., :3] * al[..., None]
+        room = np.zeros((h, w))
+        for o in glass:
+            co = np.empty(len(o.data.vertices) * 3)
+            o.data.vertices.foreach_get("co", co)
+            M = np.array(o.matrix_world)
+            f = self.film(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
+            x, y = ((f[:, 0] - self.frame[0]) * self.px).astype(int), ((self.frame[3] - f[:, 1]) * self.px).astype(int)
+            ok = (x >= 0) & (x < w) & (y >= 0) & (y < h)
+            room[y[ok], x[ok]] = 1
+
+        def box(v):
+            for axis in (0, 1):
+                v = np.moveaxis(v, axis, 0)
+                c = np.cumsum(np.concatenate([np.repeat(v[:1], r + 1, 0), v, np.repeat(v[-1:], r, 0)]), 0)
+                v = np.moveaxis((c[2 * r + 1 :] - c[: -2 * r - 1]) / (2 * r + 1), 0, axis)
+            return v
+
+        # Its points as an area.
+        room = box(room) > 1e-6
+        see = rgb @ (0.3, 0.55, 0.15)
+        m, n = box(see), box(al)
+        k = (box(see * al) - m * n) / (box(see * see) - m * m + 4e-4)
+        smooth = np.clip(box(k) * see + box(n - k * m), 0, 1)
+        much = np.clip((0.995 - n) / 0.02, 0, 1) * room
+        new = al + (smooth - al) * much
+        write(path, np.dstack([np.where(new[..., None] > 1e-3, rgb / np.maximum(new, 1e-3)[..., None], 0), new]))
 
     def ground(self, path, much=0.5):
         """Puts a soft shadow under a picture that shoot() has made. It is worked out, not rendered: dark where the mascot

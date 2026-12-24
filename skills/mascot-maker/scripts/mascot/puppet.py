@@ -45,7 +45,8 @@ def _weights(s, part, nx=30, ny=26):
             M = np.array(o.matrix_world)
             q = (co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])[::4]
             P.append(q)
-            W.append(np.zeros((len(q), len(names))))
+            # A body without fur is one of these; a seed or a horn is too far from every limb to go along.
+            W.append(np.stack([_goes(limbs[n], q) for n in names], 1))
     P, W = np.concatenate(P), np.concatenate(W)
     film, deep = s.film(P), (P - s.at) @ s.way
     gx, gy = (box[1] - box[0]) / (nx - 1), (box[3] - box[2]) / (ny - 1)
@@ -151,6 +152,7 @@ def take_apart(s, folder, moods, name):
         name=name,
         size=s.size,
         ground=pc(s.spot((0, 0, 0)))[1],
+        floats=bool(np.concatenate(m.tips)[:, 2].min() > 0.12),
         parts=[dict(name=p, on=m.on.get(p), under=p in m.under, pin=pc(s.spot(m.pins[p])), file=f"{p}.png", **({"bare": f"{p}.bare.png", "worn": bare[p]} if p in bare else {}), **({"with": m.along[p]} if p in m.along else {}), **({"bend": b} if (b := _weights(s, p)) else {})) for p in made],
         face=dict(on=m.faces[0].part, pieces={k: dict(box=box(boxes[k]), moods=face[k]) for k in ("left", "right", "mouth") if k in face}) if face else None,
     )

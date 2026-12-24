@@ -1,163 +1,307 @@
 <p align="center">
-  <img src="examples/banner.webp" width="100%" alt="Three furry mascots in front of the name mascot-skills: a strawberry with a chef's hat, somebody in a duck suit with a magnifying glass, and a teal monster with headphones" />
+  <img src="docs/banner.webp" width="860" alt="mascot-skills. A row of 3D mascots, among them JC in his furry carabao suit, who waves" />
 </p>
 
-# mascot-skills
+<h3 align="center">Tell your AI who you need. Get a 3D mascot of your own.</h3>
 
-Three skills that let your AI agent make an original 3D mascot: with real fur, alive on your website, and ready for your ads. You say who it is. The agent writes a short Python recipe, Blender renders it, and you never have to open Blender.
+<p align="center">
+  It draws the character, gives it things to hold, brings it to life on your website,<br />
+  and turns it into an app icon, stickers and ads. You never open Blender. Free and open source.
+</p>
 
-```bash
-npx skills add espinajc2004-max/mascot-skills
-```
+<p align="center">
+  <a href="#install"><img src="docs/apps/claude-code.svg" height="42" alt="Claude Code" /></a>
+  <a href="#install"><img src="docs/apps/claude.svg" height="42" alt="Claude" /></a>
+  <a href="#install"><img src="docs/apps/codex.svg" height="42" alt="Codex" /></a>
+  <a href="#install"><img src="docs/apps/chatgpt.svg" height="42" alt="ChatGPT" /></a>
+  <a href="#install"><img src="docs/apps/cursor.svg" height="42" alt="Cursor" /></a>
+  <a href="#install"><img src="docs/apps/gemini-cli.svg" height="42" alt="Gemini CLI" /></a>
+  <a href="#install"><img src="docs/apps/github-copilot.svg" height="42" alt="GitHub Copilot" /></a>
+  <a href="#install"><img src="docs/apps/windsurf.svg" height="42" alt="Windsurf" /></a>
+  <a href="#install"><img src="docs/apps/opencode.svg" height="42" alt="OpenCode" /></a>
+  <a href="#install"><img src="docs/apps/cline.svg" height="42" alt="Cline" /></a>
+  <a href="#install"><img src="docs/apps/zed.svg" height="42" alt="Zed" /></a>
+</p>
 
-It works with Claude, ChatGPT and Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode and every other agent that reads `SKILL.md`. [Here are all the ways to install it](#install).
+<br />
 
-## Three examples
+## Say who you need
 
-All three were made with these skills, from the brief that is written above them. Body, arms and tail are one skin with one fur, so nothing looks stuck on.
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/ask-phone.webp" />
+  <img src="docs/ask.webp" width="100%" alt="JC, somebody small in a furry carabao suit, waves. Next to him the same mascot at a party, in a graduation cap, in a hard hat, and asleep in a nightcap" />
+</picture>
 
-### Presa
+The bubbles are the kind of thing you type. You get the whole character, from the horns to the feet, and it stays the same one in every new picture.
 
-> A mascot for a small bakery. Sweet, a little proud of its bread, and easy to spot on a paper bag.
+This is JC. He came first: he lives at [jcportfolio.dev](https://www.jcportfolio.dev/), and these skills are how he was made, written down so that your AI can make somebody new.
+
+## Any body you can think of
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/kinds-phone.webp" />
+  <img src="docs/kinds.webp" width="100%" alt="Twelve mascots: one little toy in a corn suit, a shark suit and a cactus suit, a television with arms and legs, a ghost with a lamp, a flame with dark glasses, a cloud with an umbrella, a glass of halo-halo, an octopus that answers a phone, a turtle with a coin in its shell, a running parcel, and a whale in a hard hat" />
+</picture>
+
+With feet or without. Furry, smooth or made of glass. Two arms or eight. Each of these twelve is a short recipe in this repository, so your AI starts from the one that is nearest and makes it yours. [See them up close](examples/kinds)
+
+## Things, not only characters
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/things-phone.webp" />
+  <img src="docs/things.webp" width="100%" alt="Thirty 3D things, among them a mug, an iced drink, a gift, a trophy, a rocket, a camera, a phone, a laptop, a light bulb, a bell, a gamepad and glasses" />
+</picture>
+
+3D icons for your landing page, rewards for your app, or something for your mascot to hold. 46 are ready, in your colours. For anything else, say what it is.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/hats-phone.webp" />
+  <img src="docs/hats.webp" width="100%" alt="Twelve hats on twelve little furry mascots: cap, beanie, chef, hard hat, sun hat, party hat, crown, graduate, nightcap, headphones, flowers and leaves" />
+</picture>
+
+Twelve hats fit every head, because the head is measured first.
+
+## Your app icon, and the little picture in the browser tab
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/icons-phone.webp" />
+  <img src="docs/icons.webp" width="100%" alt="A phone whose home screen is full of mascot icons, and two browser windows, a light and a dark one, with a small mascot in every tab" />
+</picture>
+
+One picture becomes every size and shape: browser tabs, iPhone, Android, desktop apps, browser extensions. You see it in a tab and on a phone before you choose. And if you like, the mascot in the tab falls asleep when you go to another one.
+
+## Alive on your page, loud in your ads
 
 <p>
-  <img src="examples/presa/film.webp" width="49%" alt="Presa, a furry strawberry, lifts her chef's hat" />
-  <img src="examples/presa/square.jpg" width="49%" alt="An ad for Presa Bakery with the words: Warm at seven." />
+  <img src="docs/sign-in.webp" width="49%" alt="A sign-in page. A furry monster watches what is typed, shuts its eyes at the password, and cheers when somebody is signed in" />
+  <img src="docs/ads.webp" width="49%" alt="One ad in every size: a story, a wide banner, a feed post, a sticker and an app icon, all with the same furry monster" />
 </p>
 
-The [recipe](skills/mascot-maker/recipes/presa.py) is 30 lines long. [More sizes, stickers and the app icon](examples/presa)
+It watches what you type, shuts its eyes at the password, and cheers when you are in. All of that is about 100 KB, and it stands still for people who asked for less motion. In your ads one idea becomes a post, a story, a banner, a sticker and a short film, each in the size that the channel wants.
 
-### Itik
-
-> A mascot for our bug tracker. Developers explain their bugs to a rubber duck, so: a duck. Smart, calm, on your side.
-
-<p>
-  <img src="examples/itik/film.webp" width="49%" alt="Itik, somebody small in a furry duck suit, waves with a magnifying glass" />
-  <img src="examples/itik/square.jpg" width="49%" alt="An ad for Itik. The duck asks: So, what broke?" />
-</p>
-
-The [recipe](skills/mascot-maker/recipes/itik.py) is 55 lines long. [More sizes, stickers and the app icon](examples/itik)
-
-### Tugtog
-
-> A mascot for a music app for teenagers. Loud, warm, a bit silly. It has to dance.
-
-<p>
-  <img src="examples/tugtog/film.webp" width="49%" alt="Tugtog, a teal monster with headphones, dances" />
-  <img src="examples/tugtog/square.jpg" width="49%" alt="An ad for Tugtog with the word Louder, over and over, and the monster in the middle" />
-</p>
-
-The [recipe](skills/mascot-maker/recipes/tugtog.py) is 38 lines long. [More sizes, stickers and the app icon](examples/tugtog)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/moods-phone.webp" />
+  <img src="docs/moods.webp" width="100%" alt="The eight moods of JC: calm, happy, cheer, wow, wink, sleepy, sad and grumpy" />
+</picture>
 
 ## On a real website
 
 <a href="https://www.jcportfolio.dev/">
-  <img src="examples/jcportfolio/film.webp" width="100%" alt="The front page of jcportfolio.dev: two eyes light up in the dark, JC steps into the light in his furry carabao costume, and a hard hat lands on his head" />
+  <img src="examples/jcportfolio/film.webp" width="100%" alt="The front page of jcportfolio.dev: two eyes light up in the dark, JC steps into the light in his furry carabao suit, and a hard hat lands on his head" />
 </a>
-<p>
-  <img src="examples/jcportfolio/projects.webp" width="49%" alt="The projects of the portfolio on a carousel, each with a small mascot of its own" />
-  <img src="examples/jcportfolio/404.webp" width="49%" alt="The 404 page of the portfolio: JC sits on a ledge and holds a sign that says 404" />
-</p>
 
-**[jcportfolio.dev](https://www.jcportfolio.dev/)** is where these skills come from. JC opens the site, follows your pointer, puts on a hat for every side of his owner, stamps your message when you send it, and sits on the 404 page with a sign. Every project there has a small mascot of its own.
+[jcportfolio.dev](https://www.jcportfolio.dev/) opens with him, and he follows your pointer, changes hats, and stamps your message when you send it. It is still a light page: his picture is 95 KB on a desktop and 34 KB on a phone.
 
-It is still a light page: the picture of JC in the hero is 95 KB on a desktop and 34 KB on a phone.
-
-## What is in it
-
-| Skill | What your agent can do with it |
-| --- | --- |
-| [mascot&#8209;maker](skills/mascot-maker/SKILL.md) | Design a mascot and render it: fur, eyes, costumes, twelve hats, glasses, signs, poses and eight moods. It also exports light WebP pictures, a favicon and app icons. |
-| [mascot&#8209;motion](skills/mascot-motion/SKILL.md) | Make it live on a page: it breathes, blinks, looks at the pointer, waves, jumps, dances and talks. For plain HTML, React, Next.js, Vue and Svelte. |
-| [mascot&#8209;ads](skills/mascot-ads/SKILL.md) | Turn it into posts, stories, banners, stickers and looping films, in the exact size of every channel. |
+<br />
 
 ## Install
 
-### Any agent, with one command
+One command works for nearly every app. It asks which skills you want and where to put them. It needs [Node.js](https://nodejs.org/) 22.20 or later.
 
 ```bash
 npx skills add espinajc2004-max/mascot-skills
 ```
 
-It asks which skills you want and for which agents. To get all three without questions, in every project you have:
+Or open yours:
 
-```bash
-npx skills add espinajc2004-max/mascot-skills --skill '*' -a claude-code -a codex -a cursor -g -y
-```
+<details>
+<summary><img src="docs/apps/claude-code-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Claude Code</b></summary>
+<br />
 
-Other names for `-a` are `gemini-cli`, `github-copilot`, `windsurf`, `opencode`, `cline`, `zed` and [many more](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Later, `npx skills update` brings you the newest version. The command needs Node.js 22.20 or later.
-
-### Claude Code, as a plugin
+Type these two in Claude Code:
 
 ```
 /plugin marketplace add espinajc2004-max/mascot-skills
+```
+
+```
 /plugin install mascot-skills@mascot-skills
 ```
 
-### Codex, as a plugin
+</details>
+
+<details>
+<summary><img src="docs/apps/claude-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Claude</b>, on the web, the desktop or your phone</summary>
+<br />
+
+1. On the web or in the desktop app open [Customize, Plugins](https://claude.ai/customize/plugins).
+2. Choose **Add**, then **Add marketplace**, and paste `https://github.com/espinajc2004-max/mascot-skills`.
+3. Add **mascot-skills** from it. It then works in all your chats, also on your phone.
+
+Or download [mascot-skills.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-skills.zip) and choose **Add**, then **Upload plugin**.
+
+Code execution has to be on in your settings, and Blender has to be fetched. Where the app does not allow that, Claude still writes the recipe and you render it on your computer. [Help from Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+</details>
+
+<details>
+<summary><img src="docs/apps/codex-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Codex</b></summary>
+<br />
 
 ```bash
 codex plugin marketplace add espinajc2004-max/mascot-skills
 codex plugin add mascot-skills@mascot-skills
 ```
 
-### The Claude app and ChatGPT
+</details>
 
-Download the three files: [mascot-maker.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-maker.zip), [mascot-motion.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-motion.zip) and [mascot-ads.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-ads.zip). Then upload them one by one:
+<details>
+<summary><img src="docs/apps/chatgpt-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>ChatGPT</b>, on Business, Enterprise, Healthcare and Edu plans</summary>
+<br />
 
-- **Claude**: open [claude.ai/plugins](https://claude.ai/plugins), choose Add, then Upload plugin. Code execution has to be on. [Help from Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-- **ChatGPT**: open Skills, choose Create, then Upload from your computer. This is for Business, Enterprise, Healthcare and Edu plans. [Help from OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+1. Download [mascot-maker.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-maker.zip) first, then the others you want: [props](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-props.zip), [icons](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-icons.zip), [motion](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-motion.zip), [ads](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-ads.zip).
+2. In ChatGPT open **Skills**, choose **Create**, then **Upload from your computer**, one file at a time.
 
-### By hand
+Where ChatGPT may not fetch Blender, it still writes the recipe and you render it on your computer. [Help from OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
-Copy the folders from [`skills/`](skills) to where your agent looks for them:
+</details>
 
-| Agent | In one project | In all of them |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode and most others | `.agents/skills/` | `~/.agents/skills/` |
+<details>
+<summary><img src="docs/apps/cursor-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Cursor</b></summary>
+<br />
 
-## Use it
+```bash
+npx skills add espinajc2004-max/mascot-skills --skill '*' -a cursor
+```
 
-Just ask. The agent picks the right skill by itself.
+</details>
 
-- "Make three mascots for my laundry app and show them side by side. The app is mint green."
-- "I like the second one. Give it a yellow raincoat, and an app icon."
-- "Put it on the login page. It looks away while somebody types a password."
-- "Make a 404 picture where it holds a sign."
-- "We launch on Friday. Make a feed post, a story and a web banner with it."
+<details>
+<summary><img src="docs/apps/gemini-cli-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Gemini CLI</b></summary>
+<br />
 
-It makes new characters only. Ask for one that belongs to somebody else and you get an original instead.
+```bash
+npx skills add espinajc2004-max/mascot-skills --skill '*' -a gemini-cli
+```
 
-## Light by default
+</details>
 
-Keeping it light is part of the skills, not something you do afterwards.
+<details>
+<summary><img src="docs/apps/github-copilot-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>GitHub Copilot</b></summary>
+<br />
 
-| What | How light |
+```bash
+npx skills add espinajc2004-max/mascot-skills --skill '*' -a github-copilot
+```
+
+</details>
+
+<details>
+<summary><img src="docs/apps/windsurf-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Windsurf</b></summary>
+<br />
+
+```bash
+npx skills add espinajc2004-max/mascot-skills --skill '*' -a windsurf
+```
+
+</details>
+
+<details>
+<summary><img src="docs/apps/opencode-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>OpenCode</b></summary>
+<br />
+
+```bash
+npx skills add espinajc2004-max/mascot-skills --skill '*' -a opencode
+```
+
+</details>
+
+<details>
+<summary><img src="docs/apps/cline-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Cline</b></summary>
+<br />
+
+```bash
+npx skills add espinajc2004-max/mascot-skills --skill '*' -a cline
+```
+
+</details>
+
+<details>
+<summary><img src="docs/apps/zed-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Zed</b></summary>
+<br />
+
+```bash
+npx skills add espinajc2004-max/mascot-skills --skill '*' -a zed
+```
+
+</details>
+
+<details>
+<summary><img src="docs/apps/any-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Another one, or by hand</b></summary>
+<br />
+
+The first command knows [many more apps](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). With `-g` it installs for all your projects, not only this one.
+
+By hand: copy the folders from [`skills/`](skills) to `.claude/skills/` for Claude Code, or to `.agents/skills/` for most others. In your home folder instead of the project they work everywhere.
+
+</details>
+
+Later, `npx skills update` brings you the newest version.
+
+## Then just ask
+
+```text
+Make three mascots for my laundry app and show them side by side. The app is mint green.
+```
+
+```text
+I like the second one. Give it a yellow raincoat, and make the app icon.
+```
+
+```text
+Put it on the login page. It should look away while somebody types a password.
+```
+
+```text
+We launch on Friday. Make a feed post, a story and a web banner with it.
+```
+
+You see quick sketches first, whole characters side by side. You pick one, say what is off, and only then it makes the big, clean pictures.
+
+> [!TIP]
+> **Use the strongest model you have.** Your AI is the designer here: it writes the recipe, looks at its own sketches and corrects them. A bigger model sees more and fixes more, so the mascot comes out better. In Claude that is Opus or Fable rather than Haiku; in other apps, the largest one with reasoning. A small model works too, but plan for more rounds.
+
+## Questions people ask
+
+**Do I have to know Blender?**
+No. Your AI writes a short recipe and Blender works in the background, without a window.
+
+**Can it make the whole body?**
+Yes. Head, arms, hands, feet, suit, hat and whatever it holds, as one 3D character, in every pose and mood you ask for.
+
+**Can it make anything?**
+Nearly. Animals, monsters, food, robots, ghosts, your own product with a face. It makes soft, toy-like characters, not realistic people. And it makes new ones only: ask for a character that belongs to somebody else and you get an original instead.
+
+**How long does it take?**
+A sketch takes about 15 seconds. A large, final picture takes 4 to 6 minutes on two processor cores without a graphics card.
+
+**What does my computer need?**
+An AI app that may run commands. The first time it fetches Blender: 400 MB to download and 1 GB on disk, in one folder of your project, and it tells you before it does. If you have Blender 4.2 or later, it uses that. For ads and films it also needs Chrome or Edge, and ffmpeg for MP4. It is tested on Linux with Blender 4.2 and 5.3. Blender exists for Windows and macOS as well, but we have not tried it there yet.
+
+**Will it make my website slow?**
+A mascot that moves is 105 to 130 KB, with a script of 8 KB and no library. Nothing shifts when it appears, and nothing runs while nobody sees it. The details are in the notes on [pictures](skills/mascot-maker/references/performance.md) and on [motion](skills/mascot-motion/references/performance.md).
+
+**May I use it for my business?**
+Yes, and you may sell what you make with it.
+
+## What is inside
+
+| Skill | What your AI can do with it |
 | --- | --- |
-| A mascot that moves on a page | 105 to 130 KB in all, with its still picture |
-| The script for all of them | 20 KB, 8 KB after compression, no library |
-| Layout shift when it comes in | 0 |
-| Off screen or in a hidden tab | nothing runs |
-| For people who want less motion or save data | one still picture and nothing else |
-| Every exported picture | gets a budget in KB, and the script says so when it does not fit |
-| A draft render | about 15 seconds on two processor cores, no graphics card |
-| A final render, 1600 px | 4 to 6 minutes on the same two cores |
+| [mascot&#8209;maker](skills/mascot-maker/SKILL.md) | Design a mascot and render it, in every pose, mood and size |
+| [mascot&#8209;props](skills/mascot-props/SKILL.md) | Make things in the same look: 3D icons, rewards, hats, glasses, something to hold |
+| [mascot&#8209;icons](skills/mascot-icons/SKILL.md) | Make the app icon, the favicon and every size of both |
+| [mascot&#8209;motion](skills/mascot-motion/SKILL.md) | Bring it to life on a page. For plain HTML, React, Next.js, Vue and Svelte |
+| [mascot&#8209;ads](skills/mascot-ads/SKILL.md) | Make posts, stories, banners, stickers and short films |
 
-The details are in the notes on [rendering and pictures](skills/mascot-maker/references/performance.md) and on [motion](skills/mascot-motion/references/performance.md).
-
-## What it needs
-
-- An agent that can run Python and commands.
-- Blender, without its window. The agent can fetch it as a Python module (400 MB to download and 1 GB on disk, in one folder of your project, and it tells you first), or it uses Blender 4.2 or later if you have it. An app that keeps its agent offline cannot fetch it. There the agent can still write the recipe, and you render it on your own computer.
-- For ads and films: Chrome or Edge, or Playwright, and ffmpeg for MP4.
-
-Tested on Linux with Blender 4.2 and 5.3. Blender's Python module also exists for Windows and macOS.
+Three finished examples with all their pictures: [Presa](examples/presa), a strawberry for a bakery, [Itik](examples/itik), a duck for a bug tracker, and [Tugtog](examples/tugtog), a monster for a music app.
 
 ## License
 
-[MIT](LICENSE), for the skills, the recipes, and the pictures of Presa, Itik and Tugtog. Use them, change them, and sell what you make with them.
+[MIT](LICENSE), for the skills, the recipes and the pictures of every mascot and thing made for this project. Use them, change them, and sell what you make with them.
 
-JC and the small mascots of [jcportfolio.dev](https://www.jcportfolio.dev/) are the face of that site. Their pictures in [`examples/jcportfolio`](examples/jcportfolio) are only here to look at, and are not part of the license.
+JC and the small mascots of [jcportfolio.dev](https://www.jcportfolio.dev/) are the face of that site. Their pictures are only here to look at, and are not part of the license.
+
+The names and logos of the apps above belong to their owners. This project is not made or endorsed by them.
 
 Made by [Jc Espina](https://www.jcportfolio.dev/).

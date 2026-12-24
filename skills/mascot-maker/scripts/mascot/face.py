@@ -31,19 +31,25 @@ def turned_to(n):
 class Face:
     """One face on a body. Mascot.face() keeps what it was asked for; build() makes it, in any mood."""
 
-    def __init__(self, on, z, apart=0.5, x=0.0, size=1.0, eyes="bead", mouth="smile", mouth_z=None, ink=INK, glow=None, iris="#ff9d1c", white="#fbf8ff", r=None, lid=None, drop=0.0, look_at=(0.0, 0.04), out=0.95, mouth_size=1.0, tongue=TONGUE, inside=INSIDE, glints=True, pupil=1.0, mood=None):
+    def __init__(self, on, z, apart=0.5, x=0.0, size=1.0, eyes="bead", mouth="smile", mouth_z=None, ink=None, glow=None, iris="#ff9d1c", white="#fbf8ff", r=None, lid=None, drop=0.0, look_at=(0.0, 0.04), out=0.95, mouth_size=1.0, tongue=TONGUE, inside=INSIDE, glints=True, pupil=1.0, mood=None):
         self.on, self.z, self.apart, self.x, self.size, self.eyes, self.mouth = on, z, apart, x, size, eyes, mouth
-        self.ink, self.glow, self.iris, self.white, self.r, self.lid, self.drop = ink, glow, iris, white, r, lid, drop
+        self.ink, self.glow, self.iris, self.white, self.r, self.lid, self.drop = ink or ("#bff6ff" if eyes == "light" else INK), glow, iris, white, r, lid, drop
         self.look_at, self.out, self.mouth_size, self.tongue, self.inside, self.glints = look_at, out, mouth_size, tongue, inside, glints
         self.pupil, self.always, self.made = pupil, mood, False
         self.mouth_z = z - (0.27 if eyes == "bead" else 0.42) * size if mouth_z is None else mouth_z
         self.part = "body"
+
+    def paint(self, name, rough=0.17):
+        """What lines are drawn with: wet ink, or light on a screen."""
+        return look.material(name, self.ink, "light", glow=1.0) if self.eyes == "light" else look.material(name, self.ink, "wet", rough=rough)
 
     # ---- eyes ------------------------------------------------------------------
 
     def radii(self):
         if self.eyes == "goggle":
             return self.r or 0.2 * self.size
+        if self.eyes == "light":
+            return self.r or (0.07 * self.size, 0.02, 0.125 * self.size)
         return self.r or (0.094 * self.size, 0.056 * self.size, 0.146 * self.size)
 
     def eye(self, m, side, how, deep):
@@ -54,9 +60,15 @@ class Face:
             up = 1 if how == "arc" else -1
             t = np.linspace(-1, 1, 15)
             pts = [self.on.at(x + r[0] * 1.2 * k, z + up * r[2] * (0.36 - 0.74 * k * k) * (1 if up > 0 else 0.8))for k in t]
-            line = tube([q + w * (deep + r[0] * 0.12) for q, w in pts], r[0] * 0.31, taper=lambda u: 1 - 0.25 * abs(2 * u - 1) ** 3, sides=24)
-            m._put(line, look.material("line", self.ink, "wet"), name="eye", face=("left", "right")[side > 0], eye=True)
+            line = tube([q + w * (deep + r[0] * 0.12) for q, w in pts], r[0] * (0.31 if self.eyes != "light" else 0.42), taper=lambda u: 1 - 0.25 * abs(2 * u - 1) ** 3, sides=24)
+            m._put(line, self.paint("line"), name="eye", face=("left", "right")[side > 0], eye=True)
             m.clear += [(q + w * deep, r[0] * 0.4) for q, w in pts]
+            return
+        if self.eyes == "light":
+            # A lamp behind the glass of a screen: flat, and as bright in the shade.
+            w, h = {"open": (r[0], r[2]), "wide": (r[0] * 1.45, r[2] * 0.95), "low": (r[0] * 1.1, r[2] * 0.66)}[how]
+            edge = lambda X, Z: np.hypot(X - x, np.maximum(np.abs(Z - z + (0.3 * r[2] if how == "low" else 0)) - (h - w if h > w else 0), 0)) - w
+            m._put(on_skin(self.on, edge, 0.02 * self.size, (x - 2 * w, x + 2 * w, z - 2 * h, z + 2 * h), soft=0.008), self.paint("eye"), name="eye", face=("left", "right")[side > 0])
             return
         if how == "wide":
             r = r * (1.16, 1, 1.04)
@@ -122,13 +134,13 @@ class Face:
         for t in np.linspace(-1, 1, 9):
             q, n = self.on.at(x + side * w * t, self.z + h * 1.42 + w * tilt * t - w * 0.1 * t * t)
             pts.append(q + n * (deep + 0.02))
-        m._put(tube(pts, 0.024 * self.size, taper=lambda u: 1 - 0.4 * abs(2 * u - 1) ** 2), look.material("brow", self.ink, "wet"), name="brow", face=("left", "right")[side > 0], eye=True)
+        m._put(tube(pts, 0.024 * self.size, taper=lambda u: 1 - 0.4 * abs(2 * u - 1) ** 2), self.paint("brow"), name="brow", face=("left", "right")[side > 0], eye=True)
 
     # ---- mouths ----------------------------------------------------------------
 
     def lips(self, m, how, deep):
         s, z0 = self.size * self.mouth_size, self.mouth_z
-        ink = lambda: look.material("lip", self.ink, "wet", rough=0.3)
+        ink = lambda: self.paint("lip", 0.3)
         piece = dict(face="mouth")
         line = {
             "smile": (0.118, 0.056, 0.026),
@@ -162,6 +174,9 @@ class Face:
         rim, box = deep + 0.016 * s, (self.x - w * 1.1, self.x + w * 1.1, z1 - h * 1.1, z1 + h * (1.1 if how == "o" else 0.32))
         low = lambda X, Z: rim * (1 - 0.72 * np.clip(-edge(X, Z) / (0.34 * min(w, h)), 0, 1) ** 0.7)
         fine = 0.0045 * max(1, s)
+        if self.eyes == "light":
+            m._put(on_skin(self.on, edge, 0.02 * s, box, soft=0.008).mesh(fine), ink(), name="mouth", **piece)
+            return
         m._put(on_skin(self.on, edge, low, box, soft=0.012 * s).mesh(fine), look.material("inside", self.inside, "wet", rough=0.35, coat=0.5), name="mouth", **piece)
         if how != "o":
             tz, tw, th = z1 - h * 0.86, w * 0.6, h * 0.42

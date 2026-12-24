@@ -8,7 +8,7 @@ from mathutils import Matrix
 
 from . import fur as F, look
 from .face import MOODS, Face
-from .shapes import Mesh, Shape, ball, smax, tube, turning
+from .shapes import Mesh, Shape, ball, cord, curve, smax, tube, turning
 from .shapes import limb as _limb
 from .wardrobe import board, bubble
 
@@ -28,6 +28,7 @@ class Mascot:
         self.furs, self.faces, self.clear, self.bare, self.hairs, self.notes = [], [], [], [], 0, []
         self.tips = []  # the ends of the hairs, to know how big the picture has to be
         self.limbs, self.roots, self.along, self.cuts = {}, [], {}, set()
+        self.tipped = None
 
     # ---- parts, for a puppet -----------------------------------------------------
 
@@ -57,19 +58,28 @@ class Mascot:
 
         `r` is how thick it is where it starts and `r2` at its end, `soft` how far it flows into the body. On a page
         mascot-motion bends it at the shoulder like a plush toy, so give it the pose from which it can go up and down: out
-        to the side. Names as for part()."""
+        to the side. `elbow` is a point that it bends at, or a list of them, for a tentacle or a curled tail. Names as for
+        part()."""
         a, b = np.asarray(shoulder, float), np.asarray(hand, float)
         r2 = r * 0.92 if r2 is None else r2
-        if elbow is None:
-            shape = _limb(a, b, r, r2)
-        else:
-            c, rc = np.asarray(elbow, float), (r + r2) / 2
-            shape = _limb(a, c, r, rc).join(_limb(c, b, rc, r2), soft=rc * 0.6)
+        way = np.vstack([a, *([] if elbow is None else np.atleast_2d(np.asarray(elbow, float))), b])
+        if len(way) > 3:
+            way = curve(way, 4 * len(way))
+        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
+        rs = r + (r2 - r) * far / far[-1]
+        bits = [_limb(p, q, u, v) for p, q, u, v in zip(way, way[1:], rs, rs[1:])]
+        shape = bits[0] if len(bits) == 1 else bits[0].join(bits[1], soft=min(r, r2) * 0.6) if len(bits) == 2 else cord(way, rs)
         self.limbs[name] = dict(shape=shape, core=body, pin=a, tip=b, r=max(r, r2), part=self.now)
         out = body.join(shape, soft=soft)
         # Hats and bands are measured on the body, not on its arms.
         out.about = {**body.about, "trunk": body.about.get("trunk", body)}
         return out
+
+    def joint(self, body, name, shoulder, hand, color, look_="rubber", r=0.17, r2=None, elbow=None):
+        """An arm or a leg of another stuff than the body, which it leaves as it is: for robots and other hard things. Put a
+        socket round its beginning, and the hand into `with m.holding(name):`."""
+        self.limb(body, name, shoulder, hand, r, r2, 0.05, elbow)
+        return self.add(self.limbs[name]["shape"], color, look_, name=name)
 
     def holding(self, name):
         """What is made inside `with m.holding("arm-right"):` is in that hand and goes where it goes. Put its handle right
@@ -211,13 +221,59 @@ class Mascot:
             out = float((cover.d(Q) * k).max()) if len(Q) else 0
             if out > 0.03:
                 self.notes.append(f"{name}: the head comes through it by {out:.2f}; put it higher (z) or lean it less")
-        for shape, color, how in items:
+        self._pieces(items, M, name)
+
+    def _pieces(self, items, M, name):
+        """A hat or a thing: a list of (shape, colour, look) or (shape, colour, look, {more}), or of dict(words=...)."""
+        for item in items:
+            if isinstance(item, dict):
+                self.words(item["words"], under=M, **{k: v for k, v in item.items() if k != "words"})
+                continue
+            shape, color, how, more = (*item, {})[:4]
             if how == "fur":
                 mesh = shape.mesh().moved(M)
                 self.furs.append(dict(shape=shape, mesh=mesh, root=look.blend(color, "#000000", 0.06), tip=look.blend(color, "#ffffff", 0.3), low=None, length=0.09, patches=[], lengths=None, where=None, density=1.0, thick=0.0046, comb=(0, 0, -0.15), mess=0.6, tuft=6.0, curl=0.0, through=0.6, lift=None, name=name, seed=11, part=self.now, skin=None, body=self._put(mesh, look.skin(), name=name, hard=False)))
                 self.furs[-1]["body"]["soft"] = True
             else:
-                self._put(shape, look.material(name, color, how), name=name, matrix=M)
+                self._put(shape, look.material(name, color, how, **more), name=name, matrix=M)
+
+    def put(self, thing, at=(0, 0, 0), size=1.0, lean=0.0, nod=0.0, spin=0.0, name="prop"):
+        """One of the things from things.py, or a Thing of your own: m.put(mug(), (1.4, -0.3, 0), 0.8, lean=6). Things are
+        about 1 high and stand on z = 0; `at` is the point under their middle. `lean` tips it to the right, `nod` to you,
+        `spin` turns it round."""
+        M = np.eye(4)
+        M[:3, :3], M[:3, 3] = turning(lean, "y") @ turning(nod, "x") @ turning(spin, "z") * size, at
+        self._pieces(thing.items, M, name)
+        return M
+
+    def hold(self, limb, thing, size=1.0, lean=0.0, nod=0.0, spin=0.0, by=None, out=0.35):
+        """Puts a thing in a hand, held where things of its kind are held: m.hold("arm-right", bulb(), 0.7, lean=12). `by` is
+        another point of the thing to hold it by, `out` how far in front of the middle of the hand it is, in hands."""
+        l = self.limbs[limb]
+        R = turning(lean, "y") @ turning(nod, "x") @ turning(spin, "z") * size
+        at = l["tip"] + np.array([0, -l["r"] * out, 0]) - R @ np.asarray(thing.grip if by is None else by, float)
+        with self.holding(limb):
+            return self.put(thing, at, size, lean, nod, spin)
+
+    def tip(self, lean=0.0, nod=0.0, spin=0.0, up=0.0, about=(0, 0, 1.2)):
+        """All of it at once, with everything it has on: running (lean=12), jumping (up=0.5), falling over (lean=70). It turns
+        about `about` and goes `up` from the ground. For pictures; a mascot that moves on a page is tipped by the page."""
+        self.tipped = turning(lean, "y") @ turning(nod, "x") @ turning(spin, "z"), np.asarray(about, float), float(up)
+
+    def lamp(self, at, color="#ffd27a", power=25.0, size=0.12):
+        """A light that something gives: a bulb in a hand, a candle, a screen. It falls on whatever is near."""
+        l = bpy.data.lights.new("lamp", "POINT")
+        l.energy, l.color, l.shadow_soft_size = power, tuple(look.lin(color)), size
+        o = bpy.data.objects.new("lamp", l)
+        o.location = tuple(map(float, at))
+        bpy.context.scene.collection.objects.link(o)
+
+    def where(self, p):
+        """Where a point is after tip()."""
+        if not self.tipped:
+            return np.asarray(p, float)
+        R, c, up = self.tipped
+        return (np.asarray(p, float) - c) @ R.T + c + (0, 0, up)
 
     def band(self, on, z, color, r=0.055, out=0.03, look_="cloth", lean=0.0, nod=0.0, rows=1, name="band"):
         """A band right round it at the height z: a belt, a strap, a scarf (r=0.12), a sweatband (rows=3)."""
@@ -248,7 +304,8 @@ class Mascot:
             for t in (0.4, 0.72, 0.9, 0.985):
                 # On top of the fur, all the way round.
                 q, n = on.at(side[0][0] + (s * abs(x1) - side[0][0]) * t, z + 0.02)
-                side.append(q + n * (out + 0.02))
+                n = n * (1, 1, 0)
+                side.append(q + n / np.linalg.norm(n) * (out + 0.02))
             self.tube(side, thick * 0.9, color, "gloss", name=name)
         y = on.front(0, z) - out
         g = apart / 2 - r
@@ -263,7 +320,7 @@ class Mascot:
             self.add(wing.scale(size), color, look_, at=c, name=name)
         self.add(ball((0, -0.02, 0), (0.07 * size, 0.075 * size, 0.08 * size)), look.blend(color, "#000000", 0.15), look_, at=c, name=name)
 
-    def words(self, text, high, color, at=(0, 0, 0), nod=0.0, lean=0.0, look_="clay", deep=0.05, puff=0.05, font=None, spread=1.0, wide=None):
+    def words(self, text, high, color, at=(0, 0, 0), nod=0.0, lean=0.0, look_="clay", deep=0.05, puff=0.05, font=None, spread=1.0, wide=None, under=None):
         """Fat letters, their middle at `at`, looking to the front. For signs, bubbles and badges. They get smaller when
         they would be wider than `wide`. `font` is the path of a .ttf or .otf; a heavy, round one looks best."""
         cu = bpy.data.curves.new("words", "FONT")
@@ -291,7 +348,7 @@ class Mascot:
         bpy.context.scene.collection.objects.link(o)
         M = np.eye(4)
         M[:3, :3], M[:3, 3] = turning(lean, "y") @ turning(nod, "x") @ turning(90, "x"), at
-        o.matrix_world = Matrix(M.tolist())
+        o.matrix_world = Matrix((M if under is None else under @ M).tolist())
         r = o.modifiers.new("remesh", "REMESH")
         r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", max(0.006, high * 0.022), True
         s = o.modifiers.new("smooth", "SMOOTH")
@@ -317,8 +374,17 @@ class Mascot:
         bpy.context.view_layer.update()
         look_from = np.asarray(eye_of_camera, float)
         look_from /= np.linalg.norm(look_from)
+        if self.taken_apart:
+            self.tipped = None
         for i, j in enumerate(self.furs):
-            self._grow(i, j, look_from, px)
+            self._grow(i, j, look_from if not self.tipped else self.tipped[0].T @ look_from, px)
+        if self.tipped:
+            M = np.eye(4)
+            M[:3, :3], M[:3, 3] = self.tipped[0], self.where((0, 0, 0))
+            for o in bpy.context.scene.objects:
+                o.matrix_world = Matrix(M.tolist()) @ o.matrix_world
+            bpy.context.view_layer.update()
+            self.tips = [self.where(t) for t in self.tips]
         for o in bpy.context.scene.objects:
             if o.type == "MESH":
                 co = np.empty(len(o.data.vertices) * 3)
@@ -334,7 +400,7 @@ class Mascot:
         count = int(F.area_of(j["mesh"]) * dens)
         P, N = F.scatter(j["mesh"], count, rng)
         # What faces away is never seen.
-        keep = (N @ look_from > -0.45) & (P[:, 2] > 0.012)
+        keep = (N @ look_from > -0.45) & ((P[:, 2] > 0.012) | bool(self.tipped))
         if j["where"]:
             keep &= j["where"](P, N)
         hood = j["shape"].about.get("hood")

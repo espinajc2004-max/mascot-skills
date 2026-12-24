@@ -25,10 +25,14 @@ LOOKS = dict(
     soft=dict(rough=0.6, sss=0.16, sheen=0.12, bump=0.12, grain=2.2),
     cloth=dict(rough=0.78, sheen=0.35, bump=0.35, grain=9),
     gloss=dict(rough=0.32, sss=0.06, coat=0.35, bump=0.06, grain=3),
+    vinyl=dict(rough=0.4, sss=0.16, coat=0.28, coat_rough=0.2, bump=0.05, grain=2),
     rubber=dict(rough=0.45, coat=0.1, sheen=0.1),
     wet=dict(rough=0.17, coat=1.0, coat_rough=0.02),
-    metal=dict(rough=0.2, metal=0.9, coat=0.5),
+    metal=dict(rough=0.24, metal=0.5, coat=0.6, glow=0.09),
     flat=dict(rough=0.9),
+    glass=dict(rough=0.12, coat=1.0, coat_rough=0.02, clear=0.88),
+    jelly=dict(rough=0.18, coat=0.8, coat_rough=0.05, sss=0.55, deep=0.45, clear=0.3, pale=0.4),
+    light=dict(rough=0.9, glow=1.0),
 )
 
 
@@ -39,7 +43,7 @@ def _bsdf(m):
 def material(name, color, look="clay", spots=(), **more):
     """`color` is one "#hex", or several of them from the bottom of the thing to its top. `spots` are soft patches of
     another colour on it: (point, radius, "#hex"), for cheeks."""
-    k = {**dict(rough=0.5, coat=0.0, coat_rough=0.16, sss=0.0, sheen=0.0, bump=0.0, grain=3.0, metal=0.0, glow=0.0), **LOOKS[look], **more}
+    k = {**dict(rough=0.5, coat=0.0, coat_rough=0.16, sss=0.0, sheen=0.0, bump=0.0, grain=3.0, metal=0.0, glow=0.0, clear=0.0, pale=0.86, deep=0.12), **LOOKS[look], **more}
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -51,7 +55,7 @@ def material(name, color, look="clay", spots=(), **more):
     if k["sss"]:
         b.inputs["Subsurface Weight"].default_value = k["sss"]
         b.inputs["Subsurface Radius"].default_value = (1, 0.5, 0.7)
-        b.inputs["Subsurface Scale"].default_value = 0.12
+        b.inputs["Subsurface Scale"].default_value = k["deep"]
     if k["sheen"]:
         b.inputs["Sheen Weight"].default_value, b.inputs["Sheen Roughness"].default_value = k["sheen"], 0.45
     if k["glow"]:
@@ -95,6 +99,20 @@ def material(name, color, look="clay", spots=(), **more):
                 L(last.outputs["Normal"], d.inputs["Normal"])
             last = d
         L(last.outputs["Normal"], b.inputs["Normal"])
+    if k["clear"]:
+        # Thin: what is behind it shows through in the middle, and its edges are there. Nothing is bent, so it stays clean
+        # with few samples, and the page shows through it as well.
+        way, much, see, mix = N("ShaderNodeLayerWeight"), N("ShaderNodeMapRange"), N("ShaderNodeBsdfTransparent"), N("ShaderNodeMixShader")
+        way.inputs["Blend"].default_value, much.interpolation_type = 0.42, "SMOOTHSTEP"
+        much.inputs[1].default_value, much.inputs[2].default_value, much.inputs[3].default_value, much.inputs[4].default_value = 0.1, 1, 1 - k["clear"], min(1, 1.45 - 0.7 * k["clear"])
+        see.inputs[0].default_value = (*lin(blend(colors[-1], "#ffffff", k["pale"])), 1)
+        out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+        L(way.outputs["Facing"], much.inputs[0])
+        L(much.outputs[0], mix.inputs[0])
+        L(see.outputs[0], mix.inputs[1])
+        L(b.outputs[0], mix.inputs[2])
+        L(mix.outputs[0], out.inputs["Surface"])
+        m["clear"] = True
     return m
 
 

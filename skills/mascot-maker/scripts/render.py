@@ -56,6 +56,7 @@ def main():
     o = arguments()
     try:
         import bpy  # noqa: F401
+        import numpy as np
     except ImportError:
         sys.exit("Blender is not here yet. Run: python doctor.py")
     from mascot import MOODS, Mascot
@@ -110,9 +111,13 @@ def main():
                     s.ground(file)
                 info = dict(size=s.size, px=round(px, 2), ground=s.spot((0, 0, 0)), pose=pose, mood=mood, turn=o.turn)
                 if m.faces:
-                    # Where to look for an icon: the middle of its face, and half of what should be round it.
-                    f = m.faces[0]
-                    info["face"] = [*s.spot(f.on.at(f.x, f.z - 0.05)[0]), round(1.06 * px, 1)]
+                    # For icons: the middle of its face (of the suit and of who is in it together) with half of what should
+                    # be round it, and the same up close for the one that talks.
+                    at = lambda f: np.array(s.spot(m.where(f.on.at(f.x, f.z - 0.05)[0])))
+                    f = next((f for f in m.faces if not f.always), m.faces[0])
+                    info["face"] = [*(round(float(v), 1) for v in np.mean([at(k) for k in m.faces], 0)), round(1.06 * px, 1)]
+                    near = m.where(f.on.at(f.x, (f.z + f.mouth_z) / 2 + 0.04)[0])
+                    info["near"] = [*s.spot(near), round((f.apart / 2 + 0.36 * f.size) * 1.5 * px, 1)]
                 file.with_suffix(".json").write_text(json.dumps(info), encoding="utf-8")
             print(f"{file}  {s.size[0]} x {s.size[1]}  {m.hairs // 1000}k hairs, {built:.0f} s to build, {time.time() - t - built:.0f} s to render", flush=True)
             t = time.time()

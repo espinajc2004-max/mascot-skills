@@ -17,6 +17,11 @@
 | It stands on a point | nothing cut it off | `.flat()` at the end of the body |
 | A part is missing | it is behind something, or outside its own box | for a Shape of your own, make `lo` and `hi` bigger |
 | `nothing of the shape is at x=..., z=...` | `front()` and `at()` were asked for a place beside the body | go closer to the middle; the message says how far the body goes |
+| `RecursionError` | a Shape whose function uses the name that it is given to: `body = Shape(lambda ...: body.fn(...))` | `body = body.shaped(lambda d, X, Y, Z: ...)` |
+| Glass is grainy | few samples, and much behind it | `--samples 40` for this picture; without fur that stays fast |
+| It looks like plastic, or like a toy that nobody made | one smooth look all over | a second one on the same body: cloth on vinyl, metal on clay, a bit of fur |
+| It stands like a figure on a shelf | it is straight | `m.tip(lean=10, spin=-15)`, one foot off the ground, the arms not alike |
+| A floater looks as if it fell short of the ground | it hangs too low | 0.3 to 0.5 of air under it, and `--ground` for the shadow that shows it |
 | The picture is empty or crashes at once | an old Blender | 4.2 or later; `python scripts/doctor.py` says which one is used |
 | Puppet: headphones or a scarf lie on top of everything | they go round the body on both sides | `m.part("headphones", pin=..., cut=True)` |
 | Puppet: an arm drags something along that it does not hold | it passes in front of it | another pose for the arm, or that thing in a `part` |

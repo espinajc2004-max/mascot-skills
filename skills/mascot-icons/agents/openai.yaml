@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mascot icons"
+  short_description: "App icon, favicon and every size of both from one picture"
+  brand_color: "#7b45f5"
+  default_prompt: "Make the app icon and the browser tab icon of this project from its mascot."

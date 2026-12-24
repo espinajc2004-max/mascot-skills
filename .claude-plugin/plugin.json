@@ -1,7 +1,7 @@
 {
   "name": "mascot-skills",
-  "version": "1.0.0",
-  "description": "Design, render and animate original 3D mascots with real fur, for apps, websites and ads. Blender from a short Python recipe, light enough for the web.",
+  "version": "1.1.0",
+  "description": "Design, render and animate original 3D mascots, for apps, games, websites and ads: furry, smooth, with feet or without, with things to hold, an app icon and a favicon. Blender from a short Python recipe, light enough for the web.",
   "author": {
     "name": "John Carlo Espina",
     "url": "https://www.jcportfolio.dev/"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/espinajc2004-max/mascot-skills",
   "repository": "https://github.com/espinajc2004-max/mascot-skills",
   "license": "MIT",
-  "keywords": ["mascot", "character", "3d", "blender", "fur", "animation", "web-component", "stickers", "ads", "design"]
+  "keywords": ["mascot", "character", "3d", "3d-icons", "app-icon", "favicon", "blender", "fur", "animation", "web-component", "stickers", "ads", "design"]
 }

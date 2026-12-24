@@ -44,6 +44,7 @@ const CSS = `
 .bone{position:absolute;inset:0;pointer-events:none}
 .cut,canvas{position:absolute;background-repeat:no-repeat}
 .whole{animation:breathe 2.6s ease-in-out infinite alternate}
+:host([data-floats]) .whole{animation:float 3.1s ease-in-out infinite alternate}
 .lean{rotate:calc(var(--gx,0)*2deg)}
 .body{animation:sway 3.7s ease-in-out infinite alternate}
 .gaze{translate:calc(var(--gx,0)*1.7%) calc(var(--gy,0)*1.3%)}
@@ -54,11 +55,14 @@ const CSS = `
 :host([data-blink]) .eye{scale:1 .07}
 :host(:not([data-live])) *{animation-play-state:paused!important}
 @keyframes breathe{to{transform:scale(1.018,.972)}}
+@keyframes float{from{transform:translateY(1.4%) scale(1.012,.986)}to{transform:translateY(-3.4%) scale(.992,1.012)}}
 @keyframes sway{from{transform:rotate(-1.3deg) skewX(1deg)}to{transform:rotate(1.3deg) skewX(-1deg)}}
 @keyframes hang{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes tip{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 `;
 
+/** Faces whose eyes are shut. */
+const SHUT = new Set(["happy", "sleepy"]);
 /** How the parts move when nobody asks. */
 const HABIT = { hat: "tip", bag: "hang", prop: "tip" };
 /** And how limbs do: how far in degrees, and how long there and back in ms. */
@@ -415,6 +419,8 @@ class MascotPuppet extends (globalThis.HTMLElement ?? class {}) {
       return el;
     };
     this._bones.clear();
+    // Who has no feet hangs in the air and goes up and down.
+    this.toggleAttribute("data-floats", Boolean(this._rig.floats));
     this._pieces = {};
     this._canvas = this._limbs = null;
     const whole = make("bone whole", "whole");
@@ -532,7 +538,8 @@ class MascotPuppet extends (globalThis.HTMLElement ?? class {}) {
     if (enter) this._enter(enter);
     const idle = this.getAttribute("idle");
     const blink = () => {
-      this.dataset.blink = "";
+      // Eyes that are shut already do not blink.
+      if (!SHUT.has(this._mood)) this.dataset.blink = "";
       this._later(() => delete this.dataset.blink, 150);
       this._later(blink, 1700 + Math.random() * 3200);
     };

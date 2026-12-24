@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mascot props"
+  short_description: "3D objects in the same look: icons, rewards, hats, things to hold"
+  brand_color: "#7b45f5"
+  default_prompt: "Make a matching set of 3D objects for the features on this page."

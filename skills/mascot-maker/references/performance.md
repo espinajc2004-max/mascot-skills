@@ -12,6 +12,9 @@ this.
 | `--final` | 1600 px | 22 | 4 to 6 min |
 | `--taken-apart --size 720` | 720 px | 14 | 1 to 1.5 min |
 
+Without fur it is a good deal faster: a smooth toy or a robot of 1000 px takes about 40 s, a single thing of 500 px 5 to 10 s.
+Many arms, glass and a lot of small pieces (the kernels of a corn suit) cost time as well, fur over them most of all.
+
 - **Do not raise the samples.** The denoiser makes 14 look like 64, and 64 take five times as long. Fur is so busy that
   what is left of the noise cannot be seen.
 - Design in drafts only. A final is for a design that somebody has said yes to.

@@ -20,6 +20,8 @@ Write one sentence before you open a file: **who sees it, what they should feel,
 - One line that explains it. No more text than that on the picture; the rest goes in the caption.
 - Nothing that is not true: no invented numbers, prices, quotes, stars or "best". Ask for what you do not know.
 
+A cup, a gift, a phone, a trophy for the scene come from **mascot-props**, in the same light as the mascot.
+
 The mascot has a job in the picture: it says the headline, holds the thing, or is the loudest one in it. If it only stands
 next to the text, change the idea.
 

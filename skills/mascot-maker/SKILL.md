@@ -1,6 +1,6 @@
 ---
 name: mascot-maker
-description: Design and render original 3D mascots with real fur, glossy eyes, costumes, hats and props, with Blender driven by a short Python recipe (no modelling by hand, no image generator). Use it whenever somebody wants a mascot, character, monster, plush, furry logo figure or brand animal for an app, website, theme, ad, empty state, 404 page, app icon or stickers, and to change one they have (new pose, mood, hat, colour, costume or angle), even if they only say "make our app cuter" or "we need a character".
+description: Design and render original 3D mascots - furry creatures, somebody in a costume, round toys that change suits, robots, animals, ghosts and clouds without feet, food and things with a face - with Blender driven by a short Python recipe (no modelling by hand, no image generator). Use it whenever somebody wants a mascot, character, monster, plush, furry logo figure or brand animal for an app, game, website, theme, ad, empty state, 404 page, app icon or stickers, and to change one they have (new pose, mood, hat, colour, costume or angle), even if they only say "make our app cuter" or "we need a character".
 license: MIT
 ---
 
@@ -9,6 +9,9 @@ license: MIT
 You write a recipe of 30 to 80 lines and `scripts/render.py` makes a picture of it with a clear background. The library
 already knows what takes long to get right: fur that stays off the face, hats that are measured to the head, light, and
 framing. What is left is design, so that is where your time goes.
+
+The design is yours, so it is only as good as your eye for it. If you are a small, fast model, tell the person once that a
+larger one will make a better mascot, and then do your best: more drafts, one change at a time.
 
 Paths below are relative to this skill's folder. Run the commands from the project you work in: pictures go to `out/`
 there. Add `out/` and `.mascot-env/` to its `.gitignore`.
@@ -33,11 +36,20 @@ Read `references/design.md` now. It is short, and it is the difference between a
 Then write three directions, one sentence each: **who it is, what it does for the user, and the one thing it has on or
 holds.** Make them different in kind, not only in colour:
 
-| Kind | What it is | Good for | Start from |
+| Kind | What it is | Good for | Start from (`recipes/`) |
 | --- | --- | --- | --- |
-| Lump | one furry shape, one thing on it | small sizes, sets of several, icons | `recipes/presa.py` |
-| Costume | a furry suit with somebody smooth inside | a main character with a story | `recipes/itik.py` |
-| Creature | a whole body with arms, feet, a big face | dancing, waving, holding things | `recipes/tugtog.py` |
+| Lump | one furry shape, one thing on it | small sizes, sets of several, icons | `presa.py` `balyena.py` |
+| Costume | a furry suit with somebody smooth inside | a main character with a story | `itik.py` |
+| Creature | a whole body with arms, feet, a big face | dancing, waving, holding things | `tugtog.py` |
+| Toy | one round smooth body on short legs, and suits to change | games, seasons, running and jumping | `kalaro.py`: corn, shark, cactus |
+| Floater | no feet, it hangs in the air | dark mode, cloud, privacy, empty pages | `multo.py` `ulap.py` |
+| One shape | no arms, no feet: a flame, a drop | streaks, scores, loading | `siga.py` |
+| Thing with a face | the product itself, alive | delivery, food, books | `kahon.py` `halo.py` |
+| Robot | a hard shell and a face made of light | assistants, gadgets | `telebot.py` |
+| Many arms | an octopus, somebody busy | support, many things at once | `pugita.py` |
+| Four feet | the head in front, the back behind | animals that walk, saving, patience | `ipon.py` |
+
+With fur or without: `vinyl`, `clay` and `glass` are as good, and two of them on one body are better than one.
 
 ## 3. Write a recipe
 
@@ -54,7 +66,7 @@ def build(m, pose):                     # the ground is z = 0, it looks at you, 
         m.wear(beanie("#ff5d73"), body, 1.72, lean=-6)
 ```
 
-`references/library.md` lists every shape, look, hat, eye, mouth and prop with its arguments. Read the parts that you
+`references/library.md` lists every shape, look, hat, eye, mouth and thing with its arguments, 46 ready things among them. Read the parts that you
 need. Do not read the library's source for that.
 
 Arms are never stuck on. `body = m.limb(body, "arm-right", shoulder, hand, 0.36, 0.29, soft=0.34)` lets one grow out of
@@ -94,7 +106,7 @@ colour. Not the parts, the steps, or the wireframe: nobody can judge a mascot fr
 <render command> my-mascot.py --taken-apart                 # for a mascot that moves on a page
 python scripts/publish.py out/my-mascot.png --to public/mascots         # light WebP, with the <img> to paste
 python scripts/publish.py out/my-mascot-parts --to public/mascots       # one picture and a rig, for mascot-motion
-python scripts/publish.py out/my-mascot.png --to public --icon "#ffcf26"  # favicon and app icons
+python scripts/publish.py out/my-mascot.png --to public --icon "#ffcf26"  # a quick favicon; mascot-icons makes all of them
 ```
 
 `publish.py` gives every picture a budget and says when it does not fit. Read `references/performance.md` before you
@@ -106,5 +118,7 @@ Keep the recipe in the project. It is the source of the mascot: next month's hat
 
 - It has to move on a page, greet, load, react: the **mascot-motion** skill, with the rig from `--taken-apart`.
 - Posts, stories, banners, stickers, films: the **mascot-ads** skill, with `--final --ground` pictures.
+- An app icon, the picture in the browser tab, every size of both: **mascot-icons**, with a `--size 1900` picture.
+- Something for it to hold or wear, or objects in the same look for the rest of the page: **mascot-props**.
 
 If those skills are not installed, the pictures work anywhere as they are.

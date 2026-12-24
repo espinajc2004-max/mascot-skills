@@ -86,6 +86,13 @@ class Shape:
         """Stands flat on the ground."""
         return self.keep(above(z), soft)
 
+    def shaped(self, fn, more=0.0):
+        """The same, changed point by point: `fn(d, X, Y, Z)` gets the distance `d` that it has there and gives the new one.
+        For ribs, waves, a hem: body.shaped(lambda d, X, Y, Z: d - 0.03 * np.cos(np.arctan2(X, -Y) * 18), 0.03). `more` is by
+        how much it can get bigger."""
+        was = self.fn
+        return Shape(lambda X, Y, Z: fn(was(X, Y, Z), X, Y, Z), self.lo - more, self.hi + more, self.about)
+
     def both(self):
         """This and its mirror image, for ears, arms and feet."""
         m = np.maximum(np.abs(self.lo[0]), np.abs(self.hi[0]))
@@ -125,7 +132,10 @@ class Shape:
 
     def normal(self, P, eps=0.004):
         P = np.asarray(P, float).reshape(-1, 3)
-        g = np.stack([self.d(P + e) - self.d(P - e) for e in np.eye(3) * eps], 1)
+        # All six in one go: what a shape is made of takes longer than the points.
+        e = np.concatenate([np.eye(3), -np.eye(3)]) * eps
+        d = self.d((P[None] + e[:, None]).reshape(-1, 3)).reshape(6, -1)
+        g = (d[:3] - d[3:]).T
         return g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12)
 
     def _first(self, start, way, reach):
@@ -140,9 +150,10 @@ class Shape:
         if i == 0:
             return 0.0
         a, b = t[i - 1], t[i]
-        for _ in range(24):
-            m = (a + b) / 2
-            a, b = (a, m) if self.d(start + m * way)[0] < 0 else (m, b)
+        for _ in range(2):
+            u = np.linspace(a, b, 65)
+            k = max(1, int(np.argmax(self.d(start + u[:, None] * way) < 0)))
+            a, b = u[k - 1], u[k]
         return b
 
     def front(self, x, z):
@@ -298,6 +309,24 @@ def limb(a, b, ra, rb=None):
     return Shape(fn, np.minimum(a, b) - r, np.maximum(a, b) + r)
 
 
+def cord(pts, r):
+    """A sausage along several points, `r` thick at each of them (or everywhere): tentacles, fingers, curled tails."""
+    p = np.asarray(pts, float)
+    r = np.full(len(p), float(r)) if np.ndim(r) == 0 else np.asarray(r, float)
+
+    def fn(X, Y, Z):
+        out = None
+        for a, b, u, v in zip(p, p[1:], r, r[1:]):
+            d = b - a
+            x, y, z = X - a[0], Y - a[1], Z - a[2]
+            t = np.clip((x * d[0] + y * d[1] + z * d[2]) / (d @ d), 0, 1)
+            k = np.sqrt((x - d[0] * t) ** 2 + (y - d[1] * t) ** 2 + (z - d[2] * t) ** 2) - (u + (v - u) * t)
+            out = k if out is None else np.minimum(out, k)
+        return out
+
+    return Shape(fn, (p - r[:, None]).min(0), (p + r[:, None]).max(0))
+
+
 def box(c, size, round=0.08):
     """A box with soft edges; `size` is its whole width, depth and height."""
     c, h = np.asarray(c, float), np.asarray(size, float) / 2
@@ -435,6 +464,90 @@ def on_skin(body, edge, out, box, sink=0.05, soft=None):
         return smax(smax(d - high(X, Z), edge(X, Z), soft), -(d + sink), 0.01)
 
     return Shape(fn, (x0, min(ys) - out - 0.02, z0), (x1, max(ys) + sink + 0.02, z1))
+
+
+# ---- flat shapes, for slab() ---------------------------------------------------
+
+
+def slab(edge, thick, box, round=None, puff=0.0):
+    """A flat shape that stands up and looks at you, as if it was cut out of a board: hearts, stars, arrows, ticks, screens.
+    `edge(X, Z)` is less than 0 where it is, `box` is (x0, x1, z0, z1) round it. `puff` makes it fat in the middle, like a
+    cushion, over that far from its edge."""
+    t, (x0, x1, z0, z1) = thick / 2, box
+    e = min(t * 0.7 if round is None else round, t * 0.98)
+
+    def fn(X, Y, Z):
+        d = edge(X, Z)
+        h = t if not puff else t * (0.3 + 0.7 * np.sqrt(1 - (1 - np.clip(-d / puff, 0, 1)) ** 2))
+        k = np.minimum(e, h * 0.98)
+        a, b = d + k, np.abs(Y) - h + k
+        return np.sqrt(np.maximum(a, 0) ** 2 + np.maximum(b, 0) ** 2) + np.minimum(np.maximum(a, b), 0) - k
+
+    return Shape(fn, (x0, -t, z0), (x1, t, z1))
+
+
+def corners(pts, round=0.03):
+    """The edge of a shape with straight sides, for slab() and on_skin(): its corners as (x, z), one after the other."""
+    P = np.asarray(pts, float)
+
+    def edge(X, Z):
+        d, s = np.full(np.broadcast(X, Z).shape, 1e9), np.ones(np.broadcast(X, Z).shape)
+        for (ax, az), (bx, bz) in zip(P, np.roll(P, 1, 0)):
+            ex, ez, wx, wz = bx - ax, bz - az, X - ax, Z - az
+            t = np.clip((wx * ex + wz * ez) / (ex * ex + ez * ez), 0, 1)
+            d = np.minimum(d, (wx - ex * t) ** 2 + (wz - ez * t) ** 2)
+            c = np.stack([Z >= az, Z < bz, ex * wz > ez * wx])
+            s = np.where(c.all(0) | ~c.any(0), -s, s)
+        return s * np.sqrt(d) - round
+
+    return edge
+
+
+def star_edge(r=0.5, inner=0.55, points=5, c=(0, 0), round=0.05, turn=0.0):
+    """The edge of a star with soft points."""
+    a = [math.pi * k / points + rad(turn) for k in range(2 * points)]
+    return corners([(c[0] + (r if k % 2 == 0 else r * inner) * math.sin(t), c[1] + (r if k % 2 == 0 else r * inner) * math.cos(t)) for k, t in enumerate(a)], round)
+
+
+def heart_edge(r=0.5, c=(0, 0), round=0.05):
+    """The edge of a heart that is 2 r wide."""
+    k = 2 * (r - round) / 1.207
+
+    def edge(X, Z):
+        x, z = np.abs(X - c[0]) / k, (Z - c[1]) / k + 0.55
+        lobe = np.sqrt((x - 0.25) ** 2 + (z - 0.75) ** 2) - math.sqrt(2) / 4
+        t = 0.5 * np.maximum(x + z, 0)
+        low = np.sqrt(np.minimum(x**2 + (z - 1) ** 2, (x - t) ** 2 + (z - t) ** 2)) * np.sign(x - z)
+        return np.where(x + z > 1, lobe, low) * k - round
+
+    return edge
+
+
+def round_edge(w, h, r=0.1, c=(0, 0)):
+    """The edge of a card with round corners, w wide and h high."""
+    r = min(r, w / 2, h / 2)
+
+    def edge(X, Z):
+        a, b = np.abs(X - c[0]) - w / 2 + r, np.abs(Z - c[1]) - h / 2 + r
+        return np.sqrt(np.maximum(a, 0) ** 2 + np.maximum(b, 0) ** 2) + np.minimum(np.maximum(a, b), 0) - r
+
+    return edge
+
+
+def sheet(a, b, c, thick=0.04):
+    """A stiff triangle between three points: paper planes, flags, sails, folded things."""
+    a, b, c = (np.asarray(k, float) for k in (a, b, c))
+    ab, bc, ca = b - a, c - b, a - c
+    n = np.cross(ab, a - c)
+
+    def fn(X, Y, Z):
+        p = [np.stack(np.broadcast_arrays(X - q[0], Y - q[1], Z - q[2]), -1) for q in (a, b, c)]
+        inside = sum(np.sign((p[i] @ np.cross(e, n))) for i, e in enumerate((ab, bc, ca))) < 2
+        side = np.min([((e * np.clip((p[i] @ e) / (e @ e), 0, 1)[..., None] - p[i]) ** 2).sum(-1) for i, e in enumerate((ab, bc, ca))], 0)
+        return np.sqrt(np.where(inside, side, (p[0] @ n) ** 2 / (n @ n))) - thick / 2
+
+    P = np.stack([a, b, c])
+    return Shape(fn, P.min(0) - thick / 2, P.max(0) + thick / 2)
 
 
 # ---- lines and turned things ----------------------------------------------------

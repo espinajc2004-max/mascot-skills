@@ -6,4 +6,6 @@ from .fur import Patch, cheeks
 from .face import MOODS
 from .wardrobe import *  # noqa: F401,F403
 from .wardrobe import HATS, board, bubble
+from .things import *  # noqa: F401,F403
+from .things import THINGS, Thing
 from .build import Mascot
