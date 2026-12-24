@@ -136,7 +136,9 @@ def take_apart(s, folder, moods, name):
             s.relight(s.big)
             for which, b in boxes.items():
                 for o in s.things():
-                    o.visible_camera = o["face"] == which
+                    # A lid hides what is behind it here as well.
+                    o.is_holdout = bool(o.get("lid"))
+                    o.visible_camera = o["face"] == which or o.is_holdout
                     # Fur takes long, and all it would do here is dull the light in his eyes.
                     o.hide_render = bool(o["face"] != which and (o.type == "CURVES" or o["face"]))
                 f = f"face.{which}.{mood}.png"

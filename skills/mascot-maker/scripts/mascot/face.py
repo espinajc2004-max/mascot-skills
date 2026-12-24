@@ -31,10 +31,11 @@ def turned_to(n):
 class Face:
     """One face on a body. Mascot.face() keeps what it was asked for; build() makes it, in any mood."""
 
-    def __init__(self, on, z, apart=0.5, x=0.0, size=1.0, eyes="bead", mouth="smile", mouth_z=None, ink=INK, glow=None, iris="#ff9d1c", white="#fbf8ff", r=None, lid=None, drop=0.0, look_at=(0.0, 0.04), out=0.95, mouth_size=1.0, tongue=TONGUE, inside=INSIDE, glints=True):
+    def __init__(self, on, z, apart=0.5, x=0.0, size=1.0, eyes="bead", mouth="smile", mouth_z=None, ink=INK, glow=None, iris="#ff9d1c", white="#fbf8ff", r=None, lid=None, drop=0.0, look_at=(0.0, 0.04), out=0.95, mouth_size=1.0, tongue=TONGUE, inside=INSIDE, glints=True, pupil=1.0, mood=None):
         self.on, self.z, self.apart, self.x, self.size, self.eyes, self.mouth = on, z, apart, x, size, eyes, mouth
         self.ink, self.glow, self.iris, self.white, self.r, self.lid, self.drop = ink, glow, iris, white, r, lid, drop
         self.look_at, self.out, self.mouth_size, self.tongue, self.inside, self.glints = look_at, out, mouth_size, tongue, inside, glints
+        self.pupil, self.always, self.made = pupil, mood, False
         self.mouth_z = z - (0.27 if eyes == "bead" else 0.42) * size if mouth_z is None else mouth_z
         self.part = "body"
 
@@ -94,7 +95,7 @@ class Face:
             pts = [(gaze * math.sqrt(max(0, 1 - i * i - j * j)) - across * i + up * j) * R * 1.03 for i, j in zip(a, b)]
             m._put(tube(pts, R * 0.115, sides=24), look.material("line", self.ink, "wet"), name="iris", **piece)
         else:
-            pupil, ring = {"open": (29, 50), "wide": (17, 38), "low": (31, 50)}[how]
+            pupil, ring = (k * self.pupil for k in {"open": (29, 50), "wide": (17, 38), "low": (31, 50)}[how])
             t, a = np.linspace(0.0004, rad(ring), 40), np.linspace(0, 2 * math.pi, 96, endpoint=False)
             k = R * (1.012 + 0.03 * np.cos(np.linspace(0, math.pi / 2, 40)))
             V = (k * np.cos(t))[:, None, None] * gaze + (k * np.sin(t))[:, None, None] * (np.cos(a)[None, :, None] * across + np.sin(a)[None, :, None] * up)
@@ -111,7 +112,7 @@ class Face:
             L = ball((0, 0, 0), R * 1.075)
             lean = {"low": 14, "open": 0}.get(how, 0) * side
             cut = L.keep(_plane(R * (1 - 2 * drop)), 0.02 * self.size).turn(lean, "y")
-            m._put(cut.mesh(R / 18), look.material("lid", self.lid, "soft"), name="lid", part=self.part, at=c, which=which)
+            m._put(cut.mesh(R / 18), look.material("lid", self.lid, "soft"), name="lid", part=self.part, at=c, which=which)["lid"] = True
 
     def brow(self, m, side, how, deep):
         r = self.radii()
@@ -179,7 +180,7 @@ class Face:
     # ---- all of it -------------------------------------------------------------
 
     def build(self, m, mood, deep):
-        left, right, mouth, brows = MOODS[mood]
+        left, right, mouth, brows = MOODS[self.always or mood]
         one = self.goggle if self.eyes == "goggle" else self.eye
         one(m, -1, left, deep)
         one(m, 1, right, deep)

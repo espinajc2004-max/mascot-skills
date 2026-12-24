@@ -107,7 +107,8 @@ m.face(on, z, apart=0.5, size=1.0, eyes="bead", mouth="smile", mouth_z=None, ...
 | --- | --- |
 | `on`, `z` | the shape it is on and the height of the eyes. `x=0.1` puts it off the middle |
 | `eyes="bead"` | dark, wet, with glints. `glow="#5fd0ff"` lights the lower half; `ink` is the dark colour |
-| `eyes="goggle"` | white ball of radius `r=0.2` with an `iris="#ff9417"` (or two colours, outside and inside). `lid="#hex"` and `drop=0.1` to `0.4` for an eyelid; `look_at=(0.1, 0)` |
+| `eyes="goggle"` | white ball of radius `r=0.2` with an `iris="#ff9417"` (or two colours, outside and inside). `lid="#hex"` and `drop=0.1` to `0.4` for an eyelid; `look_at=(0.1, 0)`; `pupil=1.3` makes iris and pupil bigger, which is sweeter |
+| `mood="calm"` | this face never changes, whatever `--mood` says. For the eyes of a costume, with `mouth=None`: somebody inside laughs, the suit goes on looking as it does |
 | `mouth` | `smile` `laugh` `grin` (teeth) `fang` `cat` `small` `flat` `o`, or `None` |
 | `mouth_z` `mouth_size` | where and how big; without it, close under the eyes |
 | `tongue` `inside` | colours of an open mouth |

@@ -168,13 +168,22 @@ class Mascot:
         return 0.006
 
     def make_face(self, mood):
-        for o in [o for o in bpy.context.scene.objects if o.get("face")]:
+        scene = bpy.context.scene.objects
+        for o in [o for o in scene if o.get("face") or o.get("lid")]:
             bpy.data.objects.remove(o)
         self.clear = []
         for f in self.faces:
-            was, self.now = self.now, f.part
+            if f.always and f.made:
+                continue
+            was, self.now, before = self.now, f.part, set(scene)
             f.build(self, mood, self._deep(f.on))
-            self.now = was
+            self.now, f.made = was, True
+            if f.always:
+                # It never changes, so it belongs to what it is on, also when that moves on a page.
+                for o in set(scene) - before:
+                    o["face"], o["lid"] = "", False
+                self.bare += self.clear
+                self.clear = []
 
     # ---- things to wear -------------------------------------------------------------------
 
