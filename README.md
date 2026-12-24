@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.webp" width="860" alt="mascot-skills. A row of 3D mascots, among them JC in his furry carabao suit, who waves" />
+  <picture><img src="docs/banner.webp" width="860" alt="mascot-skills. A row of 3D mascots, among them JC in his furry carabao suit, who waves" /></picture>
 </p>
 
 <h3 align="center">Tell your AI who you need. Get a 3D mascot of your own.</h3>
@@ -73,8 +73,8 @@ One picture becomes every size and shape: browser tabs, iPhone, Android, desktop
 ## Alive on your page, loud in your ads
 
 <p>
-  <img src="docs/sign-in.webp" width="49%" alt="A sign-in page. A furry monster watches what is typed, shuts its eyes at the password, and cheers when somebody is signed in" />
-  <img src="docs/ads.webp" width="49%" alt="One ad in every size: a story, a wide banner, a feed post, a sticker and an app icon, all with the same furry monster" />
+  <picture><img src="docs/sign-in.webp" width="49%" alt="A sign-in page. A furry monster watches what is typed, shuts its eyes at the password, and cheers when somebody is signed in" /></picture>
+  <picture><img src="docs/ads.webp" width="49%" alt="One ad in every size: a story, a wide banner, a feed post, a sticker and an app icon, all with the same furry monster" /></picture>
 </p>
 
 It watches what you type, shuts its eyes at the password, and cheers when you are in. All of that is about 100 KB, and it stands still for people who asked for less motion. In your ads one idea becomes a post, a story, a banner, a sticker and a short film, each in the size that the channel wants.
@@ -105,7 +105,7 @@ npx skills add espinajc2004-max/mascot-skills
 Or open yours:
 
 <details>
-<summary><img src="docs/apps/claude-code-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Claude Code</b></summary>
+<summary><picture><img src="docs/apps/claude-code-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Claude Code</b></summary>
 <br />
 
 Type these two in Claude Code:
@@ -121,7 +121,7 @@ Type these two in Claude Code:
 </details>
 
 <details>
-<summary><img src="docs/apps/claude-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Claude</b>, on the web, the desktop or your phone</summary>
+<summary><picture><img src="docs/apps/claude-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Claude</b>, on the web, the desktop or your phone</summary>
 <br />
 
 1. On the web or in the desktop app open [Customize, Plugins](https://claude.ai/customize/plugins).
@@ -135,7 +135,7 @@ Code execution has to be on in your settings, and Blender has to be fetched. Whe
 </details>
 
 <details>
-<summary><img src="docs/apps/codex-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Codex</b></summary>
+<summary><picture><img src="docs/apps/codex-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Codex</b></summary>
 <br />
 
 ```bash
@@ -146,7 +146,7 @@ codex plugin add mascot-skills@mascot-skills
 </details>
 
 <details>
-<summary><img src="docs/apps/chatgpt-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>ChatGPT</b>, on Business, Enterprise, Healthcare and Edu plans</summary>
+<summary><picture><img src="docs/apps/chatgpt-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>ChatGPT</b>, on Business, Enterprise, Healthcare and Edu plans</summary>
 <br />
 
 1. Download [mascot-maker.zip](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-maker.zip) first, then the others you want: [props](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-props.zip), [icons](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-icons.zip), [motion](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-motion.zip), [ads](https://github.com/espinajc2004-max/mascot-skills/raw/main/downloads/mascot-ads.zip).
@@ -157,7 +157,7 @@ Where ChatGPT may not fetch Blender, it still writes the recipe and you render i
 </details>
 
 <details>
-<summary><img src="docs/apps/cursor-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Cursor</b></summary>
+<summary><picture><img src="docs/apps/cursor-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Cursor</b></summary>
 <br />
 
 ```bash
@@ -167,7 +167,7 @@ npx skills add espinajc2004-max/mascot-skills --skill '*' -a cursor
 </details>
 
 <details>
-<summary><img src="docs/apps/gemini-cli-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Gemini CLI</b></summary>
+<summary><picture><img src="docs/apps/gemini-cli-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Gemini CLI</b></summary>
 <br />
 
 ```bash
@@ -177,7 +177,7 @@ npx skills add espinajc2004-max/mascot-skills --skill '*' -a gemini-cli
 </details>
 
 <details>
-<summary><img src="docs/apps/github-copilot-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>GitHub Copilot</b></summary>
+<summary><picture><img src="docs/apps/github-copilot-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>GitHub Copilot</b></summary>
 <br />
 
 ```bash
@@ -187,7 +187,7 @@ npx skills add espinajc2004-max/mascot-skills --skill '*' -a github-copilot
 </details>
 
 <details>
-<summary><img src="docs/apps/windsurf-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Windsurf</b></summary>
+<summary><picture><img src="docs/apps/windsurf-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Windsurf</b></summary>
 <br />
 
 ```bash
@@ -197,7 +197,7 @@ npx skills add espinajc2004-max/mascot-skills --skill '*' -a windsurf
 </details>
 
 <details>
-<summary><img src="docs/apps/opencode-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>OpenCode</b></summary>
+<summary><picture><img src="docs/apps/opencode-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>OpenCode</b></summary>
 <br />
 
 ```bash
@@ -207,7 +207,7 @@ npx skills add espinajc2004-max/mascot-skills --skill '*' -a opencode
 </details>
 
 <details>
-<summary><img src="docs/apps/cline-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Cline</b></summary>
+<summary><picture><img src="docs/apps/cline-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Cline</b></summary>
 <br />
 
 ```bash
@@ -217,7 +217,7 @@ npx skills add espinajc2004-max/mascot-skills --skill '*' -a cline
 </details>
 
 <details>
-<summary><img src="docs/apps/zed-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Zed</b></summary>
+<summary><picture><img src="docs/apps/zed-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Zed</b></summary>
 <br />
 
 ```bash
@@ -227,7 +227,7 @@ npx skills add espinajc2004-max/mascot-skills --skill '*' -a zed
 </details>
 
 <details>
-<summary><img src="docs/apps/any-icon.svg" width="26" align="absmiddle" alt="" />&nbsp; <b>Another one, or by hand</b></summary>
+<summary><picture><img src="docs/apps/any-icon.svg" width="26" align="absmiddle" alt="" /></picture>&nbsp; <b>Another one, or by hand</b></summary>
 <br />
 
 The first command knows [many more apps](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). With `-g` it installs for all your projects, not only this one.
