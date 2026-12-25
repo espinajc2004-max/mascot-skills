@@ -29,3 +29,13 @@
 | Fingers hide the lettering | the hand is too far toward the center | place the palm behind the side edge and curl the fingertips forward, as in [the sign grip](hands.md) |
 | A handle floats beside the fist | a bad grip point or too much depth offset | adjust `by` in prop space and reduce `out`, then check the side view |
 | A face in a costume cannot smile | the hood reacts instead of the wearer | give the hood eyes a fixed mood and let the inner face use the requested mood |
+| In a movement one part looks laid on top of the rest | it is: an arm, a tail or a prop was cut out and turned | render it as a film, [films.md](../../mascot-motion/references/films.md): every moment the whole mascot |
+| Fur shimmers while it moves | the moments were rendered one by one with `--pose`, so the hair was scattered anew each time | one `--film`. And no random numbers without a seed in the recipe |
+| The thing and the hand come apart when it moves | they turn about different points | the same `swing()` with the same shoulder and number for both, or `m.hold()` |
+| `NOTE arm-right runs 0.11 into gum`, or another colour shows through the hand in one moment | on its way the hand goes through the mouth, the hat or a prop | less far, further out, or round the front with `swing(..., across=20)`; then only that moment again, `--only 2` |
+| The white of the palm smears, or turns into a dark smudge, in one moment | the hand was slid away, and its arm did not turn with it | elbow, hand and thing all through `swing()`, with one shoulder and one number |
+| The hand is open and the handle lies in front of it | a paw with a prop at its wrist | `fist()` at the point where the handle is, see [A fist round it](hands.md#a-fist-round-it) |
+| The arm looks far too long | the prop is too far away, or too big | bring it closer to the body and make it smaller; 1.25 at most from the shoulder to the tip |
+| A costume that stares at things | the outer eyes got `look_at` or a mood | the same fixed eyes in every pose; only the inner face changes |
+| A number or a word looks glued on | it is laid over a 3D thing that moves | let the page show it in a calm place, and let the mascot go to it or point at it |
+| A film touches the edge of its picture | it jumps higher or reaches further than the frame | the NOTE of `publish.py` says so: less `up` in `play`, or `--film` again with a new moment, which makes the frame bigger |

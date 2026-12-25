@@ -69,7 +69,9 @@ Give every character the same visual weight and a baseline. For three poses, kee
 
 ## 4. Stickers and films
 
-Replace `<mascot-maker>` with the installed maker folder. Use its doctor command to render and the published rig from **mascot-motion** to record actions.
+Everything that limbs do comes out of Blender: make the film with **mascot-motion** ([films.md](../mascot-motion/references/films.md)).
+The WebP that `publish.py` writes there is already a moving sticker. For an MP4 put it on a page as an `<img>` and record that
+with `--page`. The puppet (`--rig`) is for a glance, a nod and a small wave with an empty hand.
 
 Replace `<mascot-maker>` with the installed maker folder. Use its doctor command to render and the published rig from **mascot-motion** to record actions.
 

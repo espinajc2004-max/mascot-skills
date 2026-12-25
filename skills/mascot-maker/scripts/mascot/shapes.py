@@ -38,6 +38,18 @@ def turning(deg, axis="z"):
     )
 
 
+def swing(p, joint, up=0.0, ahead=0.0, across=0.0):
+    """Where a point of a limb is after the limb has turned about its joint: `up` degrees up (less than 0 is down). An arm that
+    hangs comes `ahead` towards you, and one that is out to the side comes `across`, round to the front. For films. Give the
+    hand, the elbow and what the hand holds the same joint and the same numbers, and they stay one limb:
+
+        shoulder = (0.74, -0.1, 1.3)
+        body = m.limb(body, "arm-right", shoulder, swing((1.4, -0.5, 1.7), shoulder, up=m.act["wave"]), 0.36, 0.29)"""
+    p, c = np.asarray(p, float), np.asarray(joint, float)
+    side = 1 if p[0] >= c[0] else -1
+    return turning(-side * across, "z") @ turning(-side * up, "y") @ turning(-ahead, "x") @ (p - c) + c
+
+
 class Shape:
     """A solid. `fn(X, Y, Z)` gives distances for arrays of points; `lo` and `hi` are the corners of a box that holds it.
 
@@ -205,42 +217,51 @@ class Shape:
         """A fine enough grid for its size."""
         return float(np.clip((self.hi - self.lo).max() / 88, 0.0045, 0.034))
 
-    def mesh(self, step=None):
+    def mesh(self, step=None, still=False):
+        """`still` is for films: the grid lies fast in the world, so what does not move has the same points in every picture."""
         step = step or self.step()
         if (np.abs(np.concatenate([self.lo, self.hi])) >= FAR).any():
             raise ValueError("a shape without an end has no mesh: use it in keep() or cut()")
-        V, F = net(self.fn, self.lo, self.hi, step)
+        V, F, own = net(self.fn, self.lo, self.hi, step, still)
         # The net is close; these steps put every point exactly on the surface, so few of them are enough.
         for _ in range(3):
             g = np.stack([self.d(V + e) - self.d(V - e) for e in np.eye(3) * step * 0.25], 1) / (step * 0.5)
             go = self.d(V)[:, None] * g / np.maximum((g * g).sum(1, keepdims=True), 0.04)
             far = np.linalg.norm(go, axis=1, keepdims=True)
             V = V - go * np.minimum(1, step * 0.6 / np.maximum(far, 1e-9))
-        return Mesh(V, F, self.normal(V, step * 0.35))
+        return Mesh(V, F, self.normal(V, step * 0.35), own)
 
 
 class Mesh:
     """Points, faces and (perhaps) normals."""
 
-    def __init__(self, V, F, N=None):
-        self.V, self.F, self.N = np.asarray(V, float), F, N
+    def __init__(self, V, F, N=None, own=None):
+        self.V, self.F, self.N, self.own = np.asarray(V, float), F, N, own
 
     def moved(self, M):
         M = np.asarray(M, float)
         N = None if self.N is None else self.N @ np.linalg.inv(M[:3, :3])
         if N is not None:
             N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
-        return Mesh(self.V @ M[:3, :3].T + M[:3, 3], self.F, N)
+        return Mesh(self.V @ M[:3, :3].T + M[:3, 3], self.F, N, self.own)
 
 
-def net(fn, lo, hi, step):
-    """Surface nets: one point in every cell of a grid that the surface goes through, joined up in fours."""
-    ax = [np.arange(a - 1.7 * step, b + 2.7 * step, step, dtype=np.float32) for a, b in zip(lo, hi)]
-    d = np.asarray(fn(*np.meshgrid(*ax, indexing="ij")), np.float32)
+def net(fn, lo, hi, step, still=False):
+    """Surface nets: one point in every cell of a grid that the surface goes through, joined up in fours. The third thing it
+    gives is a number for every four that only depends on where they are in the world."""
+    if still:
+        first = [int(np.floor(a / step)) - 2 for a in lo]
+        ax = [(np.arange(i, int(np.ceil(b / step)) + 3) * step).astype(np.float32) for i, b in zip(first, hi)]
+    else:
+        first = [0, 0, 0]
+        ax = [np.arange(a - 1.7 * step, b + 2.7 * step, step, dtype=np.float32) for a, b in zip(lo, hi)]
+    d = np.array(fn(*np.meshgrid(*ax, indexing="ij")), np.float32)
+    # A flat side can lie exactly in the grid. Rounding would then put it inside here and outside there, and the net goes to pieces.
+    d[np.abs(d) < 2e-5] = 2e-5
     n = np.array(d.shape)
     cells = n - 1
     inside = d < 0
-    who, where, quads = [], [], []
+    who, where, quads, own = [], [], [], []
     for a in range(3):
         b, c = (a + 1) % 3, (a + 2) % 3
         s0, s1 = [slice(None)] * 3, [slice(None)] * 3
@@ -267,13 +288,14 @@ def net(fn, lo, hi, step):
         flip = d0 > 0
         ring[flip] = ring[flip][:, ::-1]
         quads.append(ring)
+        own.append(((e + first + 4096) @ np.array([1 << 30, 1 << 15, 1 << 1])).astype(np.uint64) * np.uint64(3) + np.uint64(a))
     who, where, quads = np.concatenate(who), np.concatenate(where), np.concatenate(quads)
     if not len(who):
         raise ValueError(f"there is nothing in the box from {np.round(lo, 2)} to {np.round(hi, 2)}")
     ids, back = np.unique(who, return_inverse=True)
     many = np.bincount(back)
     V = np.stack([np.bincount(back, where[:, i]) / many for i in range(3)], 1) * step + [x[0] for x in ax]
-    return V, np.searchsorted(ids, quads)
+    return V, np.searchsorted(ids, quads), np.concatenate(own)
 
 
 # ---- the ready ones ------------------------------------------------------------
@@ -655,3 +677,14 @@ def paw(at, way, side=1, size=1.0, turn=0.0, fingers=3):
     tips = [limb(p(f, 0, 0.1), p(f * 1.16, -0.01, 0.245 - abs(f) * 0.32), r, r * 0.94) for f in spread]
     thumb = limb(p(-0.13, -0.03, -0.03), p(-0.285, -0.05, 0.07), 0.09 * size, 0.083 * size)
     return palm.join(*tips, soft=0.05 * size).join(thumb, soft=0.06 * size)
+
+
+def fist(at, side=1, size=1.0):
+    """The closed hand of a plush arm without fingers: a round end with a small thumb. Join it to the body before the fur, at
+    the point where the limb ends, and lead the thing that it holds right through it: body.join(fist(hand), soft=0.12).
+    `side` is 1 for the hand on the right of the picture and -1 for the other."""
+    c = np.asarray(at, float)
+    k = float(size)
+    b = c + np.array([-0.2 * side, -0.08, 0.06]) * k
+    thumb = ball(b, (0.085 * k, 0.095 * k, 0.13 * k)).turn(-20 * side, "y", tuple(b))
+    return ball(c, (0.255 * k, 0.215 * k, 0.23 * k)).join(thumb, soft=0.05 * k)

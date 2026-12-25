@@ -28,6 +28,30 @@ with m.holding(arm):
 
 For the opposite hand mirror the X coordinates and use `side=-1`. Adjust `turn` for palm roll. For a furry mitt, let the rounded end of the limb be the paw. [Buko](../recipes/buko.py) adds two tiny tapered claws in `m.holding(arm)` only when the hands are free.
 
+## A fist round it
+
+The most common fault of all: an open paw with the bell, the pencil or the rod lying in front of it. A plush hand holds by
+closing. `fist()` makes the hand and its small thumb at a point, and the handle goes right through that same point.
+
+```python
+arm, at = "arm-right", np.array([1.42, -.62, 1.86])               # where the hand is
+body = m.limb(body, arm, (.68, -.1, 1.28), (1.16, -.5, 1.5), .31, .25, soft=.26)
+body = body.join(fist(at, side=1), soft=.12)                      # part of the body, so it gets the same fur
+with m.holding(arm):
+    m.add(limb(at - (0, 0, .5), at + (0, 0, .6), .06), "#ffb929", "gloss", name="handle")
+```
+
+- You see all three: a piece of the handle, the hand, the handle again. If one is missing, move the thing along its handle.
+- The fur closes round it by itself. Do not leave a gap for it.
+- A cord, a chain, a string: hang it on a ring that a paw can hold.
+- Two hands on a board hold its lower corners from the front, on a rim they lie over it.
+
+## How long an arm may be
+
+For a body 2 wide: about 0.7 from the shoulder to the wrist, at most 1.25 to the tip of the hand. If the hand does not reach,
+the thing is in the wrong place or too big. A big prop next to a short arm makes the arm look long as well: a board is at most
+as wide as the body.
+
 ## Handle or trophy
 
 For a plush grip, try `m.hold("arm-right", mug("#186ddb"), .68, lean=-6)` after creating the limb. The prop's `grip` lands near the hand. `by=(x,y,z)` overrides the contact in the prop's original coordinates. Increasing `out` shifts the prop toward the viewer in units of arm radius. A large value can separate the palm from the handle.
@@ -51,4 +75,4 @@ The **sign** pose in [pip.py](../recipes/pip.py) is a complete two-handed exampl
 python scripts/sheet.py out/front-sign.png out/side-sign.png
 ```
 
-Check the front, the side and the smallest display size. If the prop floats, adjust depth before making hands larger. If a wrist looks cut off, overlap the palm with the sleeve. If fingers merge into a bar, increase their spacing slightly or reduce the join softness. If the prop hides the smile, lower the entire grip together. For a puppet inspect the widest arm swing as well as the resting frame.
+Check the front, the side and the smallest display size. If the prop floats, adjust depth before making hands larger. If a wrist looks cut off, overlap the palm with the sleeve. If fingers merge into a bar, increase their spacing slightly or reduce the join softness. If the prop hides the smile, lower the entire grip together. For a film inspect every moment, most of all the widest one (`check.png`), for a puppet the widest swing as well as the resting frame.

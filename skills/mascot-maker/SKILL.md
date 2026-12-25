@@ -8,6 +8,19 @@ license: MIT
 
 Write a short Python recipe, render it with Blender, inspect the result and refine the design. Keep the recipe so the next pose still looks like the same character. The renderer handles the geometry, materials, fur, camera and lights. No image generator is needed.
 
+## The rules
+
+Read [rules.md](references/rules.md) before the first design and go through its last check before you show anything. They are
+corrections from a real app with more than sixty screens. The ones that are broken most often:
+
+- **A new pose for every place.** Never the same picture twice, not mirrored, not recolored. The character stays the same one.
+- **A hand really holds:** a fist, the thing goes in on one side and comes out on the other. Never floating in front of a paw.
+- **Short arms.** Bring the thing to the hand. Do not stretch the arm.
+- **The eyes of a costume are fixed,** straight at the viewer, the same in every picture. The one inside makes the faces.
+- **Movement is rendered, whole.** Never a part turned on top of a finished picture. See `--film` below.
+- **No live words or numbers on a 3D thing that moves.** They look stuck on.
+- **One fault found means: look for it everywhere** and fix all of them, before somebody has to point at the second one.
+
 ## Start from the brief
 
 Work out where the character lives, who sees it, what it does for them and which colors surround it. Use the conversation and available project files. Ask only about a missing detail that would change the design. If the user gives creative freedom, pick a direction and finish it.
@@ -88,10 +101,11 @@ Show complete characters side by side when the user wants to choose. If the dire
 | Editable Blender pose, camera and lighting alongside the PNG | `friend.py --final --blend` |
 | Grounded hero or poster | `friend.py --final --ground` |
 | Eight expressions with consistent framing | `friend.py --moods` |
+| A movement: waving, ringing, jumping, two things that touch | `friend.py --film wave --size 720`, then `scripts/publish.py out/friend-wave-film` |
 | Neutral web rig with interchangeable expressions | `friend.py --taken-apart --mood calm,happy,wink --size 720` |
 
 Use poses supported by the recipe. Several poses and several moods in one call produce every combination. Run separate commands for specific pairs. Inspect the printed filenames. The default pose can omit its suffix.
 
-Keep the PNG beside its JSON for **mascot-icons**. Use **mascot-props** for matching objects and hats, **mascot-motion** to publish the parts and wire up interactions, and **mascot-ads** for layouts, stickers and videos. For a still on a website run `python scripts/publish.py out/friend.png --to public/mascots`. A saved Blender pose is editable. The web puppet has a separate rig. Run the two exports separately.
+Keep the PNG beside its JSON for **mascot-icons**. Use **mascot-props** for matching objects and hats, **mascot-motion** to publish the parts and wire up interactions, and **mascot-ads** for layouts, stickers and videos. For a still on a website run `python scripts/publish.py out/friend.png --to public/mascots`. For a movement read [films.md](../mascot-motion/references/films.md) in mascot-motion: every moment is the whole mascot out of Blender. A saved Blender pose is editable. The web puppet has a separate rig. Run the two exports separately.
 
 Deliver the requested assets, the recipe and a compact preview. Verify the actual files before reporting completion.

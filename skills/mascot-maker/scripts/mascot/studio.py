@@ -33,12 +33,15 @@ def camera_at(turn=0.0, up=10.0):
 
 
 class Studio:
-    def __init__(self, m, turn=0.0, up=10.0, margin=0.05, frame=None, ground=False):
+    def __init__(self, m, turn=0.0, up=10.0, margin=0.05, frame=None, ground=False, high=None):
         """Finds out how big the picture has to be. `frame` (left, right, low, high) comes from the mascot itself unless it
-        is given; with `ground` there is room for its shadow. open() then sets everything up."""
+        is given; with `ground` there is room for its shadow. `high` (from, to) is how high it is, for a camera and lights
+        that do not move between the moments of one movement. open() then sets everything up."""
         self.sc, self.m = bpy.context.scene, m
         P = np.concatenate(m.tips)
-        self.mid = np.array([0, 0, (max(0, P[:, 2].min()) + P[:, 2].max()) / 2])
+        low, top = high or (float(max(0, P[:, 2].min())), float(P[:, 2].max()))
+        self.tall = (low, top)
+        self.mid = np.array([0, 0, (low + top) / 2])
         self.way, self.turn = camera_at(turn, up), turn
         right = np.array([math.cos(rad(turn)), math.sin(rad(turn)), 0.0])
         self.axes = np.stack([right, np.cross(self.way, right), self.way])
@@ -53,7 +56,7 @@ class Studio:
             frame = (x0, x1, y0, y1)
         self.frame = tuple(map(float, frame))
         self.wide, self.high = self.frame[1] - self.frame[0], self.frame[3] - self.frame[2]
-        self.big = max(1.0, (P[:, 2].max() - P[:, 2].min()) / 3.3)
+        self.big = max(1.0, ((P[:, 2].max() - P[:, 2].min()) if high is None else top - low) / 3.3)
 
     def open(self, px=220, samples=64, gpu=False):
         """`px` is how many pixels one unit gets; a mascot is 2 to 3 units."""
@@ -155,6 +158,83 @@ class Studio:
         glass = [o for o in self.things() if o.type == "MESH" and not o.hide_render and any(m and m.get("clear") for m in o.data.materials)]
         if glass:
             self.clean(path, glass)
+
+    def rooms(self, P, skins=(), margin=0.2, cell=0.05, start=0.7):
+        """The boxes of the picture that hold these points and a margin for their shadows, as `crop`s for shoot(). As few and
+        as small as it pays: `start` is what one more box costs, as an area. `skins` are the roots of all hairs, before and
+        now: what is behind them is not seen, so it does not count."""
+        x0, x1, y0, y1 = self.frame
+        n, m = int((x1 - x0) / cell) + 1, int((y1 - y0) / cell) + 1
+
+        def place(P):
+            f = self.film(P)
+            i, j = ((f[:, 0] - x0) / cell).astype(int), ((f[:, 1] - y0) / cell).astype(int)
+            return i, j, (i >= 0) & (i < n) & (j >= 0) & (j < m), P @ self.way
+
+        i, j, ok, near = place(P)
+        hidden = np.full(len(P), bool(len(skins)))
+        for skin in skins:
+            u, v, on, deep = place(skin)
+            front = np.full((n, m), -99.0)
+            np.maximum.at(front, (u[on], v[on]), deep[on])
+            behind = np.zeros(len(P), bool)
+            behind[ok] = near[ok] < front[i[ok], j[ok]] - 0.4
+            hidden &= behind
+        ok &= ~hidden
+        many = np.zeros((n, m))
+        np.add.at(many, (i[ok], j[ok]), 1)
+        busy, k = many > 2, int(round(margin / cell))          # a hair or two that is not the same is no change
+        for axis in (0, 1):
+            busy = np.any([np.roll(np.pad(busy, k), q, axis)[k:-k, k:-k] for q in range(-k, k + 1)], 0)
+
+        def split(a, b, c, d):
+            part = busy[a:b, c:d]
+            if not part.any():
+                return []
+            u, v = np.where(part.any(1))[0], np.where(part.any(0))[0]
+            a, b, c, d = a + u[0], a + u[-1] + 1, c + v[0], c + v[-1] + 1
+            best, how = (b - a) * (d - c) * cell**2 - start, None
+            for axis, lo, hi in ((0, a, b), (1, c, d)):
+                for q in range(lo + 1, hi):
+                    both = ((a, q, c, d), (q, b, c, d)) if axis == 0 else ((a, b, c, q), (a, b, q, d))
+                    area = 0
+                    for r in both:
+                        w = busy[r[0] : r[1], r[2] : r[3]]
+                        if w.any():
+                            u, v = np.where(w.any(1))[0], np.where(w.any(0))[0]
+                            area += (u[-1] - u[0] + 1) * (v[-1] - v[0] + 1) * cell**2
+                    if area < best:
+                        best, how = area, both
+            return split(*how[0]) + split(*how[1]) if how else [(a, b, c, d)]
+
+        return [(max(a * cell + x0, x0), min(b * cell + x0, x1), max(c * cell + y0, y0), min(d * cell + y0, y1)) for a, b, c, d in split(0, n, 0, m)]
+
+    def near(self, P, rooms, margin=0.35):
+        """Which points are in these boxes or next to them."""
+        f, ok = self.film(P), np.zeros(len(P), bool)
+        for a, b, c, d in rooms:
+            ok |= (f[:, 0] > a - margin) & (f[:, 0] < b + margin) & (f[:, 1] > c - margin) & (f[:, 1] < d + margin)
+        return ok
+
+    def shoot_changes(self, path, first, soft=0.09):
+        """Renders only what is different from the picture `first`, and lays it into that one. Where nothing moves the two are
+        the same to the last pixel, and it takes a fraction of the time."""
+        out = read(first)
+        out[..., :3] *= out[..., 3:]
+        h, w = out.shape[:2]
+        x0, x1, y0, y1 = self.frame
+        X, Y = x0 + (np.arange(w) + 0.5) / self.px, y1 - (np.arange(h) + 0.5) / self.px
+        for a, b, c, d in self.m.rooms:
+            # A little more than it needs, for the soft edge.
+            a, b, c, d = max(a - soft, x0), min(b + soft, x1), max(c - soft, y0), min(d + soft, y1)
+            self.shoot(path, (a, b, c, d))
+            new = read(path)
+            new[..., :3] *= new[..., 3:]
+            edge = lambda v, lo, hi, l0, h0: np.clip(np.minimum((v - lo) / soft if lo > l0 + 1e-6 else 1e9, (hi - v) / soft if hi < h0 - 1e-6 else 1e9) - 0.15, 0, 1)
+            k = (edge(Y, c, d, y0, y1)[:, None] * edge(X, a, b, x0, x1)[None])[..., None]
+            out = out * (1 - k) + new * k
+        out[..., :3] /= np.maximum(out[..., 3:], 1e-4)
+        write(path, out)
 
     def clean(self, path, glass):
         """How much shows through glass comes out grainy with few samples, and the denoiser leaves that alone. So it is evened

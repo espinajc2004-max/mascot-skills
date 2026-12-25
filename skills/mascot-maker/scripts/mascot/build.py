@@ -15,19 +15,32 @@ from .wardrobe import board, bubble
 rad = math.radians
 
 
+class Act(dict):
+    """What moves in a picture of a film. What is not in it is at rest."""
+
+    def __missing__(self, key):
+        return 0
+
+
 class Mascot:
     """m = Mascot(). `detail` below 1 is for drafts: fewer, thicker hairs."""
 
-    def __init__(self, mood="calm", taken_apart=False, detail=1.0):
+    def __init__(self, mood="calm", taken_apart=False, detail=1.0, act=None, film=None):
         bpy.ops.wm.read_factory_settings(use_empty=True)
+        # In a film: how far every limb is from the pose in this picture. m.act["wave"] is 0 where nobody says anything.
+        self.act = Act(act or {})
+        mood = self.act.get("mood", mood)
         if mood not in MOODS:
             raise ValueError(f"no mood is called {mood!r}: {', '.join(MOODS)}")
         self.mood, self.taken_apart, self.detail = mood, taken_apart, detail
+        # One dict for all pictures of a film. The first one, at rest, writes into it where every hair is; the others take it.
+        self.film = film
         self.now = "body"
         self.pins, self.on, self.order, self.under = {"body": (0, 0, 0)}, {}, ["body"], set()
         self.furs, self.faces, self.clear, self.bare, self.hairs, self.notes = [], [], [], [], 0, []
         self.tips = []  # the ends of the hairs, to know how big the picture has to be
         self.limbs, self.roots, self.along, self.cuts = {}, [], {}, set()
+        self.hair, self.other, self.rooms = {}, [], None
         self.tipped = None
 
     # ---- parts, for a puppet -----------------------------------------------------
@@ -69,7 +82,7 @@ class Mascot:
         rs = r + (r2 - r) * far / far[-1]
         bits = [_limb(p, q, u, v) for p, q, u, v in zip(way, way[1:], rs, rs[1:])]
         shape = bits[0] if len(bits) == 1 else bits[0].join(bits[1], soft=min(r, r2) * 0.6) if len(bits) == 2 else cord(way, rs)
-        self.limbs[name] = dict(shape=shape, core=body, pin=a, tip=b, r=max(r, r2), part=self.now)
+        self.limbs[name] = dict(shape=shape, core=body, pin=a, tip=b, r=max(r, r2), part=self.now, way=way)
         out = body.join(shape, soft=soft)
         # Hats and bands are measured on the body, not on its arms.
         out.about = {**body.about, "trunk": body.about.get("trunk", body)}
@@ -90,8 +103,19 @@ class Mascot:
 
     # ---- hard things ---------------------------------------------------------------
 
+    def _mesh(self, shape):
+        """The mesh of a shape. In a film most things are the same as in the picture before, and then so is their mesh."""
+        step = shape.step() * (1.35 if self.detail < 0.7 else 1)
+        if self.film is None:
+            return shape.mesh(step)
+        P = np.random.default_rng(5).random((160, 3)) * (shape.hi - shape.lo) + shape.lo
+        key = "mesh", np.round(np.concatenate([shape.lo, shape.hi, shape.d(P)]), 6).tobytes()
+        if key not in self.film:
+            self.film[key] = shape.mesh(step, True)
+        return self.film[key]
+
     def _put(self, thing, mat, name="thing", at=None, turn=None, matrix=None, part=None, face=None, eye=False, which=None, hard=True):
-        mesh = thing.mesh(thing.step() * (1.35 if self.detail < 0.7 else 1)) if isinstance(thing, Shape) else thing
+        mesh = self._mesh(thing) if isinstance(thing, Shape) else thing
         V, F_, N = mesh.V, mesh.F, mesh.N
         a, b, c = V[F_[:, 0]], V[F_[:, 1]], V[F_[:, 2]]
         if N is None and (a * np.cross(b, c)).sum() < 0:
@@ -140,7 +164,8 @@ class Mascot:
         `lengths(P)` and `where(P, N)` take the points of all hairs, to make them shorter or leave some out."""
         tip = tip or look.blend(root, "#ffffff", 0.45)
         self.furs.append(dict(shape=shape, root=root, tip=tip, low=low, length=length, patches=list(patches), lengths=lengths, where=where, density=density, thick=thick, comb=comb, mess=mess, tuft=tuft, curl=curl, through=through, lift=lift, name=name, seed=seed, part=self.now))
-        mesh = shape.mesh(shape.step() * (1.35 if self.detail < 0.7 else 1))
+        still = None if self.film is None else self.film.setdefault(("step", len(self.furs)), shape.step())
+        mesh = shape.mesh((still or shape.step()) * (1.35 if self.detail < 0.7 else 1), still is not None)
         o = self._put(mesh, look.skin(), name=name, hard=False)
         o["soft"] = True
         self.furs[-1].update(mesh=mesh, skin=skin, body=o)
@@ -232,7 +257,7 @@ class Mascot:
             shape, color, how, more = (*item, {})[:4]
             if how == "fur":
                 mesh = shape.mesh().moved(M)
-                self.furs.append(dict(shape=shape, mesh=mesh, root=look.blend(color, "#000000", 0.06), tip=look.blend(color, "#ffffff", 0.3), low=None, length=0.09, patches=[], lengths=None, where=None, density=1.0, thick=0.0046, comb=(0, 0, -0.15), mess=0.6, tuft=6.0, curl=0.0, through=0.6, lift=None, name=name, seed=11, part=self.now, skin=None, body=self._put(mesh, look.skin(), name=name, hard=False)))
+                self.furs.append(dict(shape=shape, mesh=mesh, root=look.blend(color, "#000000", 0.06), tip=look.blend(color, "#ffffff", 0.3), low=None, length=0.09, patches=[], lengths=None, where=None, density=1.0, thick=0.0046, comb=(0, 0, -0.15), mess=0.6, tuft=6.0, curl=0.0, through=0.6, lift=None, name=name, seed=11, part=self.now, skin=None, M=M, body=self._put(mesh, look.skin(), name=name, hard=False)))
                 self.furs[-1]["body"]["soft"] = True
             else:
                 self._put(shape, look.material(name, color, how, **more), name=name, matrix=M)
@@ -376,8 +401,11 @@ class Mascot:
         look_from /= np.linalg.norm(look_from)
         if self.taken_apart:
             self.tipped = None
+        look_from = look_from if not self.tipped else self.tipped[0].T @ look_from
+        if self.film is not None:
+            self._compare(px)
         for i, j in enumerate(self.furs):
-            self._grow(i, j, look_from if not self.tipped else self.tipped[0].T @ look_from, px)
+            self._grow(i, j, look_from, px)
         if self.tipped:
             M = np.eye(4)
             M[:3, :3], M[:3, 3] = self.tipped[0], self.where((0, 0, 0))
@@ -392,51 +420,146 @@ class Mascot:
                 M = np.array(o.matrix_world)
                 self.tips.append((co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])[:: 3 if len(co) > 9000 else 1])
 
+    def _compare(self, px):
+        """For films: where this picture is not the same as the first one, as boxes in the picture: self.rooms. None is all of it."""
+        things, self.whose = {}, {}
+        for o in bpy.context.scene.objects:
+            if o.type == "MESH" and not (o.get("soft") and not o.get("hard")):
+                co = np.empty(len(o.data.vertices) * 3)
+                o.data.vertices.foreach_get("co", co)
+                M = np.array(o.matrix_world)
+                things.setdefault(o.name.split(".")[0], []).append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
+                self.whose.setdefault(o.name.split(".")[0], []).append(o["part"])
+        for i, j in enumerate(self.furs):
+            P, N, own = F.scatter_still(j["mesh"], self._thick(j, px)[1], j["seed"])
+            rest = self.film.get(("fur", i))
+            if rest is not None:
+                self._through(things, j, rest)
+            if rest is None:
+                self.film["fur", i] = dict(P=P, N=N, own=own, shape=j["shape"], limbs={k: dict(v) for k, v in self.limbs.items()}, patches=j["patches"], M=j.get("M"))
+                self.hair[i] = P, N, own, P, None, None
+            elif j.get("M") is not None and len(P) == len(rest["P"]):
+                # A furry hat is one stiff thing: all of its hair goes along with it.
+                far, R = np.abs(P - rest["P"]).max(1) > 4e-3, j["M"][:3, :3] @ np.linalg.inv(rest["M"][:3, :3])
+                self.hair[i] = P, N, own, rest["P"], np.tile(R, (len(P), 1, 1)), np.zeros(len(P), bool)
+                self.other += [self.where(P[far]), self.where(rest["P"][far])]
+            else:
+                *self.hair[i], new, gone = F.carry(rest, self.limbs, j["shape"], P, N, own)
+                self.other += [self.where(new), self.where(gone)]
+        if "things" not in self.film:
+            self.film["things"], self.film["tipped"] = things, str(self.tipped)
+            return
+        lens, was = self.film.get("lens"), self.film["things"]
+        if lens is None or self.film["tipped"] != str(self.tipped):
+            return
+        for k in {*things, *was}:
+            a, b = (np.concatenate(v.get(k, [np.zeros((0, 3))])) for v in (things, was))
+            if a.shape == b.shape and np.abs(a - b).max(initial=0) < 5e-3:
+                continue
+            # Point by point, whatever their order is: only the ones that have no neighbour in the other picture.
+            box = lambda V, by=(0, 0, 0): (np.round(V / 0.012).astype(np.int64) + by + 4096) @ np.array([1 << 26, 1 << 13, 1])
+            for v, w in ((a, b), (b, a)):
+                self.other.append(self.where(v[~np.isin(box(v), np.concatenate([box(w, (x, y, z)) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)]))]))
+        skins = [[self.where(self.film["fur", i]["P"]) for i in range(len(self.furs)) if ("fur", i) in self.film], [self.where(h[0]) for h in self.hair.values()]]
+        self.rooms = lens.rooms(np.concatenate([np.zeros((0, 3)), *self.other]), [np.concatenate(k) for k in skins if k])
+
+    def _through(self, things, j, rest):
+        """For films: says so when a limb runs through something that it only passes at rest, like a hand through a mouth."""
+        was = rest["limbs"]
+        moved = [k for k, v in self.limbs.items() if k in was and (len(v["way"]) != len(was[k]["way"]) or np.abs(v["way"] - was[k]["way"]).max() > 0.01)]
+        found = []
+        for name, now in things.items() if moved else ():
+            for a, b, part in zip(self.film["things"].get(name, []), now, self.whose[name]):
+                if len(a) != len(b):
+                    continue
+                k = slice(None, None, 1 + len(b) // 3000)
+                deep = -j["shape"].d(b[k])
+                new = (deep > 0.07) & (rest["shape"].d(a[k]) > -0.01)
+                if new.sum() < 3:
+                    continue
+                at = b[k][new][deep[new].argmax()]
+                off = {l: float(self.limbs[l]["shape"].d(at[None])[0]) for l in moved}
+                who = min(off, key=off.get, default=None)
+                # A hat that tilts goes into the head, and what a hand holds may slip a little in it. Both are fine.
+                if who and off[who] < 0.5 and self.along.get(part) != who:
+                    found.append((deep[new].max(), who, name, at))
+        if found:
+            deep, who, name, at = max(found, key=lambda f: f[0])
+            self.notes.append(f"{who} runs {deep:.2f} into {name} at x {at[0]:.2f}, z {at[2]:.2f}, where they do not touch at rest. Take it further out or towards you, or look at it closely")
+
+    def _thick(self, j, px):
+        """How thick the hairs are and how many of them there are. A hair thinner than about a pixel is wasted, and thicker hairs
+        need fewer of them for the same cover."""
+        thick = max(j["thick"], 0.52 / px) * (1.32 if self.detail < 0.7 else 1)
+        return thick, 27 * j["density"] * min(1, self.detail) / (2 * thick * max(j["length"], 0.05))
+
     def _grow(self, i, j, look_from, px):
         rng = np.random.default_rng(j["seed"])
-        # A hair thinner than about a pixel is wasted, and thicker hairs need fewer of them for the same cover.
-        thick = max(j["thick"], 0.52 / px) * (1.32 if self.detail < 0.7 else 1)
-        dens = 27 * j["density"] * min(1, self.detail) / (2 * thick * max(j["length"], 0.05))
-        count = int(F.area_of(j["mesh"]) * dens)
-        P, N = F.scatter(j["mesh"], count, rng)
+        thick, dens = self._thick(j, px)
+        own = turned = fresh = rest = None
+        if self.film is not None:
+            # A film: every hair keeps its place, its colour and its way from one picture to the next.
+            P, N, own, at, turned, fresh = self.hair[i]
+            rest = self.film["fur", i] if fresh is not None else None
+        else:
+            P, N = F.scatter(j["mesh"], int(F.area_of(j["mesh"]) * dens), rng)
+            at = P
+
+        def only(ok):
+            nonlocal P, N, at, own, turned, fresh
+            P, N, at = P[ok], N[ok], at[ok]
+            own, turned, fresh = (None if k is None else k[ok] for k in (own, turned, fresh))
+
         # What faces away is never seen.
         keep = (N @ look_from > -0.45) & ((P[:, 2] > 0.012) | bool(self.tipped))
         if j["where"]:
-            keep &= j["where"](P, N)
+            keep &= j["where"](at, N)
         hood = j["shape"].about.get("hood")
         if hood:
             e = ((P[:, 0] - hood["x"]) / hood["rx"]) ** 2 + ((P[:, 2] - hood["z"]) / hood["rz"]) ** 2
             keep &= ~((e < 1.04) & (P[:, 1] < hood["y"] + 0.75))
+        if self.rooms is not None:
+            # Hair that nobody sees in what is rendered of this picture is not grown.
+            keep &= self.film["lens"].near(self.where(P), self.rooms)
+        if hood:
             e = e[keep]
-        P, N = P[keep], N[keep]
+        only(keep)
         if not len(P):
             return
         V = j["mesh"].V
         high = max(V[:, 2].max(), 1e-6)
 
-        def colours(Q):
+        def colours(Q, patches=j["patches"]):
             root, tip, low = np.tile(look.lin(j["root"]), (len(Q), 1)), np.tile(look.lin(j["tip"]), (len(Q), 1)), 1 - np.clip(Q[:, 2] / high, 0, 1)
             if j["low"]:
                 root, tip = F.paint(root, j["low"][0], low), F.paint(tip, j["low"][1], low)
-            for p in j["patches"]:
+            for p in patches:
                 if p.root:
                     w = p.weight(Q)
                     root, tip = F.paint(root, p.root, w), F.paint(tip, p.tip, w)
             return root, tip
 
-        root, tip = colours(P)
+        root, tip = colours(at)
+        if rest is not None and rest["patches"]:
+            # The tip of a tail stays white when the tail moves.
+            old = ~fresh
+            root[old], tip[old] = colours(at[old], rest["patches"])
+            # And a new hair has the colour of its neighbours, not that of the place.
+            near = F.nearest(P[old], P[fresh]) if fresh.any() and old.any() else None
+            if near is not None:
+                root[fresh], tip[fresh] = root[old][near], tip[old][near]
         below = look.lin(j["skin"]) + np.zeros((len(V), 1)) if j["skin"] else colours(V)[0] * 0.72
         j["body"].data.attributes.new("skin", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.hstack([below, np.ones((len(V), 1))]).astype(np.float32).ravel())
         L = np.full(len(P), float(j["length"]))
         for p in j["patches"]:
             if p.length is not None:
-                L *= 1 + (p.length - 1) * np.clip(p.weight(P), 0, 1)
+                L *= 1 + (p.length - 1) * np.clip(p.weight(at), 0, 1)
         if j["lengths"]:
-            L *= j["lengths"](P)
+            L *= j["lengths"](at)
         if hood:
             edge = np.where(P[:, 1] < hood["y"] + 0.6, np.clip((1 + hood["wide"] * 2.2 - e) / 0.32, 0, 1), 0)
             L += 0.4 * j["length"] * edge
-            white = edge > rng.uniform(0.25, 0.75, len(P))
+            white = edge > (rng.uniform(0.25, 0.75, len(P)) if own is None else 0.25 + 0.5 * F.luck(own, 4))
             root[white], tip[white] = look.lin(hood["trim"]), look.lin(hood["trim"])
         # White things and pale colours stay clean in the shade.
         lum = tip @ (0.2126, 0.7152, 0.0722)
@@ -458,25 +581,27 @@ class Mascot:
                     d = np.sqrt((((P - c) * (1, 0.6, 1)) ** 2).sum(1))
                 ok &= d > r
                 k = np.minimum(k, np.clip(0.5 + (d - r) / 0.2, 0.5, 1))
-            P, N, L, root, tip, lift = P[ok], N[ok], (L * k)[ok], root[ok], tip[ok], lift[ok]
-        L *= rng.uniform(0.72, 1.12, len(P))
+            L, root, tip, lift = (L * k)[ok], root[ok], tip[ok], lift[ok]
+            only(ok)
+        L *= rng.uniform(0.72, 1.12, len(P)) if own is None else 0.72 + 0.4 * F.luck(own, 5)
         comb = np.asarray(j["comb"], float)
         mess = j["mess"]
         if hood:
             # Tidy along the opening: a tuft that leans to the side there would lie across it.
             e = ((P[:, 0] - hood["x"]) / hood["rx"]) ** 2 + ((P[:, 2] - hood["z"]) / hood["rz"]) ** 2
             mess = mess * np.where((e < 1.5) & (P[:, 1] < hood["y"] + 0.6), 0.45, 1)[:, None]
-        D = F.lean(P, N, comb, mess, j["tuft"], j["seed"] + 2)
+        D = F.lean(at, N, comb, mess, j["tuft"], j["seed"] + 2, own, turned)
         # In a puppet a hat can come off, so only what is in the same part is in the way.
         hard = [o for o in bpy.context.scene.objects if o.get("hard") and o.type == "MESH" and (not self.taken_apart or (o["part"] == j["part"] and not o["face"]))]
         if hard:
             tree = F.solid(hard)
             L = F.shorten(P, D + comb * 0.25, F.shorten(P, N, L, tree), tree)
             ok = L > 0.17 * j["length"]
-            P, N, D, L, root, tip, lift = P[ok], N[ok], D[ok], L[ok], root[ok], tip[ok], lift[ok]
+            D, L, root, tip, lift = D[ok], L[ok], root[ok], tip[ok], lift[ok]
+            only(ok)
         if not len(P):
             return
-        o, pts = F.grow(f"{j['name']} fur", P, N, D, L, root, tip, lift, look.wool(through=j["through"]), thick, comb * 0.25, j["curl"], j["seed"] + 2, 8 if j["length"] > 0.3 else 6)
+        o, pts = F.grow(f"{j['name']} fur", P, N, D, L, root, tip, lift, look.wool(through=j["through"]), thick, comb * 0.25, j["curl"], j["seed"] + 2, 8 if j["length"] > 0.3 else 6, own)
         o["part"], o["soft"], o["face"] = j["part"], True, ""
         self.hairs += len(P)
         self.roots.append((j["part"], P[::3]))

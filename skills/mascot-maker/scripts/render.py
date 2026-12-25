@@ -4,6 +4,7 @@
     python render.py recipes/duck.py --final             the picture to use
     python render.py recipes/duck.py --moods             all of its moods, for stickers
     python render.py recipes/duck.py --taken-apart       in parts, for a mascot that moves on a page
+    python render.py recipes/tugtog.py --film clash     a movement: every moment of it the whole mascot, through one camera
 
 With Blender instead of the bpy module: blender -b -P render.py -- recipes/duck.py --draft
 """
@@ -36,6 +37,8 @@ def arguments():
     a.add_argument("--ground", action="store_true", help="with a soft shadow under it, for posters and cards")
     a.add_argument("--blend", action="store_true", help="also save the editable pose, camera and lights beside each still")
     a.add_argument("--taken-apart", action="store_true", help="every part and every mood of the face on its own, for publish.py")
+    a.add_argument("--film", help="a movement from the FILMS of the recipe, or several with commas, or all: every moment is rendered whole, then publish.py makes one moving picture of them")
+    a.add_argument("--only", help="with --film: only these moments, by number (0,3), to do one of them again")
     a.add_argument("--gpu", action="store_true", help="use the graphics card")
     argv = sys.argv[1:]
     if "--" in argv:
@@ -78,8 +81,8 @@ def main():
         if x not in MOODS:
             sys.exit(f"no mood is called {x!r}: {', '.join(MOODS)}")
 
-    def build(pose, mood, px):
-        m = Mascot(mood, o.taken_apart, 0.42 if o.draft else 1.0)
+    def build(pose, mood, px, act=None, seen=None, detail=None):
+        m = Mascot(mood, o.taken_apart, detail or (0.42 if o.draft else 1.0), act, seen)
         try:
             r.build(m, pose)
         except Exception as e:
@@ -91,6 +94,15 @@ def main():
             print("NOTE", n, flush=True)
         return m
 
+    if o.film:
+        if o.taken_apart or o.blend or o.ground:
+            sys.exit("--film makes whole pictures. Leave out --taken-apart, --blend and --ground.")
+        films = getattr(r, "FILMS", {})
+        for x in films if o.film == "all" else o.film.split(","):
+            if x not in films:
+                sys.exit(f"{stem} has no film called {x!r}. In its FILMS: {', '.join(films) or 'nothing yet, see references/films.md of mascot-motion'}")
+            film(o, out / f"{name}-{x}-film", f"{name}-{x}", films[x], films[x].get("pose", own), films[x].get("mood", moods[0]), size, samples, build, Studio)
+        return
     t, px = time.time(), size / 3.0
     for i, pose in enumerate(poses):
         frame = None
@@ -131,6 +143,46 @@ def main():
                     print(scene_file, flush=True)
             print(f"{file}  {s.size[0]} x {s.size[1]}  {m.hairs // 1000}k hairs, {built:.0f} s to build, {time.time() - t - built:.0f} s to render", flush=True)
             t = time.time()
+
+
+def film(o, folder, name, f, pose, mood, size, samples, build, Studio):
+    """A movement: every moment is the whole mascot, never one part of it. The camera, the lights and the frame are the same
+    for all of them, every hair stays where it grows, and only what is not the same as at rest is rendered again. So nothing
+    shimmers, nothing jumps, and no edge can show."""
+    many = f["moments"]
+    if not many or any(v for k, v in many[0].items() if k not in ("mood", "blink")):
+        sys.exit(f"{name}: the first moment has to be the pose itself, at rest: moments=[dict(), ...]")
+    t = time.time()
+    # First with hardly any hair, only to see how much room all of it takes.
+    views = [Studio(build(pose, mood, 80, act, None, 0.12), o.turn, o.up) for act in many]
+    x0, x1, y0, y1 = (k([v.frame[i] for v in views]) for i, k in enumerate((min, max, min, max)))
+    frame = (x0 - 0.05, x1 + 0.05, y0 - 0.05, y1 + 0.05)
+    high = (min(v.tall[0] for v in views), max(v.tall[1] for v in views))
+    px = size / max(frame[1] - frame[0], frame[3] - frame[2])
+    folder.mkdir(parents=True, exist_ok=True)
+    only, seen, files = {int(x) for x in o.only.split(",")} if o.only else set(range(len(many))), {}, []
+    for i, act in enumerate(many):
+        file = folder / f"{i:02d}.png"
+        files.append(file.name)
+        if i and i not in only:
+            continue
+        # The first one is always built: it knows where every hair is, and how the camera stands.
+        m = build(pose, mood, px, act, seen)
+        s = Studio(m, o.turn, o.up, frame=frame, high=high)
+        if not i:
+            seen["lens"] = s
+            if 0 not in only and file.exists():
+                continue
+        s.open(px, samples, o.gpu)
+        if m.rooms is None:
+            s.shoot(file)
+        else:
+            s.shoot_changes(file, folder / files[0])
+        seen["size"], seen["ground"] = s.size, s.spot((0, 0, 0))
+        print(f"{file}  {', '.join(f'{k} {v}' for k, v in act.items()) or 'at rest'}  {s.size[0]} x {s.size[1]}  {time.time() - t:.0f} s", flush=True)
+        t = time.time()
+    info = dict(name=name, size=seen["size"], px=round(px, 2), ground=seen["ground"], pose=pose, mood=mood, moments=many, files=files, play=f.get("play") or [(i, 100) for i in range(len(many))], hit=f.get("hit"), loop=f.get("loop", True))
+    (folder / "film.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

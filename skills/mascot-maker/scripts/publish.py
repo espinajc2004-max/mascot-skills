@@ -2,6 +2,7 @@
 
     python publish.py out/duck.png --to public/mascots               duck-480.webp, duck-960.webp and the <img> for them
     python publish.py out/duck-parts --to public/mascots             duck.webp, duck.json and duck-still.webp, for a puppet
+    python publish.py out/duck-wave-film --to public/mascots         duck-wave.webp, a picture that moves by itself, its still, and a sheet to check it
     python publish.py out/duck.png --to public --icon "#ffcf26"      favicon.ico, apple-touch-icon.png and icon-512.png
 
 Every picture gets as much quality as fits in its budget (--kb), and what does not fit is said out loud.
@@ -216,6 +217,158 @@ def stills(path, to, sizes, kb):
     print("\n" + f'<img src="/{to.name}/{f}" srcset="{", ".join(f"/{to.name}/{n} {x}w" for n, x, _ in made)}" sizes="(max-width: 600px) 60vw, 480px" width="{w}" height="{h}" alt="" decoding="async">')
 
 
+def pose_of(a, info, up=0, wide=1, tall=1, lean=0, k=1):
+    """The whole of it, pushed, stretched or leaned about the point where it stands. This is all that may be done to a finished
+    picture: never to a part of it."""
+    if not up and wide == tall == 1 and not lean:
+        return a
+    c, s = np.cos(np.radians(lean)), np.sin(np.radians(lean))
+    R, at = np.array([[c * wide, -s * tall], [s * wide, c * tall]]), np.array(info["ground"], float) * k
+    B = np.linalg.inv(R)
+    o = at - B @ (at - np.array([0, up * info["px"] * k]))
+    al = a[..., 3:] / 255
+    pm = np.dstack([a[..., :3] * al, a[..., 3:]])
+    way = (B[0, 0], B[0, 1], o[0], B[1, 0], B[1, 1], o[1])
+    pm = np.dstack([np.asarray(Image.fromarray(pm[..., i]).transform((a.shape[1], a.shape[0]), Image.AFFINE, way, Image.BICUBIC)) for i in range(4)])
+    al = np.clip(pm[..., 3], 0, 255)
+    return np.dstack([np.clip(pm[..., :3] / np.maximum(al / 255, 1e-3)[..., None], 0, 255), al])
+
+
+def film(folder, to, size, kb, strip):
+    """The moments of a film in the order in which they are played, as one picture that moves by itself."""
+    info = json.loads((folder / "film.json").read_text(encoding="utf-8"))
+    k = min(1, size / max(info["size"]))
+    w, h = (round(v * k) for v in info["size"])
+    a = [resize(load(folder / f), w, h) for f in info["files"]]
+    steps = [(int(i), int(ms), *(list(more) + [0, 1, 1, 0][len(more):])) for i, ms, *more in info["play"]]
+    if any(i >= len(a) for i, *_ in steps):
+        sys.exit(f"play asks for moment {max(i for i, *_ in steps)}, and the last one is {len(a) - 1}")
+    ims = [pose_of(a[i], info, *more, k=k) for i, _, *more in steps]
+    seen = np.max([b[..., 3] for b in ims], 0) >= 2
+    ys, xs = np.where(seen.any(1))[0], np.where(seen.any(0))[0]
+    if ys[0] == 0 or xs[0] == 0 or ys[-1] == h - 1 or xs[-1] == w - 1:
+        print("NOTE it touches the edge of its picture, so something is cut off. Give it more room, or let it jump less high")
+    x0, x1, y0, y1 = max(0, xs[0] - 1), min(w, xs[-1] + 2), max(0, ys[0] - 1), min(h, ys[-1] + 2)
+    ims = [picture(b[y0:y1, x0:x1]) for b in ims]
+    name, W, H = info["name"], int(x1 - x0), int(y1 - y0)
+    to.mkdir(parents=True, exist_ok=True)
+    q, file = 84, to / f"{name}.webp"
+    while True:
+        b = io.BytesIO()
+        ims[0].save(b, "WEBP", save_all=True, append_images=ims[1:], duration=[ms for _, ms, *_ in steps], loop=0 if info["loop"] else 1, quality=q, alpha_quality=max(60, min(90, q + 8)), method=4, kmin=0, kmax=0)
+        if len(b.getvalue()) <= kb * 1024 or q <= 50:
+            break
+        q -= 6
+    file.write_bytes(b.getvalue())
+    big = len(b.getvalue()) / 1024
+    print(f"{file}  {W} x {H}  {len(steps)} steps, {len(a)} moments, {sum(s[1] for s in steps)} ms  {big:.0f} KB  quality {q}" + (f"  OVER its {kb:g} KB: a smaller --size, fewer steps, or allow more with --kb" if big > kb else ""))
+    save(ims[0], to / f"{name}-still.webp", max(24, kb * 0.25))
+    at, hits = 0, []
+    for i, ms, *_ in steps:
+        if i == info.get("hit") and (not hits or at != hits[-1][1]):
+            hits.append([at, at + ms])
+        elif i == info.get("hit"):
+            hits[-1][1] = at + ms
+        at += ms
+    ground = [round((info["ground"][0] * k - x0) / W, 4), round((info["ground"][1] * k - y0) / H, 4)]
+    rig = dict(name=name, src=file.name, still=f"{name}-still.webp", frame=[W, H], ground=ground, ms=at, loop=info["loop"], hits=[a_ for a_, _ in hits])
+    if strip:
+        rig["strip"] = f"{name}-strip.webp"
+        strip_of(a, steps, info, to, name, k, (x0, x1, y0, y1), kb, at, hits)
+    (to / f"{name}.json").write_text(json.dumps(rig, separators=(",", ":")), encoding="utf-8")
+    if hits:
+        print("it hits after", " and ".join(str(a_) for a_, _ in hits), "ms: let sound, light and buzzing start there")
+    check(a, steps, ims, folder / "check.png", info)
+    src = f"/{to.name}/{name}"
+    print(f'''
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="{src}-still.webp">
+  <img src="{src}.webp" width="{W}" height="{H}" alt="" decoding="async">
+</picture>''')
+
+
+def strip_of(a, steps, info, to, name, k, box, kb, all_ms, hits):
+    """The same for a page that has to keep step with it: all moments next to each other, and CSS that shows one at a time. The
+    picture and whatever else moves on the page then run on one clock."""
+    x0, x1, y0, y1 = box
+    n, W, H = len(a), int(x1 - x0), int(y1 - y0)
+    if W * n > 16383:
+        sys.exit(f"{n} moments of {W} px are {W * n} px side by side, and a WebP ends at 16383. Use a smaller --size.")
+    save(picture(np.concatenate([b[y0:y1, x0:x1] for b in a], 1)), to / f"{name}-strip.webp", kb)
+    gx, gy = (info["ground"][0] * k - x0) / W * 100, (info["ground"][1] * k - y0) / H * 100
+    show, whole, at = [], [], 0
+    for j, (i, ms, up, wide, tall, lean) in enumerate(steps):
+        t = f"{at / all_ms * 100:.4g}%" + (", 100%" if j == len(steps) - 1 else "")
+        show.append(f"  {t} {{ transform: translateX({-100 * i / n:.5g}%) }}")
+        whole.append(f"  {t} {{ transform: translateY({-up * info['px'] * k / H * 100:.4g}%) rotate({lean:g}deg) scale({wide:g}, {tall:g}) }}")
+        at += ms
+    go = f".{name}" if info["loop"] else f".{name}.go"
+    run = f"{all_ms}ms step-end {'infinite' if info['loop'] else 'both'}"
+    css = f"""/* {n} moments, {all_ms} ms. {"It hits after " + " and ".join(str(a_) for a_, _ in hits) + " ms." if hits else ""} */
+.{name} {{ position: relative; overflow: hidden; aspect-ratio: {W} / {H}; transform-origin: {gx:.4g}% {gy:.4g}%{"; --hit: %dms" % hits[0][0] if hits else ""} }}
+.{name} > img {{ position: absolute; left: 0; top: 0; width: {100 * n}%; max-width: none; height: 100% }}
+{go} {{ animation: {name}-whole {run} }}
+{go} > img {{ animation: {name}-show {run} }}
+@keyframes {name}-show {{
+{chr(10).join(show)}
+}}
+@keyframes {name}-whole {{
+{chr(10).join(whole)}
+}}
+@media (prefers-reduced-motion: reduce) {{ {go}, {go} > img {{ animation: none }} }}
+"""
+    (to / f"{name}.css").write_text(css, encoding="utf-8")
+    print(f'{to / (name + ".css")}   <div class="{name}" style="width: {round(W / 2)}px"><img src="/{to.name}/{name}-strip.webp" alt=""></div>')
+
+
+def check(a, steps, ims, path, info):
+    """What is easy to miss in a film while it runs, next to each other: every step; the place that moves most, big; and what is
+    not the same as at rest. Look at it before you say that it is good."""
+    pm = [b[..., :3] * b[..., 3:] / 255 + 238 * (1 - b[..., 3:] / 255) for b in a]
+    diff = [np.abs(b - pm[0]).max(-1) for b in pm]
+    much = np.max(diff, 0) > 24
+    high = 210
+    small = [Image.alpha_composite(Image.new("RGBA", im.size, "#dcebf7"), im).convert("RGB") for im in ims]
+    small = [im.resize((max(1, round(im.width * high / im.height)), high), Image.LANCZOS) for im in small]
+    wide = small[0].width
+    rows = [small[i:i + 8] for i in range(0, len(small), 8)]
+    h, w = pm[0].shape[:2]
+    if much.any():
+        ys, xs = np.where(much)
+        # The joint: where the part that moves meets the part that does not.
+        cx, cy = int(np.median(xs)), int(np.median(ys))
+        r = max(20, round(0.2 * max(w, h)))
+        box = (max(0, min(w - 2 * r, cx - r)), max(0, min(h - 2 * r, cy - r)))
+        near = [Image.fromarray(b.astype(np.uint8)).crop((*box, box[0] + 2 * r, box[1] + 2 * r)).resize((high, high), Image.LANCZOS) for b in pm]
+        rows += [near[i:i + 8] for i in range(0, len(near), 8)]
+        heat = [Image.fromarray(np.clip(255 - d * 3, 0, 255).astype(np.uint8)).convert("RGB").resize((max(1, round(w * high / h)), high)) for d in diff]
+        rows += [heat[i:i + 8] for i in range(0, len(heat), 8)]
+    sheet = Image.new("RGB", (max(sum(i.width + 4 for i in r) for r in rows), sum(high + 4 for _ in rows)), "#ffffff")
+    y = 0
+    for r in rows:
+        x = 0
+        for i in r:
+            sheet.paste(i, (x, y))
+            x += i.width + 4
+        y += high + 4
+    sheet.save(path)
+    print(f"{path}  look at it: every step, the place that moves most, and in grey what is not as it is at rest")
+    # In numbers, what an eye finds unpleasant without knowing why.
+    unit = info["px"] * w / info["size"][0]
+    for d, i in zip(diff[1:], range(1, len(diff))):
+        soft = ((d > 6) & (d < 40)).mean() / max((d >= 40).mean(), 1e-4)
+        if (d > 6).mean() > 0.02 and soft > 6:
+            print(f"NOTE moment {i}: much of the picture is a little different from the one at rest. That shimmers. Render the film again as one, with the same light and size")
+    order = [i for i, *_ in steps]
+    for p, q in zip(order, order[1:] + order[:1]):
+        if p == q:
+            continue
+        both = np.abs(pm[p] - pm[q]).max(-1) > 60
+        far = np.sqrt(both.sum()) / unit
+        if far > 1.15:
+            print(f"NOTE from moment {p} to {q} is a big step ({far:.1f}). If it looks like a jump and not like a hit, put a moment between them")
+
+
 def few_colours(im):
     """The same with 256 colours, mixed where there are too few: a quarter of the weight, and fur hides the dots."""
     im = im.convert("RGB")
@@ -252,15 +405,19 @@ def icons(path, to, color):
 
 def main():
     a = argparse.ArgumentParser(prog="publish.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("what", type=pathlib.Path, help="a .png, or a folder that --taken-apart made")
+    a.add_argument("what", type=pathlib.Path, help="a .png, or a folder that --film or --taken-apart made")
     a.add_argument("--to", type=pathlib.Path, default=pathlib.Path("public/mascots"))
     a.add_argument("--sizes", default="480,960", help="for a picture: its longest side, in pixels, for every size")
-    a.add_argument("--size", type=int, default=720, help="for a puppet: twice as many pixels as it is ever big on the page")
-    a.add_argument("--kb", type=float, default=80, help="budget: of a picture of 960 px, or of the parts of a puppet")
+    a.add_argument("--size", type=int, default=720, help="for a film or a puppet: twice as many pixels as it is ever big on the page")
+    a.add_argument("--kb", type=float, help="budget: 300 for a film, 80 for a picture of 960 px or for the parts of a puppet")
     a.add_argument("--icon", metavar="COLOUR", help="make icons, its face on this colour")
+    a.add_argument("--strip", action="store_true", help="for a film: also as moments side by side with their CSS, when the page has to keep step with it")
     o = a.parse_args()
     if not o.what.exists():
         sys.exit(f"there is no {o.what}")
+    if o.what.is_dir() and (o.what / "film.json").exists():
+        return film(o.what, o.to, o.size, o.kb or 300, o.strip)
+    o.kb = o.kb or 80
     if o.what.is_dir():
         puppet(o.what, o.to, o.size, o.kb)
     elif o.icon:

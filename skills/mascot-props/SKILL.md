@@ -95,6 +95,8 @@ differs, and look at them side by side: `python ../mascot-maker/scripts/sheet.py
 
 Read **mascot-maker**'s [hands guide](../mascot-maker/references/hands.md) for placement and grip examples. Pick a method before adjusting fingers.
 
+- A plush hand holds by closing: `fist()` at the point where the handle is, and the handle goes right through it. You see a piece of the thing, the hand, and the thing again. Never an open paw with something lying in front of it.
+- Bring the thing to the hand, close to the body. An arm that is stretched to reach a prop is the second thing that people see. A board is at most as wide as the body.
 - A mug or trophy has one grip. Create the limb first, then use `m.hold` once. If the handle is buried, increase `out` a little. If it floats, reduce it. Use `by` for a different point on the object.
 - A sign or a box spans two hands. Place it once, compute the two edges from its dimensions, and bring the fingertips just over those edges. Keep words and labels clear. See `pip.py --pose sign` in mascot-maker.
 - A custom cuff, glove or claw moves with its arm inside `with m.holding(arm):`. Put a separate call to `m.hold` outside the block.
@@ -106,6 +108,8 @@ m.put(cactus(), (1.5, -0.2, 0), 0.9)                      # next to it, on the g
 m.wear(cap("#2468f5"), body, 1.7, lean=-5)                # on its head, measured to fit
 m.glasses(body, 1.9, apart=0.5, lens="#0b0b12")           # on its nose
 ```
+
+**A thing that is held never moves by itself.** A bell that rings, a flag, a lantern that swings: render the movement as a film of the whole mascot, see [films.md](../mascot-motion/references/films.md) in **mascot-motion**. Hand and thing get the same joint and the same number.
 
 Check at the intended size. The prop should read clearly without covering the face. For a series, compare the same object in each hand or outfit before rendering the full set. A donut already stands upright in this library. Inspect each object's default orientation before rotating it.
 

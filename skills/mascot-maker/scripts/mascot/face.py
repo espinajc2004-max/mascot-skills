@@ -103,8 +103,13 @@ class Face:
         piece = dict(face=which, eye=True, at=c)
         if how in ("arc", "shut"):
             s, t = 1 if how == "arc" else -1, np.linspace(-1, 1, 15)
-            a, b = 0.62 * t, s * (0.3 - 0.62 * t * t)
-            pts = [(gaze * math.sqrt(max(0, 1 - i * i - j * j)) - across * i + up * j) * R * 1.03 for i, j in zip(a, b)]
+            a, b, over = 0.62 * t, s * (0.3 - 0.62 * t * t), 1.03
+            skin = self.lid or next((look.blend(j["root"], j["tip"], 0.4) for j in m.furs if j["shape"] is self.on), None)
+            if m.act["blink"] and skin:
+                # A blink: for a moment there is skin over the whole eye, in the colour of the fur round it.
+                m._put(ball((0, 0, 0), R * 1.05).mesh(R / 18), look.material("shut", skin, "soft"), name="shut", **piece)
+                a, b, over = 0.7 * t, -0.3 + 0.16 * t * t, 1.08
+            pts = [(gaze * math.sqrt(max(0, 1 - i * i - j * j)) - across * i + up * j) * R * over for i, j in zip(a, b)]
             m._put(tube(pts, R * 0.115, sides=24), look.material("line", self.ink, "wet"), name="iris", **piece)
         else:
             pupil, ring = (k * self.pupil for k in {"open": (29, 50), "wide": (17, 38), "low": (31, 50)}[how])
@@ -196,6 +201,8 @@ class Face:
 
     def build(self, m, mood, deep):
         left, right, mouth, brows = MOODS[self.always or mood]
+        if m.act["blink"] and not self.always:
+            left = right = "shut"          # only the eyes: the mouth goes on with what it does
         one = self.goggle if self.eyes == "goggle" else self.eye
         one(m, -1, left, deep)
         one(m, 1, right, deep)

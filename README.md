@@ -28,7 +28,8 @@
 <p align="center">
   <a href="#install">Install</a> &nbsp; · &nbsp;
   <a href="examples">Browse examples</a> &nbsp; · &nbsp;
-  <a href="skills/mascot-maker/references/hands.md">Hands and grips</a> &nbsp; · &nbsp;
+  <a href="skills/mascot-maker/references/rules.md">The rules</a> &nbsp; · &nbsp;
+  <a href="skills/mascot-motion/references/films.md">How it moves</a> &nbsp; · &nbsp;
   <a href="#what-is-inside">All five skills</a>
 </p>
 
@@ -189,6 +190,17 @@ The wardrobe recipe measures the head before fitting each hat.
 </picture>
 
 One picture becomes every size and shape: browser tabs, iPhone, Android, desktop apps, browser extensions. You see it in a tab and on a phone before you choose. And if you like, the mascot in the tab falls asleep when you go to another one.
+
+## It moves as one body
+
+<p>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/tugtog/wave-still.webp" /><img src="examples/tugtog/wave.webp" width="49%" alt="Tugtog, a teal monster with headphones, waves. His arm bends out of his body, and the fur goes along with it" /></picture>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/tugtog/clash-still.webp" /><img src="examples/tugtog/clash.webp" width="49%" alt="Tugtog bangs two cymbals together. He gets ready, they meet, and all of him feels it" /></picture>
+</p>
+
+No arm that was cut out and turned on top of a picture. Every moment is the whole mascot, rendered in Blender: one body, one fur, one light. The hair stays on the skin that it grows from and goes along with the arm. You get one light picture that moves by itself, on a website and in an app. [How it is done, with timing that works](skills/mascot-motion/references/films.md)
+
+What your AI has to look out for is written down as well: hands that really hold, arms that are not too long, eyes that do not wander, no picture used twice. Every line of it was sent back once. [Read the rules](skills/mascot-maker/references/rules.md)
 
 ## Alive on your page, loud in your ads
 
@@ -403,7 +415,7 @@ A sketch takes about 15 seconds. A large, final picture takes 4 to 6 minutes on 
 An AI app that can run commands. An existing Blender 4.2 or newer works. A project-local installation takes roughly 400 MB to download and 1 GB on disk. Still ads need a browser. Films use Playwright with Chromium and FFmpeg for MP4. Rendering has been tested on Linux with Blender 4.2 and 5.3 and on Windows with the Blender 5.3.1 Python module.
 
 **Will it make my website slow?**
-A mascot that moves is 105 to 130 KB, with a script of 8 KB and no library. Nothing shifts when it appears, and nothing runs while nobody sees it. The details are in the notes on [pictures](skills/mascot-maker/references/performance.md) and on [motion](skills/mascot-motion/references/performance.md).
+A movement out of Blender is one picture of 100 to 300 KB and needs no script. A mascot that looks at your pointer is 105 to 130 KB, with a script of 8 KB and no library. Nothing shifts when it appears, and nothing runs while nobody sees it. The details are in the notes on [pictures](skills/mascot-maker/references/performance.md) and on [motion](skills/mascot-motion/references/performance.md).
 
 **May I use it for my business?**
 Yes, and you may sell what you make with it.
@@ -415,7 +427,7 @@ Yes, and you may sell what you make with it.
 | [mascot&#8209;maker](skills/mascot-maker/SKILL.md) | Design a mascot and render it, in every pose, mood and size |
 | [mascot&#8209;props](skills/mascot-props/SKILL.md) | Make things in the same look: 3D icons, rewards, hats, glasses, something to hold |
 | [mascot&#8209;icons](skills/mascot-icons/SKILL.md) | Make the app icon, the favicon and every size of both |
-| [mascot&#8209;motion](skills/mascot-motion/SKILL.md) | Bring it to life on a page. For plain HTML, React, Next.js, Vue and Svelte |
+| [mascot&#8209;motion](skills/mascot-motion/SKILL.md) | Make it move: films out of Blender for websites and apps, and a small puppet that looks at the pointer. For plain HTML, React, Next.js, Vue, Svelte, Android and iOS |
 | [mascot&#8209;ads](skills/mascot-ads/SKILL.md) | Make posts, stories, banners, stickers and short films |
 
 [Presa](examples/presa), [Itik](examples/itik) and [Tugtog](examples/tugtog) show how a brief becomes a character. [Sindi, Buko and Pip](examples/mascot-gpt) show how the same recipe carries a character through poses, props, animation and app icons.

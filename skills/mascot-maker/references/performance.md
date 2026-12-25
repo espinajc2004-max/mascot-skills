@@ -11,6 +11,7 @@ this.
 | normal | 900 px | 14 | about 1 min |
 | `--final` | 1600 px | 22 | 4 to 6 min |
 | `--taken-apart --size 720` | 720 px | 14 | 1 to 1.5 min |
+| `--film` with 5 moments, `--size 720` | 720 px | 14 | 2.5 to 4 min: the first moment is a whole picture, the others only what moved |
 
 Without fur it is a good deal faster: a smooth toy or a robot of 1000 px takes about 40 s, a single thing of 500 px 5 to 10 s.
 Many arms, glass and a lot of small pieces (the kernels of a corn suit) cost time as well, fur over them most of all.
@@ -32,6 +33,7 @@ Many arms, glass and a lot of small pieces (the kernels of a corn suit) cost tim
 | hero | 960 to 1200 px | 80 to 100 KB |
 | card, empty state, 404 | 480 to 720 px | 25 to 50 KB |
 | avatar, chat | 160 to 240 px | 6 to 12 KB |
+| film, 8 to 14 steps | 480 to 640 px | 100 to 300 KB |
 | puppet, all of its parts in one picture | 480 to 800 px | 35 to 80 KB |
 | icon | 512, 180, 48, 32, 16 px | 200 KB, 40 KB, 15 KB |
 

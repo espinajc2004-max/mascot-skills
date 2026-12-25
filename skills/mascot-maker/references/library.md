@@ -19,6 +19,7 @@ A shape is a solid that knows how far any point is from it. That is why shapes c
 | --- | --- |
 | `ball(c, r)` | ball; an egg when `r` is `(x, y, z)` |
 | `limb(a, b, ra, rb)` | sausage from a to b with its radius at both ends. For arms use `m.limb()` |
+| `fist(at, side=1, size=1)` | the closed hand of a plush arm, with its thumb. Join it to the body where the hand is, and lead the handle through the same point |
 | `cord(points, r)` | a sausage along several points; `r` may be a list, one for each |
 | `box(c, (w, d, h), round=0.08)` | box with soft edges |
 | `disc(c, r, thick, axis="z")` | coin; `axis="y"` faces you |
@@ -233,6 +234,22 @@ with m.part("headphones", pin=(0, 0, 2.0), cut=True):   # goes round the body on
 `pin` is the point it turns about: the middle of a hat's rim, the hook of a bag. `cut=True` leaves out what the body hides of
 it, for headphones and scarves; `under=True` puts it behind the body, for a cape or petals round the head. mascot-motion
 moves `hat`, `bag` and `prop` by itself.
+
+## Films
+
+A movement. `render.py --film NAME` renders its moments, each of them the whole mascot, and `publish.py` makes one moving picture
+of them. The whole way with timing is in [films.md](../../mascot-motion/references/films.md) of mascot-motion.
+
+| | |
+| --- | --- |
+| `FILMS = dict(wave=dict(moments=[...], play=[...]))` | at the top of the recipe. Also `pose="hello"` (which pose it starts from), `mood`, `hit=4` (the moment where it hits), `loop=False` |
+| `m.act["right"]` | how far something is in this moment. The names are yours; 0 where nothing is said, and always 0 in a still |
+| `swing(point, joint, up=20)` | where a point of a limb is after it has turned about its joint, in degrees. For the hand, the elbow and what the hand holds. `ahead=20` brings an arm that hangs towards you, `across=20` one that is out to the side round to the front |
+| `dict(blink=1)`, `dict(mood="happy")` | in a moment: the eyes shut, another face. Nothing to do in `build()` |
+| `play=[(2, 130, 0.1, 1.05, 0.95, -2)]` | moment 2 for 130 ms; all of it 0.1 up, a little wider and lower, 2 degrees to the left |
+
+Hair is scattered once, in the first moment, and carried along by the limbs after that. So `m.limb()` has to be called with the
+same names in every moment.
 
 ## Poses and moods
 
