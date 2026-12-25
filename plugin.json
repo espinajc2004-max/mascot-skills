@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mascot-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Design, render and animate original 3D mascots, for apps, games, websites and ads: furry, smooth, with feet or without, with things to hold, an app icon and a favicon. Blender from a short Python recipe, light enough for the web."
 }

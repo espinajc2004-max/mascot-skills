@@ -11,7 +11,7 @@ Made by Claude Opus 5.6, with [this recipe](../../skills/mascot-maker/recipes/tu
   <picture><source media="(prefers-reduced-motion: reduce)" srcset="clash-still.webp" /><img src="clash.webp" width="49%" alt="Tugtog bangs two cymbals together" /></picture>
 </p>
 
-Every moment is the whole of him, rendered: five for the wave, six for the cymbals. The numbers are at the top of [the recipe](../../skills/mascot-maker/recipes/tugtog.py).
+Every moment is the whole of him, rendered: five for the wave, six for the cymbals. A third film, `skip`, has a rope that goes round him in twelve. The numbers are at the top of [the recipe](../../skills/mascot-maker/recipes/tugtog.py).
 
 ```bash
 <render> recipes/tugtog.py --film wave,clash --size 620 --up 6

@@ -27,6 +27,28 @@ def quiet():
         os.close(keep), os.close(null)
 
 
+def faded(v, lo, hi, first, last, soft):
+    """How much of a new part of the picture counts along one side of it: all inside, fading out at its two ends, but not
+    where the end of the part is the end of the picture."""
+    k = np.full(len(v), 1e9)
+    if lo > first + 1e-6:
+        k = np.minimum(k, (v - lo) / soft)
+    if hi < last - 1e-6:
+        k = np.minimum(k, (hi - v) / soft)
+    return np.clip((k - 0.15) / 0.8, 0, 1)
+
+
+def step(new, old, px):
+    """Along one line of the picture: how much lighter or darker the new part is there than the old one, from 0 to 255. One
+    hair says nothing. Only a stretch of them, all in one direction, can be seen as an edge."""
+    n, both = max(8, int(round(0.2 * px))), (new[:, 3] > 0.99) & (old[:, 3] > 0.99)
+    if len(both) < n:
+        return 0.0
+    d = np.where(both, (new[:, :3] - old[:, :3]).mean(1), 0.0) * 255
+    all_along = np.convolve(both, np.ones(n), "valid") > n - 0.5
+    return float((np.abs(np.convolve(d, np.ones(n) / n, "valid")) * all_along).max())
+
+
 def camera_at(turn=0.0, up=10.0):
     """Which way the camera is, from the mascot."""
     return np.array([math.sin(rad(turn)) * math.cos(rad(up)), -math.cos(rad(turn)) * math.cos(rad(up)), math.sin(rad(up))])
@@ -218,23 +240,36 @@ class Studio:
 
     def shoot_changes(self, path, first, soft=0.09):
         """Renders only what is different from the picture `first`, and lays it into that one. Where nothing moves the two are
-        the same to the last pixel, and it takes a fraction of the time."""
-        out = read(first)
-        out[..., :3] *= out[..., 3:]
-        h, w = out.shape[:2]
+        the same to the last pixel, and it takes a fraction of the time. Gives back how big a step there is at the edge of what
+        is new, from 0 to 255: light and shade can come further than the thing that moves."""
+        old = read(first)
+        old[..., :3] *= old[..., 3:]
+        out, h, w, most = old.copy(), *old.shape[:2], 0.0
         x0, x1, y0, y1 = self.frame
         X, Y = x0 + (np.arange(w) + 0.5) / self.px, y1 - (np.arange(h) + 0.5) / self.px
-        for a, b, c, d in self.m.rooms:
+        for i, (a, b, c, d) in enumerate(self.m.rooms):
             # A little more than it needs, for the soft edge.
-            a, b, c, d = max(a - soft, x0), min(b + soft, x1), max(c - soft, y0), min(d + soft, y1)
-            self.shoot(path, (a, b, c, d))
+            wide = max(a - soft, x0), min(b + soft, x1), max(c - soft, y0), min(d + soft, y1)
+            self.shoot(path, wide)
             new = read(path)
             new[..., :3] *= new[..., 3:]
-            edge = lambda v, lo, hi, l0, h0: np.clip(np.minimum((v - lo) / soft if lo > l0 + 1e-6 else 1e9, (hi - v) / soft if hi < h0 - 1e-6 else 1e9) - 0.15, 0, 1)
-            k = (edge(Y, c, d, y0, y1)[:, None] * edge(X, a, b, x0, x1)[None])[..., None]
+            k = (faded(Y, *wide[2:], y0, y1, soft)[:, None] * faded(X, *wide[:2], x0, x1, soft)[None])[..., None]
             out = out * (1 - k) + new * k
+            alone = np.ones((h, w), bool)
+            for q, (e, f, g, z) in enumerate(self.m.rooms):
+                if q != i:
+                    alone[np.ix_((Y > g - soft) & (Y < z + soft), (X > e - soft) & (X < f + soft))] = False
+            seen = new * alone[..., None]
+            rows, columns = (Y > c) & (Y < d), (X > a) & (X < b)
+            if columns.any() and rows.any():
+                at = np.where(columns)[0][[0, -1]], np.where(rows)[0][[0, -1]]
+                for u, far in ((at[0][0], a > x0 + 1e-6), (at[0][1], b < x1 - 1e-6)):
+                    most = max(most, step(seen[rows, u], old[rows, u], self.px)) if far else most
+                for v, far in ((at[1][0], d < y1 - 1e-6), (at[1][1], c > y0 + 1e-6)):
+                    most = max(most, step(seen[v, columns], old[v, columns], self.px)) if far else most
         out[..., :3] /= np.maximum(out[..., 3:], 1e-4)
         write(path, out)
+        return most
 
     def clean(self, path, glass):
         """How much shows through glass comes out grainy with few samples, and the denoiser leaves that alone. So it is evened

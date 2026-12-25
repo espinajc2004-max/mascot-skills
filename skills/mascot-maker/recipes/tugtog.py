@@ -2,9 +2,9 @@
 
 The brief was: "A mascot for a music app for teenagers. Loud, warm, a bit silly. It has to dance."
 
-It has two films. Every moment of them is the whole of him, rendered: nothing is cut out, nothing lies on top.
+It has three films. Every moment of them is the whole of him, rendered: nothing is cut out, nothing lies on top.
 
-    python render.py recipes/tugtog.py --film wave,clash
+    python render.py recipes/tugtog.py --film wave,clash,skip
 """
 from mascot import *
 
@@ -28,6 +28,14 @@ FILMS = dict(
         moments=[dict(), dict(hit=-0.2), dict(hit=0.35), dict(hit=0.7), dict(hit=1, mood="happy"), dict(hit=0.85, mood="happy")],
         play=[(0, 420), (1, 300, 0, 0.99, 1.012), (0, 70), (2, 70), (3, 70), (4, 70, 0.04, 1, 1, -1.4), (4, 160, -0.01, 1.012, 0.988, 1.2), (5, 95), (4, 70, 0.03, 1, 1, 1.2), (4, 160, -0.01, 1.012, 0.988, -1), (5, 95), (3, 70), (2, 80), (0, 170)],
     ),
+    # A rope goes round him, twelve moments for one round, all equally long. He is at the top when it is under his feet.
+    skip=dict(
+        pose="skip",
+        moments=[dict(turn=30 * k, left=round(-5 * math.sin(rad(30 * k)), 1), right=round(-5 * math.sin(rad(30 * k)), 1)) for k in range(12)],
+        play=[(k, 60, up, wide, tall) for k, (up, wide, tall) in enumerate([
+            (0, 1.02, 0.98), (0, 1.035, 0.955), (0, 1.02, 0.975), (0.1, 0.99, 1.02), (0.27, 0.98, 1.03), (0.38, 0.985, 1.02),
+            (0.42, 1, 1), (0.38, 1, 1), (0.27, 0.99, 1.01), (0.1, 0.99, 1.015), (0, 1.03, 0.96), (0, 1.04, 0.95)])],
+    ),
 )
 
 
@@ -35,6 +43,19 @@ def cymbal(side):
     """It looks to the middle. The hand goes through the strap outside, so that is where it is held."""
     return Thing((disc((0, 0, 0), 0.52, 0.075, 0.035, axis="x"), BRASS, "gloss"), (ring((0, 0, 0), 0.36, 0.07, "x"), "#e2920f", "gloss"),
                  (ball((0.04 * side, 0, 0), (0.17, 0.2, 0.2)), BRASS, "gloss"), grip=(0.31 * side, 0, 0))
+
+
+def rope(turn, left, right):
+    """A skipping rope at one moment of its way round: 0 over his head, 90 in front of him, 180 under his feet, 270 behind. It goes
+    from hand to hand, and its middle comes a little later than its ends."""
+    pts = []
+    for u in np.linspace(0, 1, 31):
+        out, a = math.sin(math.pi * u) ** 0.6, rad(turn - 22 * math.sin(math.pi * u))
+        far = (1.3 if math.sin(a) > 0 else 1.75, 2.35 if math.cos(a) > 0 else 1.42)
+        wide = -np.sign(math.cos(math.pi * u)) * abs(math.cos(math.pi * u)) ** 0.8
+        end = np.array(left) * (1 - u) + np.array(right) * u
+        pts.append((abs(right[0]) * wide * (1 + 0.08 * out), end[1] - out * far[0] * math.sin(a), end[2] + out * far[1] * math.cos(a)))
+    return curve(pts, 120)
 
 
 def build(m, pose):
@@ -49,11 +70,22 @@ def build(m, pose):
         idle=((-1.5, -0.4, 1.12), (1.54, -0.44, 1.62)),
         cheer=((-1.5, -0.44, 1.74), (1.5, -0.44, 1.74)),
         dance=((-1.56, -0.42, 1.3), (1.44, -0.44, 1.84)),
+        skip=((-1.5, -0.62, 1.1), (1.5, -0.62, 1.1)),
     )[pose]
+    ends = []
     for s, hand in zip((-1, 1), hands):
         arm, shoulder = ("arm-left", (-0.74, -0.1, 1.3)) if s < 0 else ("arm-right", (0.74, -0.1, 1.3))
         hand = swing(hand, shoulder, up=m.act["left" if s < 0 else "right"])
         body = m.limb(body, arm, shoulder, hand, 0.36, 0.29, soft=0.34, elbow=tuple(elbow * (s, 1, 1)) if pose == "clash" else None)
+        if pose == "skip":
+            # The handle turns about the same shoulder as the hand, and the rope starts where the handle ends.
+            tip = swing(hands[s > 0] + np.array((s * 0.46, 0, 0.04)), shoulder, up=m.act["left" if s < 0 else "right"])
+            with m.holding(arm):
+                m.add(limb(hand - (s * 0.1, 0, 0), tip, 0.1, 0.085), CORAL, "gloss", name="handle")
+            ends.append(tip)
+    if pose == "skip":
+        # It is in the same picture as he is. So it goes behind him, over him and under him by itself.
+        m.tube(rope(m.act["turn"], *ends), 0.055, "#fff3e2", "gloss", name="rope")
     if pose == "clash":
         # Everything comes from the same number: the arm, the thing in the hand, how it is turned, and his face.
         for s in (-1, 1):

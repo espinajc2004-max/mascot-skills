@@ -33,7 +33,15 @@ JC came first, for [jcportfolio.dev](https://www.jcportfolio.dev/), and the skil
   </tr>
 </table>
 
-JC is only here to look at: he is not part of the MIT license of this repository.
+**Dilis**, a small fish in a plush shark suit, moves as one body. [How he moves](dilis)
+
+<p>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="dilis/lights-on-still.webp" /><img src="dilis/lights-on.webp" width="32%" alt="Dilis, a small gold fish in a plush shark suit, pulls the chain of a lamp. It goes off, and on again" /></picture>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="dilis/i-keep-count-still.webp" /><img src="dilis/i-keep-count.webp" width="32%" alt="Dilis skips a rope. It goes over his head and under his feet" /></picture>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="dilis/reminder-rings-still.webp" /><img src="dilis/reminder-rings.webp" width="32%" alt="Dilis bangs two cymbals together. He gets ready, they meet, and all of him feels it" /></picture>
+</p>
+
+JC and Dilis are only here to look at: they are not part of the MIT license of this repository.
 
 [Everybody in one picture](mascot-claude) · [Kalaro](mascot-claude#kalaro) · [Telebot](mascot-claude#telebot) · [Halo](mascot-claude#halo) · [46 tools and props](mascot-claude/props) · [12 hats](mascot-claude/hats) · [App icons and favicons](mascot-claude/icons)
 

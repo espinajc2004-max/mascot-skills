@@ -62,6 +62,14 @@ With feet or without. Furry, smooth or made of glass. Two arms or eight. Each of
 Made by Claude Opus 5.6. JC, in the middle, came first. Everybody round him started with a brief of one or two sentences: a hero to dress up for a game, a helper for an app, a merienda that gets delivered.
 
 <p align="center">
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/dilis/lights-on-still.webp" /><img src="examples/dilis/lights-on.webp" width="32%" alt="Dilis, a small gold fish in a plush shark suit, pulls the chain of a lamp. It goes off, and on again" /></picture>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/dilis/i-keep-count-still.webp" /><img src="examples/dilis/i-keep-count.webp" width="32%" alt="Dilis skips a rope. It goes over his head and under his feet" /></picture>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/dilis/reminder-rings-still.webp" /><img src="examples/dilis/reminder-rings.webp" width="32%" alt="Dilis bangs two cymbals together. He gets ready, they meet, and all of him feels it" /></picture>
+</p>
+
+New: **Dilis**, a small fish in a plush shark suit, for a todo app. He pulls, skips and bangs as one body, because every moment of it is the whole of him, rendered. [How he moves](examples/dilis)
+
+<p align="center">
   <img src="examples/mascot-claude/motion/kalaro.webp" width="32%" alt="Kalaro waves and jumps in a corn suit" />
   <img src="examples/mascot-claude/motion/telebot.webp" width="32%" alt="Telebot, a small television, waves and cheers" />
   <img src="examples/mascot-claude/motion/halo.webp" width="32%" alt="Halo, a glass of halo-halo, jumps and dances" />

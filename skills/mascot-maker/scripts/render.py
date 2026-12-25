@@ -148,7 +148,7 @@ def main():
 def film(o, folder, name, f, pose, mood, size, samples, build, Studio):
     """A movement: every moment is the whole mascot, never one part of it. The camera, the lights and the frame are the same
     for all of them, every hair stays where it grows, and only what is not the same as at rest is rendered again. So nothing
-    shimmers, nothing jumps, and no edge can show."""
+    shimmers and nothing jumps. Where the light of what moves comes further than that, all of it is rendered, so no edge shows."""
     many = f["moments"]
     if not many or any(v for k, v in many[0].items() if k not in ("mood", "blink")):
         sys.exit(f"{name}: the first moment has to be the pose itself, at rest: moments=[dict(), ...]")
@@ -177,7 +177,13 @@ def film(o, folder, name, f, pose, mood, size, samples, build, Studio):
         if m.rooms is None:
             s.shoot(file)
         else:
-            s.shoot_changes(file, folder / files[0])
+            edge = s.shoot_changes(file, folder / files[0])
+            if edge > 5:
+                # Its light or its shade came further than what moved. All of it again, so that there is no edge at all.
+                m = build(pose, mood, px, act, {k: v for k, v in seen.items() if k != "lens"})
+                s = Studio(m, o.turn, o.up, frame=frame, high=high)
+                s.open(px, samples, o.gpu)
+                s.shoot(file)
         seen["size"], seen["ground"] = s.size, s.spot((0, 0, 0))
         print(f"{file}  {', '.join(f'{k} {v}' for k, v in act.items()) or 'at rest'}  {s.size[0]} x {s.size[1]}  {time.time() - t:.0f} s", flush=True)
         t = time.time()

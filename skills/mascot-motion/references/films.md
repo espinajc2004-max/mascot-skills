@@ -66,7 +66,8 @@ def build(m, pose):
 - A tail, ears and the free hand answer the one that acts: 60 to 120 ms later, and a third as far.
 - Whatever is not `m.act` has to be the same in every moment. No random numbers without a seed.
 
-[tugtog.py](../../mascot-maker/recipes/tugtog.py) has two complete films: `wave`, and `clash`, where two things meet.
+[tugtog.py](../../mascot-maker/recipes/tugtog.py) has three complete films: `wave`, `clash`, where two things meet, and `skip`, where a rope goes
+round him.
 
 **4. Look at it.**
 
@@ -90,7 +91,7 @@ One moment came out wrong? `--film wave --only 3` does that one again. A new `pl
 the numbers in `film.json` (or in the recipe, and run `--only 0`), then publish.
 
 It takes a while: the first moment is a whole picture, the others only render what is not the same as in the first, about a
-third of it. Do not run more films at the same time than the machine has cores.
+third of it. If the shade of what moves falls further than that, that moment is rendered as a whole, so no edge can show. Do not run more films at the same time than the machine has cores.
 
 ## Timing that works
 
@@ -106,12 +107,14 @@ high it is off the ground, how wide and how tall (1 is normal), how many degrees
 | **ringing, shaking** | a little left, a little right | 60 ms each, five or six times, then at least 900 of rest |
 | **swinging** (a lantern, a bag) | left, middle, right | 330 at the ends, 150 in the middle |
 | **paddling, balancing** | five from one side to the other | 80 to 90 in between, 190 at the ends, the two arms against each other |
+| **round and round** (a rope, a hoop) | twelve, 30 degrees apart | **60 each, all equally long**, no rest. `up` 0, 0, 0, 0.1, 0.27, 0.38, 0.42, 0.38, 0.27, 0.1, 0, 0, and a little wide on the ground |
 | **looking round** | the face, or a lens in the hand | 80 on the way, then stay for 500 or more |
 | **asleep** | three sizes of the same breath | 200 a step, 450 at both ends |
 | **blink** | eyes shut | 100, once or twice in a film, never at the same time as the big move |
 
 - **Get ready, act, stay, spring back.** A move that starts and ends without these only slides.
-- **Fast on the way, slow at the ends.** If all steps are equally long it looks like a machine.
+- **Fast on the way, slow at the ends.** If all steps are equally long it looks like a machine. Only what goes round and round is
+  even: a rope has no ends.
 - **Arcs.** A limb turns about its joint. `swing()` does that. Moving a hand in a straight line does not, and it smears the fur of
   the palm, because the hair goes along with the arm.
 - **Round the face, not through it.** A hand that goes from the button to the air takes the way outside: out to the side and up.
@@ -131,6 +134,26 @@ Clapping, ringing, pressing, pulling a cord, holding with both hands. This is wh
 4. Has the page itself to keep step, like a lamp that goes on or a floor that shakes? Publish with `--strip`. It gives all
    moments side by side and CSS that shows one at a time, so the film and the page run on one clock, and `--hit` is a variable
    for `animation-delay`.
+
+## When something goes round him
+
+A skipping rope, a hoop, a ribbon, a ring of stars. The wrong way is a picture of a rope that lies on top of him, or two halves of
+it, one before him and one behind. It never passes through his hands, and it has no shade.
+
+1. **Put it into the scene.** It is a thing like any other: `m.tube(rope(m.act["turn"], left, right), 0.055, color, "gloss", name="rope")`. Then it goes
+   behind him, over his head, in front of him and under his feet by itself, and it throws its shade on him.
+2. **It starts where the handles end.** The handle belongs to the hand: `with m.holding(arm):`, and the end of the rope gets the same
+   `swing()` about the same shoulder. If the two come apart by a finger, everybody sees it.
+3. **Ten to twelve moments for one round,** all equally far apart. With eight it stutters, with twenty nobody sees more.
+4. **The hands only make small circles,** 5 degrees up and down. The rope does the work. Arms that go round with it look like a
+   windmill.
+5. **Its middle comes later than its ends,** by about 20 degrees. That is what makes it a rope and not a wire.
+6. **He is highest when it is under his feet.** Down with bent knees (`wide 1.04, tall 0.95`), off when it passes his face, back on
+   the ground when it is behind him. Check the moment under the feet: there has to be air between the two.
+7. Its way is not a circle. In front of him it stays near, over him it goes higher than he is tall, under him it only just misses
+   the ground.
+
+`rope()` in [tugtog.py](../../mascot-maker/recipes/tugtog.py) does all of this in ten lines. Take it, and change the numbers.
 
 ## What may move on the page itself
 

@@ -91,6 +91,9 @@ Things for one page are a family: the same angle, the same light, the same few c
 Pick three or four colours from the product and give every thing two of them. Render all with one command, so that nothing
 differs, and look at them side by side: `python ../mascot-maker/scripts/sheet.py out/*.png --plain`.
 
+The icons in the navigation bar of an app are a set too, with rules of their own: one sign that they all share, one quiet tone for the
+ones that wait, no words. Read [references/bar-icons.md](references/bar-icons.md) first.
+
 ## 4. With a mascot
 
 Read **mascot-maker**'s [hands guide](../mascot-maker/references/hands.md) for placement and grip examples. Pick a method before adjusting fingers.
