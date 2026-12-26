@@ -4,10 +4,10 @@ Choose the action first. A plush sleeve can carry a letter without individual fi
 
 ## Where it points, before anything else
 
-A tool goes where HE looks: `aim(up=20)`, straight out of his own face. Laid where the picture has room, it is wrong from every other
-side, and people see it without knowing why. What he reads faces him, what he shows faces the way that his face does, umbrellas go up, a barbell goes
-across. The table and the pictures are in [turned.md](turned.md#his-front-not-ours). The renderer measures it and prints a `NOTE`, and
-`--around` shows it from above.
+Take the nearest pencil in your hand and face somebody. Where is your fist, where are the two ends? That is the pose. A pencil waits beside the chest with
+its tip up, or its tip is down on the paper. A lamp goes half to the side. A rod goes up in front of him, and only when he is turned it goes ahead. A cup is
+upright. Two things are always wrong: across the picture because there is room, and straight at the viewer like a needle. The table, the numbers and the picture
+are in [turned.md](turned.md#first-how-would-you-hold-it). The renderer measures both and prints a `NOTE`, and `--around` shows the pose from above.
 
 ## Place the prop before drawing the fingers
 
@@ -67,10 +67,10 @@ For a smooth glove, see the **prize** pose in [pip.py](../recipes/pip.py). A sma
 
 ## Both hands on a rod, a broom, a hose
 
-One behind the other, in the middle of him, on a line that goes where he looks.
+One behind the other, in the middle of him, on a line that goes ahead of him when he is turned, and up in front of him when he faces us.
 
 ```python
-way, near = aim(up=20), np.array([0.05, -1.08, 0.80])              # the line, and the hand at its end
+way, near = aim(up=20), np.array([0.05, -1.08, 0.80])              # with --turn 40. Facing us: aim(up=64, across=16)
 for s, k in ((1, 0), (-1, 0.48)):                                  # the other hand is 0.48 further along
     p, arm = near + way * k, "arm-right" if s > 0 else "arm-left"
     body = m.limb(body, arm, (s*.74, -.2, 1.2), p + (s*.17, .09, 0), .25, .175, soft=.22, elbow=(s*.9, -.75, .86))

@@ -13,7 +13,7 @@ Start with the job the object has in the picture. Use the existing character rec
 | A single object | Render one transparent PNG. Pick a view that shows the identifying feature. |
 | A collection | Share the palette, lighting and scale. Save each PNG separately, then make a comparison sheet. |
 | The same mascot in hats | Keep one head and face. Change only the hat unless the brief calls for different characters. |
-| A character carrying something | Work from the handle or edges back to the wrist and elbow. It goes where he looks. Check with `--around`. |
+| A character carrying something | Work from the handle or edges back to the wrist and elbow. Hold it the way a person does. Check with `--around`. |
 | A phone, a tablet or a monitor with your app on it, alone or with a mascot | `scripts/device.py`, see [step 5](#5-a-device-with-the-app-live-on-it). |
 
 Things, without a character: a cup, a rocket, a pair of glasses. They come out of the same studio as the mascots, so on one
@@ -100,9 +100,9 @@ ones that wait, no words. Read [references/bar-icons.md](references/bar-icons.md
 Read **mascot-maker**'s [hands guide](../mascot-maker/references/hands.md) for placement and grip examples. Pick a method before adjusting fingers.
 
 - A plush hand holds by closing: `fist()` at the point where the handle is, and the handle goes right through it. You see a piece of the thing, the hand, and the thing again. Never an open paw with something lying in front of it.
-- **What he uses points where HE looks:** `nod=70` lays a thing that stands upright down until its top is ahead of him, 20 degrees up, and `aim(up=20)` is the
-  same way for something of your own. What he reads faces him, what he shows faces the way that his face does. Laid across the picture because there was
-  room, it is wrong from every other side. If you see too little of it, turn all of him. See [turned.md](../mascot-maker/references/turned.md).
+- **He holds it the way a person does,** standing like that. A pencil waits beside him with its tip up, a lamp goes half to the side, a rod goes up, a cup is upright.
+  When he is turned, what he uses goes ahead of him. Never across the picture because there is room, never aimed at us like a needle. Ready things stand upright:
+  `lean=20` leans one out, `nod=70` lays it down ahead of somebody who is turned. The table: [turned.md](../mascot-maker/references/turned.md#first-how-would-you-hold-it).
 - What he shows is in front of the hand: a coin has the palm behind it and the thumb on its edge.
 - Bring the thing to the hand, close to the body. An arm that is stretched to reach a prop is the second thing that people see. A board is at most as wide as the body.
 - A mug or trophy has one grip. Create the limb first, then use `m.hold` once. If the handle is buried, increase `out` a little. If it floats, reduce it. Use `by` for a different point on the object.

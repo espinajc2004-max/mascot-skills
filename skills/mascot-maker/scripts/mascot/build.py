@@ -271,12 +271,19 @@ class Mascot:
         self._pieces(thing.items, M, name)
         return M
 
-    def hold(self, limb, thing, size=1.0, lean=0.0, nod=0.0, spin=0.0, by=None, out=0.35):
+    def hold(self, limb, thing, size=1.0, lean=0.0, nod=0.0, spin=0.0, by=None, out=0.35, tip=None):
         """Puts a thing in a hand, held where things of its kind are held: m.hold("arm-right", bulb(), 0.7, lean=12). `by` is
-        another point of the thing to hold it by, `out` how far in front of the middle of the hand it is, in hands."""
+        another point of the thing to hold it by, `out` how far in front of the middle of the hand it is, in hands. For somebody
+        who works with it say where it touches: tip=(x, y, z) puts the foot of the thing there, the point of a pencil on the
+        paper or a broom on the floor, and it goes from there through the hand. Both angles come out of these two points."""
         l = self.limbs[limb]
+        hand = l["tip"] + np.array([0, -l["r"] * out, 0])
+        if tip is not None:
+            way = hand - np.asarray(tip, float)
+            far = np.linalg.norm(way)
+            lean, nod, by = math.degrees(math.atan2(way[0], way[2])), math.degrees(math.asin(-way[1] / far)), (0, 0, far / size)
         R = turning(lean, "y") @ turning(nod, "x") @ turning(spin, "z") * size
-        at = l["tip"] + np.array([0, -l["r"] * out, 0]) - R @ np.asarray(thing.grip if by is None else by, float)
+        at = hand - R @ np.asarray(thing.grip if by is None else by, float)
         with self.holding(limb):
             return self.put(thing, at, size, lean, nod, spin)
 
@@ -286,9 +293,11 @@ class Mascot:
         self.tipped = turning(lean, "y") @ turning(nod, "x") @ turning(spin, "z"), np.asarray(about, float), float(up)
 
     def _aims(self, look_from):
-        """Where the long things in his hands point, seen from his own eyes. A picture that is only looked at from the camera
-        gets this wrong again and again: he faces you, and his rod lies across the picture because there was room for it. So it
-        is measured. `m.across = True` for what is held across on purpose: a barbell, a pole to balance with."""
+        """Where the long things in his hands point. Two ways of holding something look wrong, and both happen again and again: it
+        lies across the picture because there was room for it, or it is aimed at the camera like a needle because "he looks
+        there". Nobody holds a pencil at you like that. So both are measured. A long thing may be 22 degrees off, a short one
+        leans the way a hand holds it, and only lying flat across is wrong. `m.across = True` for what is held across on
+        purpose: a barbell, a tray."""
         long = {}
         for o in bpy.context.scene.objects:
             name = o.name.split(".")[0]
@@ -320,10 +329,10 @@ class Mascot:
                 far, hand = (V - c) @ axes[0], (l["tip"] - c) @ axes[0]
                 way = axes[0] * (1 if far.max() - hand >= hand - far.min() else -1)
                 off = math.degrees(math.atan2(abs(way[0]), -way[1]))
-                if abs(way[2]) < 0.8 and off > 20 and not getattr(self, "across", False):
-                    self.notes.append(f"{name} in {arm} points {off:.0f} degrees away from where he looks. What he uses goes where he looks: aim(up=20). You see too little of it then? Turn all of him (--turn 40), never the thing alone. Held across on purpose, like a barbell: m.across = True")
-                elif abs(way @ look_from) > 0.93:
-                    self.notes.append(f"{name} in {arm} points straight at the camera, so you only see its end. That is right for this view, but nobody can tell what it is: turn all of him (--turn 40)")
+                if abs(way @ look_from) > 0.84:
+                    self.notes.append(f"{name} in {arm} is aimed at the camera like a needle. Nobody holds it like that. He faces us: lift it, aim(up=65, across=25), or lean it out, aim(up=14, across=38). Or turn all of him (--turn 40)")
+                elif (abs(way[2]) < 0.8 and off > 22 if size[0] > 1.5 else abs(way[2]) < 0.4 and off > 70) and not getattr(self, "across", False):
+                    self.notes.append(f"{name} in {arm} points {off:.0f} degrees away from where he looks, so it lies across the picture. Hold it the way a person does: ahead of him when he is turned, aim(up=20), and up when he faces us, aim(up=64, across=16). Held across on purpose, like a barbell: m.across = True")
                 for f in self.faces:
                     try:
                         eyes = f.on.at(f.x, f.z)[0]

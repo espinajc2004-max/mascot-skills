@@ -18,8 +18,9 @@ Read them before you design. Go through the [last check](#the-last-check) before
 7. **No live text or numbers on a 3D thing that moves.** They always look stuck on.
 8. **Places are rendered too,** in the same light as he is. No code gradients or flat shapes behind a 3D mascot.
 9. **People come first, he comes second.** Their list, their words and their buttons get the room. He can be put away.
-10. **He has a front of his own.** What he uses points where HE looks, not where the picture has room. When he is turned, all of him is:
-    hands, tool, knees, toes, and the one on the screen. Measure it, `--around`. See [turned.md](turned.md).
+10. **He holds a thing the way a person does.** Ask how you would hold it, standing like that, and only then write the angle. Not across the
+    picture because there is room, not aimed at us like a needle. And he has a front of his own: when he is turned, all of him is, hands, tool,
+    knees, toes, and the one on the screen. See [turned.md](turned.md).
 11. **Shown together means made together.** Light and dark, left and right, phone and desktop: the same outfit, the same things, the same
     pose. Only the light changes.
 12. **Look at it yourself, big and small, before you say it is done.** One fault found means: look for the same fault everywhere.
@@ -57,7 +58,8 @@ Read them before you design. Go through the [last check](#the-last-check) before
 | Both hands somewhere near the board | They hold its lower corners, from the front. On a rim or an edge they lie over it |
 | A thin cord or chain in a big paw | Give it a ring or a loop that a paw can hold, and hang the cord on that |
 | The prop hid his eyes or his smile | Nothing in front of a face, ever |
-| He faces us, his rod lies across the picture | It goes where he looks, `aim(up=20)`. Do you want to see more of it, turn all of him, never the thing alone |
+| He faces us, his rod lies across the picture | It goes up in front of him, `aim(up=64, across=16)`. Or all of him is turned, and it goes ahead, `aim(up=20)` |
+| He faces us, and his pencil is aimed at us like a needle, "because he looks there" | A rule taken to the letter. Nobody holds a pencil at somebody. Beside him, tip up and leaning out, or its tip down on the paper |
 | The coin he shows us was behind his hand | What he shows is in front: thumb on its face, palm behind it |
 | White fur next to the glove, where no palm is | The pale palm is only on the inside of the hand. The edge of the hand has the colour of the arm |
 | The bell looked stabbed into his fist | Seen from its end, a handle in a fist looks like that, also when it is right. Turn the hand until you see the handle on both sides. Still not convincing? Take the thing away and let him wave. An empty hand is better than a doubtful grip |
@@ -172,7 +174,8 @@ Look at each picture and each film, big and as small as it will be.
 - [ ] Next to the first picture of him: is it the same one?
 - [ ] Cover the prop with your thumb. Does the arm look right without it, or was it stretched to get there?
 - [ ] Follow the thing through the hand: in, held, out.
-- [ ] `--around`, the view from above: nose, hands, what he holds and toes go the same way. No `NOTE` is left.
+- [ ] Would you hold it like that, standing there? Do we see at least half of it?
+- [ ] `--around`, the view from above: nose, hands and toes go the same way, and what he uses is on that side of him. No `NOTE` is left.
 - [ ] What trails leans back, soles are under the feet, neighbours look to the middle.
 - [ ] Shoulders, tail, ears: any edge where two furs meet?
 - [ ] The eyes of the suit: straight at you?

@@ -39,13 +39,15 @@ def turning(deg, axis="z"):
 
 
 def aim(up=0.0, across=0.0):
-    """The way he looks, as an arrow of length 1: straight ahead out of his own face, `up` degrees up, `across` degrees to the
-    right of the picture (less than 0 is left). What he uses lies along it, a rod, a lamp, a brush, a telescope, and so do his
-    toes:
+    """A direction counted from his own face, as an arrow of length 1: straight ahead, `up` degrees up, `across` degrees to the
+    right of the picture (less than 0 is left). First think of how a person holds the thing, then write that down:
 
-        tip = hand + aim(up=20) * 3.2
+        aim(up=20)                 he is turned (--turn 40) and uses it: a rod, a lamp, a brush, a hose. His toes go ahead too
+        aim(up=64, across=16)      he faces us with something long: it goes up, so that we see it
+        aim(up=66, across=26)      he faces us with a pencil that waits beside him
+        aim(up=14, across=38)      he faces us with a lamp: we see its side and its glass
 
-    It is HIS front, not the side where the picture has room. When you see too little of the thing that way, turn all of him."""
+    Straight at the camera it is a needle, and nobody holds it like that."""
     u, a = rad(up), rad(across)
     return np.array([math.sin(a) * math.cos(u), -math.cos(a) * math.cos(u), math.sin(u)])
 

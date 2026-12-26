@@ -205,7 +205,7 @@ No mascot who sits, no phone, no sea? The order stays: world, sentence, picture,
 - [ ] Read only the headlines, one after the other. Do they tell the story?
 - [ ] Every part has a pose that is on no other part.
 - [ ] Squint at the first screen: words, he, button. Nothing else is loud.
-- [ ] What he uses points where he looks, and he looks into the page.
+- [ ] He holds what he uses the way a person does, and he looks into the page.
 - [ ] Light and dark next to each other: only the light is another one.
 - [ ] 1440, 834 and 390 wide, scrolled from the top to the end.
 - [ ] Less motion switched on: whole, still, and nothing is missing.

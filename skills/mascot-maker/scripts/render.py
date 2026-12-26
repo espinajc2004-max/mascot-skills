@@ -30,7 +30,7 @@ def arguments():
     a.add_argument("--final", action="store_true", help="big and clean")
     a.add_argument("--size", type=int, help="pixels along the longest side (draft 480, else 900, final 1600)")
     a.add_argument("--samples", type=int, help="draft 8, else 14, final 22: the denoiser does the rest, and more is only slower")
-    a.add_argument("--around", action="store_true", help="four small views in one picture: front, turned, side, above. The arrow on the ground is his front: nose, hands, what he holds and toes go the same way as it does, in all four")
+    a.add_argument("--around", action="store_true", help="four small views in one picture: front, turned, side, above. The arrow on the ground is his front: nose, hands and toes go the same way as it does, and what he uses is on that side of him, in all four")
     a.add_argument("--pose", help="a pose that the recipe knows; several with commas")
     a.add_argument("--mood", help="calm, cheer, happy, wow, wink, sleepy, sad, grumpy; several with commas")
     a.add_argument("--moods", action="store_true", help="every mood")
@@ -97,8 +97,8 @@ def main():
             sys.exit("".join(f"{pathlib.Path(f.filename).name}, line {f.lineno}: {f.line}\n" for f in at) + f"{type(e).__name__}: {e}")
         m.finish(camera_at(*(view or (o.turn, o.up))), px)
         for n in m.notes:
-            # Four views of one pose say most things four times, and that a rod is seen from its end is no news in the first one.
-            if not view or (n not in said and "camera" not in n and "from here" not in n):
+            # Four views of one pose say most things four times. What is only true from one side counts in the view of the picture itself.
+            if not view or (n not in said and (view[0] == o.turn and view[1] < 45 or "camera" not in n and "from here" not in n)):
                 print("NOTE", n, flush=True)
                 said.add(n)
         return m
@@ -160,7 +160,7 @@ def main():
 
 
 def arrow(m):
-    """On the ground, straight out of his face: his front. Whatever he uses goes the same way."""
+    """On the ground, straight out of his face: his front. What he uses is on that side of him, ahead or up."""
     import bpy
     from mascot import corners, slab
 
@@ -171,7 +171,7 @@ def arrow(m):
 
 def around(o, file, pose, mood, build, Studio):
     """Four views of one pose next to each other. Seen from the camera alone, a rod that lies across the picture looks fine;
-    from above everybody sees that it does not go where he looks."""
+    from above everybody sees that it goes somewhere else than he does."""
     import numpy as np
     from mascot.studio import read, write
 
@@ -193,7 +193,7 @@ def around(o, file, pose, mood, build, Studio):
         part[..., :3] = part[..., :3] * (1 - a[..., 3:]) + a[..., :3] * a[..., 3:]
         x += w + gap
     write(file, row)
-    print(f"{file}  front, turned {o.turn or 40:g}, side, above  {time.time() - t:.0f} s\nLook at the last one first: nose, hands, what he holds and toes go the way of the red arrow.", flush=True)
+    print(f"{file}  front, turned {o.turn or 40:g}, side, above  {time.time() - t:.0f} s\nLook at the last one first: nose, hands and toes go the way of the red arrow, and what he uses is on that side of him.", flush=True)
 
 
 def film(o, folder, name, f, pose, mood, size, samples, build, Studio):

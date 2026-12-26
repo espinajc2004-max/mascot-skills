@@ -38,8 +38,8 @@
 | The arm looks far too long | the prop is too far away, or too big | bring it closer to the body and make it smaller; 1.25 at most from the shoulder to the tip |
 | A costume that stares at things | the outer eyes got `look_at` or a mood | the same fixed eyes in every pose; only the inner face changes |
 | A number or a word looks glued on | it is laid over a 3D thing that moves | let the page show it in a calm place, and let the mascot go to it or point at it |
-| `NOTE rod in arm-right points 28 degrees away from where he looks` | it was laid where the picture had room | `aim(up=20)` for the thing, and turn all of him to see more of it, [turned.md](turned.md). A barbell or a pole to balance with: `m.across = True` |
-| `NOTE ... points straight at the camera, so you only see its end` | the pose is right, and this view does not show it | turn all of him, `--turn 40` |
+| `NOTE rod in arm-right points 28 degrees away from where he looks` | it was laid where the picture had room | how would a person hold it? Turned: ahead, `aim(up=20)`. Facing us: up, `aim(up=64, across=16)`. [turned.md](turned.md#first-how-would-you-hold-it). A barbell or a pole to balance with: `m.across = True` |
+| `NOTE ... is aimed at the camera like a needle` | "he looks there, so it points there", taken to the letter | lift it, `aim(up=66, across=26)`, or lean it out, `aim(up=14, across=38)`. Or turn all of him, `--turn 40` |
 | Turned, he looks right, from the front he looks odd (or the other way round) | the pose was made for one camera | `--around`, and mend what is wrong from above |
 | Hands, tool or feet still face us when he is turned | they were placed by looking at the picture | build all of him straight ahead, then one number turns the lot |
 | The fin or the ears lean forward | they were built for the other side | `f = -1` on their x when he looks the other way |

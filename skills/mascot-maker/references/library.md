@@ -11,9 +11,10 @@ Everything comes with `from mascot import *` (also `np`, `math` and `rad` for de
 `(x, y, z)`: x to the right of the picture, z up, **y away from you, so the front is negative**. The ground is `z = 0`.
 A body is about 2 wide. Colours are `"#rrggbb"`. Angles are degrees.
 
-`aim(up=20, across=0)` is an arrow of length 1 the way he looks, `up` degrees up. What he uses goes along it: `limb(hand, hand + aim(20) * 3, 0.05)`. The
-renderer measures long things in a hand and prints a `NOTE` when they go somewhere else. `m.across = True` says that it is on purpose, for a barbell or a
-pole to balance with. `render.py --around` shows the pose from the front, turned, from the side and from above. [turned.md](turned.md) has the why.
+`aim(up=0, across=0)` is an arrow of length 1 that is counted from his own face: `up` degrees up, `across` to the right of the picture. A thing goes along it:
+`limb(hand, hand + aim(64, 16) * 3, 0.05)`. Which angle: the way a person holds it, [turned.md](turned.md#first-how-would-you-hold-it) has a table. The renderer
+measures long things in a hand and prints a `NOTE` when they lie across the picture or are aimed at the camera like a needle. `m.across = True` says that across is
+on purpose, for a barbell or a pole to balance with. `render.py --around` shows the pose from the front, turned, from the side and from above.
 
 ## Shapes
 
@@ -217,7 +218,8 @@ and its rim is at `z = 0`; `tall` is how high the head goes on above it; `covers
 
 | | |
 | --- | --- |
-| `m.hold("arm-right", mug("#2f6bff"), 0.7, lean=-6)` | in a hand, at the place where such a thing is held. `out=1` puts it in front of the hand |
+| `m.hold("arm-right", mug("#2f6bff"), 0.7, lean=-6)` | in a hand, at the place where such a thing is held. `out=1` puts it in front of the hand. Six ways of it: `recipes/hawak.py` |
+| `m.hold("arm-right", pencil(), 1.3, tip=(x, y, z))` | at work: the foot of the thing is there, on the paper or the floor, and it goes from there through the hand |
 | `m.put(cactus(), (1.5, -0.2, 0), 0.9, spin=-20)` | anywhere; things are about 1 high and stand on `z = 0` |
 | `m.lamp(at, "#ffd27a", power=25)` | a real light where a bulb, a candle or a screen is |
 

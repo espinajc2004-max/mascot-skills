@@ -25,7 +25,7 @@ Five rounds, because each time something of him still faced us. Now it is one nu
   <img src="../../skills/mascot-maker/references/turned/middle.webp" width="49%" alt="On the left the first of three phones looks out of the picture. On the right both outer ones look at the one in the middle" />
 </p>
 
-What leans, leans back. And neighbours look at the one in the middle. All of it, for any mascot and any thing in his hand: [Turned to the side, and where he points](../../skills/mascot-maker/references/turned.md). The same with a mascot that you may use: [Kokak](../kokak).
+What leans, leans back. And neighbours look at the one in the middle. All of it, for any mascot and any thing in his hand: [How he holds it, and turned to the side](../../skills/mascot-maker/references/turned.md). The same with a mascot that you may use: [Kokak](../kokak).
 
 ## Eight poses
 

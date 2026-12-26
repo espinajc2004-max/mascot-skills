@@ -176,11 +176,11 @@ For a sign, the palms sit behind the board and the fingertips curl around the ed
   <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/kokak/moves-still.webp" /><img src="examples/kokak/moves.webp" width="33%" alt="Kokak, a green tree frog, sits on a turned phone and fishes. The words on the phone are live" /></picture>
 </p>
 
-New. A mascot who is turned and holds a tool used to be hit or miss: the picture looked fine from the camera, and his rod went somewhere else than he did. Now it is measured. The renderer says how many degrees a tool is away from where he looks, and `--around` shows him from the front, turned, from the side and from above.
+New. A mascot who is turned and holds a tool used to be hit or miss: the picture looked fine from the camera, and his rod went somewhere else than he did. Now he holds a thing the way a person does, and what goes wrong is measured: across the picture, or aimed at you like a needle. `--around` shows him from the front, turned, from the side and from above.
 
-<img src="skills/mascot-maker/references/turned/aim.webp" width="100%" alt="Above, a frog who faces us holds his rod across the picture, 28 degrees past where he looks. Below, the rod goes where he looks, in all four views" />
+<img src="skills/mascot-maker/references/turned/hold.webp" width="100%" alt="A furry monster who faces us, eight times. Right: a pencil beside him with its tip up, a pencil that writes down on paper, a megaphone half to the side, a magnifier up by its handle, a cup by its handle, an umbrella. Wrong: a pencil across his belly, and one that is aimed at us like a needle" />
 
-[How to turn anybody, with any tool](skills/mascot-maker/references/turned.md) · [The frog and his page](examples/kokak)
+[How he holds things, and how to turn him](skills/mascot-maker/references/turned.md) · [The recipe with six of these](skills/mascot-maker/recipes/hawak.py) · [The frog and his page](examples/kokak)
 
 ## A phone with your app live on it
 
@@ -229,7 +229,7 @@ One picture becomes every size and shape: browser tabs, iPhone, Android, desktop
 
 No arm that was cut out and turned on top of a picture. Every moment is the whole mascot, rendered in Blender: one body, one fur, one light. The hair stays on the skin that it grows from and goes along with the arm. You get one light picture that moves by itself, on a website and in an app. [How it is done, with timing that works](skills/mascot-motion/references/films.md)
 
-What your AI has to look out for is written down as well: hands that really hold, tools that go where he looks, arms that are not too long, eyes that do not wander, light and dark that match, no picture used twice. Every line of it was sent back once. [Read the rules](skills/mascot-maker/references/rules.md)
+What your AI has to look out for is written down as well: hands that really hold, things held the way a person holds them, arms that are not too long, eyes that do not wander, light and dark that match, no picture used twice. Every line of it was sent back once. [Read the rules](skills/mascot-maker/references/rules.md)
 
 ## Alive on your page, loud in your ads
 

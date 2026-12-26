@@ -53,7 +53,7 @@ moment, only what moves may be dark in the grey row, and nothing may be cut off.
 - A hand and what it holds: one joint, one number.
 - Sound, light and buzzing start at the hit, which the `.json` tells you, not when the film starts.
 - Every screen its own movement, one that only makes sense there.
-- What he holds goes where he looks, in every moment: `aim()`, and `--around` on the pose before you film it.
+- He holds it the way a person does, in every moment: not across the picture, not aimed at us like a needle. `--around` on the pose before you film it.
 
 ## 2. A puppet
 

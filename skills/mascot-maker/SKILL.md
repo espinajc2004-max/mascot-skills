@@ -16,8 +16,9 @@ corrections from a real app with more than sixty screens. The ones that are brok
 - **A new pose for every place.** Never the same picture twice, not mirrored, not recolored. The character stays the same one.
 - **A hand really holds:** a fist, the thing goes in on one side and comes out on the other. Never floating in front of a paw.
 - **Short arms.** Bring the thing to the hand. Do not stretch the arm.
-- **What he uses points where HE looks,** not where the picture has room. When he is turned, all of him is: hands, tool, knees, toes, soles.
-  This is hit or miss for an AI, because it judges from the camera, so it is measured here: `aim()` and `--around`, see [turned.md](references/turned.md).
+- **He holds a thing the way a person really holds it** while standing like that. Think of that first, then write the angle. Never across the picture because
+  there is room, and never aimed at the viewer like a needle because "he looks there". When he is turned, all of him is: hands, tool, knees, toes, soles.
+  Both mistakes are measured: `aim()` and `--around`, see [turned.md](references/turned.md#first-how-would-you-hold-it).
 - **Shown together, made together.** Light and dark, left and right, phone and desktop: same outfit, same things, same pose. Only the light changes.
 - **The eyes of a costume are fixed,** straight ahead of him, the same in every picture. The one inside makes the faces.
 - **Movement is rendered, whole.** Never a part turned on top of a finished picture. See `--film` below.
@@ -70,6 +71,7 @@ Copy the closest recipe into the project. Open only the relevant sections of [li
 | A smaller face inside a furry suit | `buko.py`, `itik.py` |
 | Armor, gloves and an object to grip | `pip.py` |
 | One toy in different suits | `kalaro.py` |
+| A pencil, a cup, a megaphone or an umbrella in one hand | `hawak.py` |
 | Somebody who sits, seen from the side, with a tool in both hands | `kokak.py` |
 | A floating guide or a single expressive shape | `multo.py`, `ulap.py`, `siga.py` |
 | A product or food with a face | `kahon.py`, `halo.py` |
@@ -106,11 +108,11 @@ python scripts/sheet.py out/friend-hello.png
 <render> friend.py --around --pose hello          # front, turned, side and above, and a red arrow that says where his front is
 ```
 
-Read what the renderer prints. A `NOTE` is something that it measured: a tool that does not go where he looks, a hat that the head comes through, an arm that
+Read what the renderer prints. A `NOTE` is something that it measured: a tool that lies across the picture or is aimed at us like a needle, a hat that the head comes through, an arm that
 runs into the mouth. Mend it before you look at anything else, and do not explain it away.
 
-With a tool, a turn or a costume, open the picture of `--around` and look at the view from above first: nose, both hands, what he holds and his toes go the way of
-the arrow. A picture that is only looked at from the camera is right one time and wrong the next.
+With a tool, a turn or a costume, open the picture of `--around` and look at the view from above first: nose, both hands and his toes go the way of
+the arrow, and what he uses is on that side of him. A picture that is only looked at from the camera is right one time and wrong the next.
 
 Open the sheet. Check the outline at 32 px, the expression at 96 px and the joints, fingers, hair and props at full size. Look for light leaking through a grip, merged fingers, hidden lettering, floating hats, fur in the eyes and cropped tips. Test on light and dark backgrounds. Fix the largest visible problem first and render again. See [fixes.md](references/fixes.md) for specific symptoms.
 

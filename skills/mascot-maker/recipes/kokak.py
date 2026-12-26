@@ -4,7 +4,7 @@ The brief was: "Somebody sits on our phone, and the phone is turned. Then he has
 Build the pose the way he looks: straight ahead, along -y. The rod, both hands, the knees and the toes point there too. Then one
 number turns the lot, and nothing can be forgotten:
 
-    render.py kokak.py --around                                               does everything go where he looks? From four sides
+    render.py kokak.py --around                                               is it right from every side?
     render.py kokak.py --draft --turn 42                                      him alone, turned (--turn walks the camera round)
     ../../mascot-props/scripts/device.py --on kokak.py --draft                on a phone whose screen is live
 """
@@ -19,7 +19,8 @@ POSE, SIDES = "left", ("left", "right")
 # At rest, a breath in, one look at who is there. Whole pictures of him: the page lets them come and go over the first one.
 MOMENTS = [dict(), dict(puff=1), dict(look=1)]
 
-# The rod goes where he looks, and a little up: aim() is an arrow straight out of his own face. Both hands are in the middle of
+# He is turned, so the rod goes ahead of him and a little up. If he faced us it would go up, aim(up=64, across=16): aimed at us it is
+# only a needle. aim() counts from his own face. Both hands are in the middle of
 # him, one behind the other.
 WAY, LONG, BOW = aim(up=20), 4.9, 0.24
 NEAR = np.array([0.05, -1.08, 0.80])          # the hand at its end; the other one is further along

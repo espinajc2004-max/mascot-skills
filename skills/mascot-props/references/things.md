@@ -44,6 +44,7 @@ Colours are `"#rrggbb"`. A list of colours goes from the bottom to the top. `Non
 | --- | --- |
 | `m.put(thing, at=(0, 0, 0), size=1, lean=0, nod=0, spin=0)` | `at` is the point under its middle. `lean` to the right, `nod` to you, `spin` round |
 | `m.hold("arm-right", thing, size, lean, nod, spin, by=None, out=0.35)` | at its `grip`, or at the point `by`. `out=1` holds it in front of the hand instead of in it |
+| `m.hold("arm-right", pencil(), 1.3, tip=(x, y, z))` | at work: its foot is at `tip`, the point of the pencil on the paper, the broom on the floor. It goes from there through the hand |
 | `a + b` | two things as one |
 | `thing.placed(at, size, lean, nod, spin)` | the same somewhere else, to build one thing out of several |
 | `m.lamp(at, "#ffd27a", power=25)` | a real light where the bulb, the candle or the screen is |

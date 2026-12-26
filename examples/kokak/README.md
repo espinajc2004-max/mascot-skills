@@ -9,7 +9,7 @@ Made by Claude Opus 5.6, with [this recipe](../../skills/mascot-maker/recipes/ko
   <img src="around.webp" width="60%" alt="The same pose from the front, turned, from the side and from above. A red arrow on the ground says where his front is, and his rod goes the same way in all four" />
 </p>
 
-On the left the finished page. The words on the phone are HTML, the frog and the phone are one picture with a clear window. On the right how it was checked: his rod, his hands and his toes go the way of the red arrow, from every side.
+On the left the finished page. The words on the phone are HTML, the frog and the phone are one picture with a clear window. On the right how it was checked: his hands and his toes go the way of the red arrow, and his rod is ahead of him. He is made for the second view, turned. If he faced us, the rod would go up.
 
 ```bash
 # The four views on the right.
@@ -24,13 +24,13 @@ Open [kokak-phone.html](kokak-phone.html) in a browser and copy from it: the ord
 | --- | :---: |
 | the phone | -22 |
 | he on it, with his hands, his knees and his toes | -42 |
-| his rod | where he looks, 20 degrees up |
+| his rod | ahead of him, 20 degrees up |
 
 ## The first try was wrong
 
-<img src="../../skills/mascot-maker/references/turned/aim.webp" width="98.5%" alt="Above, the rod lies across the picture, 28 degrees past where he looks. Below, it goes where he looks" />
+<img src="../../skills/mascot-maker/references/turned/aim.webp" width="98.5%" alt="Above, the rod lies across the picture, 28 degrees past where he looks. Below he is turned, and it goes ahead of him" />
 
-In the second picture of the upper row the rod looks fine, and that is why nobody saw it. From the front and from above everybody does. Now the renderer measures it and says so. [Turned to the side, and where he points](../../skills/mascot-maker/references/turned.md)
+In the second picture of the upper row the rod looks fine, and that is why nobody saw it. From the front and from above everybody does. Now the renderer measures it and says so. [How he holds it, and turned to the side](../../skills/mascot-maker/references/turned.md)
 
 ## With somebody else
 
