@@ -285,6 +285,57 @@ class Mascot:
         about `about` and goes `up` from the ground. For pictures; a mascot that moves on a page is tipped by the page."""
         self.tipped = turning(lean, "y") @ turning(nod, "x") @ turning(spin, "z"), np.asarray(about, float), float(up)
 
+    def _aims(self, look_from):
+        """Where the long things in his hands point, seen from his own eyes. A picture that is only looked at from the camera
+        gets this wrong again and again: he faces you, and his rod lies across the picture because there was room for it. So it
+        is measured. `m.across = True` for what is held across on purpose: a barbell, a pole to balance with."""
+        long = {}
+        for o in bpy.context.scene.objects:
+            name = o.name.split(".")[0]
+            if o.type != "MESH" or o.get("face") or o.get("eye") or o.get("soft") or name in self.limbs:
+                continue
+            co = np.empty(len(o.data.vertices) * 3)
+            o.data.vertices.foreach_get("co", co)
+            M = np.array(o.matrix_world)
+            long.setdefault((o.get("part"), name), []).append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
+        right = np.cross((0, 0, 1.0), look_from)
+        right /= np.linalg.norm(right) + 1e-9
+        up, told = np.cross(look_from, right), set()
+        for (_, name), V in sorted(long.items(), key=lambda k: -max(np.ptp(v, 0).max() for v in k[1])):
+            V = np.concatenate(V)
+            c = V.mean(0)
+            axes = np.linalg.eigh(np.cov((V - c).T))[1].T[::-1] if len(V) > 8 else None
+            if axes is None:
+                continue
+            size = [np.ptp((V - c) @ a) for a in axes]
+            if size[0] < 0.9 or max(size[1:]) > 0.36 * size[0]:
+                continue
+            for arm, l in self.limbs.items():
+                if not arm.startswith("arm") or arm in told or np.linalg.norm(V - l["tip"], axis=1).min() > l["r"] + 0.15:
+                    continue
+                told.add(arm)
+                if len(told) > 1 and name in told:
+                    continue          # the other hand on the same thing
+                told.add(name)
+                far, hand = (V - c) @ axes[0], (l["tip"] - c) @ axes[0]
+                way = axes[0] * (1 if far.max() - hand >= hand - far.min() else -1)
+                off = math.degrees(math.atan2(abs(way[0]), -way[1]))
+                if abs(way[2]) < 0.8 and off > 20 and not getattr(self, "across", False):
+                    self.notes.append(f"{name} in {arm} points {off:.0f} degrees away from where he looks. What he uses goes where he looks: aim(up=20). You see too little of it then? Turn all of him (--turn 40), never the thing alone. Held across on purpose, like a barbell: m.across = True")
+                elif abs(way @ look_from) > 0.93:
+                    self.notes.append(f"{name} in {arm} points straight at the camera, so you only see its end. That is right for this view, but nobody can tell what it is: turn all of him (--turn 40)")
+                for f in self.faces:
+                    try:
+                        eyes = f.on.at(f.x, f.z)[0]
+                    except ValueError:
+                        continue
+                    low, r = f.mouth_z if f.mouth else f.z, 0.8 * float(np.max(f.radii()))
+                    d = V - (eyes + (0, 0, (low - f.z) / 2))
+                    over = (np.abs(d @ right) < f.apart / 2 + r) & (np.abs(d @ up) < (f.z - low) / 2 + r) & (d @ look_from > 0)
+                    if over.sum() > 4:
+                        self.notes.append(f"{name} in {arm} passes in front of his face from here. Aim it lower, or turn all of him")
+                        break
+
     def lamp(self, at, color="#ffd27a", power=25.0, size=0.12):
         """A light that something gives: a bulb in a hand, a candle, a screen. It falls on whatever is near."""
         l = bpy.data.lights.new("lamp", "POINT")
@@ -402,6 +453,8 @@ class Mascot:
         if self.taken_apart:
             self.tipped = None
         look_from = look_from if not self.tipped else self.tipped[0].T @ look_from
+        if self.film is None or "things" not in self.film:
+            self._aims(look_from)
         if self.film is not None:
             self._compare(px)
         for i, j in enumerate(self.furs):
@@ -517,6 +570,8 @@ class Mascot:
         hood = j["shape"].about.get("hood")
         if hood:
             e = ((P[:, 0] - hood["x"]) / hood["rx"]) ** 2 + ((P[:, 2] - hood["z"]) / hood["rz"]) ** 2
+            # A hand that he holds in front of the opening is no part of it: it keeps its fur and its colour.
+            e = np.where(P[:, 1] < hood["y"] - 0.4, 99.0, e)
             keep &= ~((e < 1.04) & (P[:, 1] < hood["y"] + 0.75))
         if self.rooms is not None:
             # Hair that nobody sees in what is rendered of this picture is not grown.
@@ -588,7 +643,7 @@ class Mascot:
         mess = j["mess"]
         if hood:
             # Tidy along the opening: a tuft that leans to the side there would lie across it.
-            e = ((P[:, 0] - hood["x"]) / hood["rx"]) ** 2 + ((P[:, 2] - hood["z"]) / hood["rz"]) ** 2
+            e = np.where(P[:, 1] < hood["y"] - 0.4, 99.0, ((P[:, 0] - hood["x"]) / hood["rx"]) ** 2 + ((P[:, 2] - hood["z"]) / hood["rz"]) ** 2)
             mess = mess * np.where((e < 1.5) & (P[:, 1] < hood["y"] + 0.6), 0.45, 1)[:, None]
         D = F.lean(at, N, comb, mess, j["tuft"], j["seed"] + 2, own, turned)
         # In a puppet a hat can come off, so only what is in the same part is in the way.

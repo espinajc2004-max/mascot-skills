@@ -5,7 +5,7 @@ rule here is something that was sent back, written down so that nobody has to sa
 
 Read them before you design. Go through the [last check](#the-last-check) before you show anything.
 
-## The ten that matter most
+## The twelve that matter most
 
 1. **One place, one picture.** Every screen gets a pose of its own. Never the same picture twice, not mirrored, not recoloured.
 2. **He stays himself.** Body, colours, markings, proportions and material are the same in all of them. Only the pose, the face
@@ -18,7 +18,11 @@ Read them before you design. Go through the [last check](#the-last-check) before
 7. **No live text or numbers on a 3D thing that moves.** They always look stuck on.
 8. **Places are rendered too,** in the same light as he is. No code gradients or flat shapes behind a 3D mascot.
 9. **People come first, he comes second.** Their list, their words and their buttons get the room. He can be put away.
-10. **Look at it yourself, big and small, before you say it is done.** One fault found means: look for the same fault everywhere.
+10. **He has a front of his own.** What he uses points where HE looks, not where the picture has room. When he is turned, all of him is:
+    hands, tool, knees, toes, and the one on the screen. Measure it, `--around`. See [turned.md](turned.md).
+11. **Shown together means made together.** Light and dark, left and right, phone and desktop: the same outfit, the same things, the same
+    pose. Only the light changes.
+12. **Look at it yourself, big and small, before you say it is done.** One fault found means: look for the same fault everywhere.
 
 ## Before you make anything
 
@@ -34,11 +38,13 @@ Read them before you design. Go through the [last check](#the-last-check) before
 
 | Sent back | Right |
 | --- | --- |
-| He looks past the person who uses the app | In an app he faces the viewer: no turn, the camera about 6 degrees above. A turned body is for posters |
+| He looks past the person who uses the app | In an app he faces the viewer: no turn, the camera about 6 degrees above. He is turned when what he sits on, drives or stands next to is turned, and in posters |
 | A tail or an ear stuck on, with a line where it starts | Everything that is part of him grows out of him: one shape, one fur, soft where they meet. Look at the seam big |
 | Sticky notes, badges and buttons that hover over the fur | They lie on the skin and lean with it |
 | His head as an app icon, small and with a border | The whole head from the front, so big that it fills the tile. No body, no text, readable at 16 pixels |
 | "Unique" that became another character | Unique is the pose, not the species. If two pictures next to each other could be two mascots, it is wrong |
+| His fin, his ears or a scarf lean over his face | What trails leans back, away from where he looks. When he looks the other way it is on the other side |
+| A hat that hides what he is known by | The fin, the ears or the horns come out at its top, or the hat sits behind them |
 
 ## Arms and hands
 
@@ -51,6 +57,10 @@ Read them before you design. Go through the [last check](#the-last-check) before
 | Both hands somewhere near the board | They hold its lower corners, from the front. On a rim or an edge they lie over it |
 | A thin cord or chain in a big paw | Give it a ring or a loop that a paw can hold, and hang the cord on that |
 | The prop hid his eyes or his smile | Nothing in front of a face, ever |
+| He faces us, his rod lies across the picture | It goes where he looks, `aim(up=20)`. Do you want to see more of it, turn all of him, never the thing alone |
+| The coin he shows us was behind his hand | What he shows is in front: thumb on its face, palm behind it |
+| White fur next to the glove, where no palm is | The pale palm is only on the inside of the hand. The edge of the hand has the colour of the arm |
+| The bell looked stabbed into his fist | Seen from its end, a handle in a fist looks like that, also when it is right. Turn the hand until you see the handle on both sides. Still not convincing? Take the thing away and let him wave. An empty hand is better than a doubtful grip |
 
 Test every grip from the front, from the side (30 degrees) and at 64 pixels.
 
@@ -58,9 +68,33 @@ Test every grip from the front, from the side (30 degrees) and at 64 pixels.
 
 | Sent back | Right |
 | --- | --- |
-| The eyes of the suit looked left, up and at the prop, another way on every screen | It is a costume, it does not look around. Same lids, same direction, same size in every picture and on the icon |
+| The eyes of the suit looked left, up and at the prop, another way on every screen | It is a costume, it does not look around. Same lids, same direction, same size in every picture and on the icon. When he is turned they turn with the head, like buttons on a coat |
 | The same smile twenty times | The one inside shows what is going on, and differently each time: proud, sleepy, one eye closed, tongue out, stars, worried |
 | Everybody blinks at the same moment | Each has his own rhythm. A blink lasts 100 ms and never falls on the big move |
+
+## Turned to the side
+
+Most of what was sent back on the day of the landing page had to do with this, so it has a page of its own: [turned.md](turned.md).
+
+| Sent back | Right |
+| --- | --- |
+| The head was turned, then the body, then the hands and the rod, then the feet, then the soles: one round for each | One number turns all of him. Write down the angle of everything that has a front, before you build |
+| Soles like two faces that look at us | A sole is under the foot. You see it because the toes go up |
+| The phone is turned, the mascot on its screen is not | He is on the glass, and the glass is turned |
+| Three phones, and one of the outer ones looks out of the picture | They look at the one in the middle |
+
+Never flip a picture to get the other side. Build him the other way round: the light stays in the upper left.
+
+## Shown together
+
+| Sent back | Right |
+| --- | --- |
+| Sunglasses in the light theme, none in the dark one | One recipe with a switch for the light. Outfit, things, pose, size and place are the same to the pixel |
+| Two of him left and right of a film, and both fins lean the same way | Each leans back from where he looks, so the two are opposite in shape and the same in everything else |
+| Next to the cards he is higher than they are | His feet are on the line of their lower edge |
+
+Put the two next to each other and go from one to the other: hat, glasses, hands, thing, fin, feet, words, buttons. A difference that is not
+light is a mistake, also when each of them alone is lovely. [How to make a pair](../../mascot-motion/references/page.md#shown-together-made-together)
 
 ## Things and numbers
 
@@ -70,6 +104,11 @@ Test every grip from the front, from the side (30 degrees) and at 64 pixels.
 | A submarine that was simply mirrored to turn round | Render the turn. Light and lettering must not change sides |
 | A person standing on the vehicle like a sticker | In it: the far side, then he, then the near side, then his hands on the rim. All out of the same render |
 | Words on his sign that wobble | If words from the page lie on something he holds, that thing does not move at all |
+| Words on a rendered button that are soft | Render the button without them. The page writes them on it, and both swing as one |
+| A phone that nobody took for a phone | How thick its metal edge is, keys, camera, a thin black frame. See [screens.md](../../mascot-props/references/screens.md) |
+| Things that hang in the air | They stand in something, with a heap round the foot, a shadow and a place behind them |
+| He swims, and nothing carries him | A swim ring, a board, a boat. Or people think that he drowns |
+| A lamp whose light is a triangle with sharp sides | Soft at the sides, and weaker on its way |
 
 ## Movement
 
@@ -133,11 +172,14 @@ Look at each picture and each film, big and as small as it will be.
 - [ ] Next to the first picture of him: is it the same one?
 - [ ] Cover the prop with your thumb. Does the arm look right without it, or was it stretched to get there?
 - [ ] Follow the thing through the hand: in, held, out.
+- [ ] `--around`, the view from above: nose, hands, what he holds and toes go the same way. No `NOTE` is left.
+- [ ] What trails leans back, soles are under the feet, neighbours look to the middle.
 - [ ] Shoulders, tail, ears: any edge where two furs meet?
 - [ ] The eyes of the suit: straight at you?
 - [ ] In a film: only what moves changes, and nothing comes apart at the widest moment. (`check.png`)
 - [ ] Anything cut off? Fin, tail, confetti, a word?
 - [ ] Is there a number or a word on something that moves?
 - [ ] The place: rendered, calm behind the words, no sun, light from the same side?
+- [ ] Light and dark, left and right, phone and desktop next to each other: is the light the only difference?
 - [ ] Thirty things in the list, a long name, dark mode, the smallest phone.
 - [ ] Would its owner say "that looks stuck on" anywhere? Then it is not finished.

@@ -1,6 +1,6 @@
 ---
 name: mascot-maker
-description: Design original 3D mascots from a brief, image reference or existing recipe. Use for character options, plush creatures, costumes, robots, living objects, poses, hands, expressions, outfits, transparent art, Blender scenes and web puppet parts. Runs Blender with Python.
+description: Design original 3D mascots from a brief, image reference or existing recipe. Use for character options, plush creatures, costumes, robots, living objects, poses, side views and three-quarter views, tools held in the right direction, hands, expressions, outfits, transparent art, Blender scenes and web puppet parts. Runs Blender with Python.
 license: MIT
 ---
 
@@ -16,10 +16,27 @@ corrections from a real app with more than sixty screens. The ones that are brok
 - **A new pose for every place.** Never the same picture twice, not mirrored, not recolored. The character stays the same one.
 - **A hand really holds:** a fist, the thing goes in on one side and comes out on the other. Never floating in front of a paw.
 - **Short arms.** Bring the thing to the hand. Do not stretch the arm.
-- **The eyes of a costume are fixed,** straight at the viewer, the same in every picture. The one inside makes the faces.
+- **What he uses points where HE looks,** not where the picture has room. When he is turned, all of him is: hands, tool, knees, toes, soles.
+  This is hit or miss for an AI, because it judges from the camera, so it is measured here: `aim()` and `--around`, see [turned.md](references/turned.md).
+- **Shown together, made together.** Light and dark, left and right, phone and desktop: same outfit, same things, same pose. Only the light changes.
+- **The eyes of a costume are fixed,** straight ahead of him, the same in every picture. The one inside makes the faces.
 - **Movement is rendered, whole.** Never a part turned on top of a finished picture. See `--film` below.
 - **No live words or numbers on a 3D thing that moves.** They look stuck on.
 - **One fault found means: look for it everywhere** and fix all of them, before somebody has to point at the second one.
+
+## Take the rules along, not the examples
+
+The recipes, the frog on the phone and the pictures in these guides are examples. Who it is, what he is made of, what he does, where he stands and from which side
+we see him come from the prompt. Answer this in one line each before you build, and take the last column where the prompt does not say:
+
+| Question | If the prompt does not say |
+| --- | --- |
+| Who is he, and what is he made of? | what fits the product, see [design.md](references/design.md) |
+| What does he do there? | what the person does on that screen, or the answer to it |
+| Which way does he look, and from where do we see him? | at us. Turned by 35 to 45 when he sits on something turned, stands next to something or uses a tool |
+| What has a front, and what is its angle? | a table with one line for each, see [turned.md](references/turned.md#one-number-turns-all-of-him) |
+| What does he hold: does he use it, read it, show it, hold it up or across? | one thing, and nothing if it does not help |
+| What is seen next to it? | it is one design with that: light and dark, left and right, small and big |
 
 ## Start from the brief
 
@@ -53,6 +70,7 @@ Copy the closest recipe into the project. Open only the relevant sections of [li
 | A smaller face inside a furry suit | `buko.py`, `itik.py` |
 | Armor, gloves and an object to grip | `pip.py` |
 | One toy in different suits | `kalaro.py` |
+| Somebody who sits, seen from the side, with a tool in both hands | `kokak.py` |
 | A floating guide or a single expressive shape | `multo.py`, `ulap.py`, `siga.py` |
 | A product or food with a face | `kahon.py`, `halo.py` |
 | A screen or robot with hard joints | `telebot.py` |
@@ -85,9 +103,14 @@ For a wave, glove, claw, sign, handle or two-handed pose read [Hands and grips](
 ```bash
 <render> friend.py --draft --pose hello
 python scripts/sheet.py out/friend-hello.png
-<render> friend.py --draft --pose hello --turn 30 --name side
-python scripts/sheet.py out/friend-hello.png out/side-hello.png --plain
+<render> friend.py --around --pose hello          # front, turned, side and above, and a red arrow that says where his front is
 ```
+
+Read what the renderer prints. A `NOTE` is something that it measured: a tool that does not go where he looks, a hat that the head comes through, an arm that
+runs into the mouth. Mend it before you look at anything else, and do not explain it away.
+
+With a tool, a turn or a costume, open the picture of `--around` and look at the view from above first: nose, both hands, what he holds and his toes go the way of
+the arrow. A picture that is only looked at from the camera is right one time and wrong the next.
 
 Open the sheet. Check the outline at 32 px, the expression at 96 px and the joints, fingers, hair and props at full size. Look for light leaking through a grip, merged fingers, hidden lettering, floating hats, fur in the eyes and cropped tips. Test on light and dark backgrounds. Fix the largest visible problem first and render again. See [fixes.md](references/fixes.md) for specific symptoms.
 
@@ -102,6 +125,8 @@ Show complete characters side by side when the user wants to choose. If the dire
 | Grounded hero or poster | `friend.py --final --ground` |
 | Eight expressions with consistent framing | `friend.py --moods` |
 | A movement: waving, ringing, jumping, two things that touch | `friend.py --film wave --size 720`, then `scripts/publish.py out/friend-wave-film` |
+| Turned to the side, him alone | `friend.py --final --turn 40` |
+| On or next to a phone, a tablet or a monitor, with the app live on it | `device.py --on friend.py` of **mascot-props**, see its [screens.md](../mascot-props/references/screens.md) |
 | Neutral web rig with interchangeable expressions | `friend.py --taken-apart --mood calm,happy,wink --size 720` |
 
 Use poses supported by the recipe. Several poses and several moods in one call produce every combination. Run separate commands for specific pairs. Inspect the printed filenames. The default pose can omit its suffix.

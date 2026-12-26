@@ -47,6 +47,7 @@ Choose the body by what it has to do, not by which animal it is.
 | answer, work, know things | a hard shell and a face made of light | `telebot.py` |
 | do many things at once | many arms, each with something in it | `pugita.py` |
 | go slowly, guard, carry | four feet, the head in front | `ipon.py` |
+| sit on an edge and wait, with a tool in both hands | legs in three pieces, hands that close, toes and soles that show which way he is turned | `kokak.py` |
 
 Feet are for who goes somewhere. Without them it is gentler, and simpler to put on a page: nothing has to stand on a line.
 A floater wants a hem or a flat underside (`shaped()`, `flat(0.7, 0.3)`), and about 0.3 to 0.5 of air below it. On a page it goes

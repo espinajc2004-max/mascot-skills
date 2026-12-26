@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>kokak-phone</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #cfeafb; font: 800 20px/1.2 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif; color: #12304f }
+  .stage { position: relative; width: 471px; height: 935px; margin: 40px }
+  .stage > img { position: absolute; left: 0; top: 0; width: 471px; height: 935px; max-width: none; pointer-events: none }
+  /* The app: always 390 by 844, laid on the glass by the four corners out of kokak-phone.json. */
+  .app { position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden; border-radius: 64.3px; background: linear-gradient(#7cc6ee, #d9f0fd 46%, #f4fafe 46%); transform-origin: 0 0; transform: matrix3d(0.6601113737, -0.0799521597, 0, -0.0001544531, 0, 0.7565903232, 0, 0, 0, 0, 1, 0, 151.4998642358, 250.0714262555, 0, 1) }
+  .plain { position: absolute; left: 0px; top: 0; width: 390px; padding: 74px 26px 0; box-sizing: border-box; transform-origin: 0 0; transform: scale(1) }
+  .plain header { display: flex; justify-content: space-between; font-size: 46px } .plain i { font-style: normal; font-size: 24px } .plain p { margin: 6px 0 180px; font-size: 22px }
+  .plain ul { list-style: none; margin: 0; padding: 0 } .plain li { padding: 20px 22px; margin: 0 0 10px; border-radius: 24px; background: #fff; font-size: 21px } .plain .done { opacity: 0.5; text-decoration: line-through } .plain .now { background: #ffc845 }
+  /* He never moves in parts. These are whole pictures of him that come and go over the first one, on one clock: three breaths, then a look. */
+  .stage > .moment { opacity: 0 }
+  .stage > .m1 { animation: breathe 14s ease-in-out infinite }
+  .stage > .m2 { animation: glance 14s step-end infinite }
+  .line { position: absolute; width: 0; height: 0; transform-origin: 0 0; animation: hang 2.8s ease-in-out infinite alternate }
+  .line span { position: absolute; left: -1px; top: 0; width: 2px; height: 280px; background: #fff }
+  .line button { position: absolute; top: 280px; left: 0; transform: translateX(-50%); padding: 18px 34px; border: 0; border-radius: 99px; background: #ffc233; color: inherit; font: inherit; box-shadow: 0 14px 26px rgb(18 48 79 / 0.28) }
+  @keyframes breathe { 0%, 26%, 52%, 78%, 100% { opacity: 0 } 13%, 39%, 65% { opacity: 1 } }
+  @keyframes glance { 0% { opacity: 0 } 80.5% { opacity: 1 } 88% { opacity: 0 } 89% { opacity: 1 } 96%, 100% { opacity: 0 } }
+  @keyframes hang { from { transform: rotate(-1.3deg) } to { transform: rotate(1.5deg) } }
+  @media (prefers-reduced-motion: reduce) { .stage > .moment, .line { animation: none } }
+</style>
+<div class="stage">
+    <div class="app" inert><div class="plain"><header><b>Today</b><i>9:41</i></header><p>2 of 5 done</p>
+        <ul><li class="done">Water the plants</li><li class="done">Send the report</li><li class="now">Review for the quiz</li><li>Buy rice and eggs</li><li>Read 10 pages</li></ul></div></div>
+    <img src="kokak-phone.webp" alt="kokak-phone">
+    <img class="moment m1" src="kokak-phone-1.webp" alt="" style="left: 248px; top: 112px; width: 56px; height: 57px">
+    <img class="moment m2" src="kokak-phone-2.webp" alt="" style="left: 238px; top: 38px; width: 90px; height: 51px">
+    <div class="line" style="left: 12.714px; top: 12.786px"><span></span><button type="button">Start</button></div>
+</div>
+</html>

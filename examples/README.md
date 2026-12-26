@@ -33,7 +33,19 @@ JC came first, for [jcportfolio.dev](https://www.jcportfolio.dev/), and the skil
   </tr>
 </table>
 
-**Dilis**, a small fish in a plush shark suit, moves as one body. [How he moves](dilis)
+**Dilis**, a small fish in a plush shark suit, has a whole landing page. [His page, from the side, in light and dark, and how he moves](dilis)
+
+<p>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="dilis/hero-moves-still.webp" /><img src="dilis/hero-moves.webp" width="34%" alt="Dilis sits on a turned phone in a straw hat and fishes the download button. On the phone he floats in a swim ring" /></picture>
+  <img src="../skills/mascot-motion/references/page/parts.webp" width="62%" alt="Four parts of his landing page: a film, three phones in the sand, a submarine that lights up the phone, and the goodbye" />
+</p>
+
+**Kokak**, a tree frog who can wait, sits on a turned phone with a live screen. He is the one to start from for everything that is seen from the side. [Him, his page and the recipe](kokak)
+
+<p>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="kokak/moves-still.webp" /><img src="kokak/moves.webp" width="30%" alt="Kokak sits on a turned phone and fishes. A button swings on his line" /></picture>
+  <img src="../skills/mascot-props/references/screens/others.webp" width="66%" alt="The same script with other mascots: next to a tablet, on a phone that looks to our right, and next to a monitor" />
+</p>
 
 <p>
   <picture><source media="(prefers-reduced-motion: reduce)" srcset="dilis/lights-on-still.webp" /><img src="dilis/lights-on.webp" width="32%" alt="Dilis, a small gold fish in a plush shark suit, pulls the chain of a lamp. It goes off, and on again" /></picture>

@@ -11,6 +11,10 @@ Everything comes with `from mascot import *` (also `np`, `math` and `rad` for de
 `(x, y, z)`: x to the right of the picture, z up, **y away from you, so the front is negative**. The ground is `z = 0`.
 A body is about 2 wide. Colours are `"#rrggbb"`. Angles are degrees.
 
+`aim(up=20, across=0)` is an arrow of length 1 the way he looks, `up` degrees up. What he uses goes along it: `limb(hand, hand + aim(20) * 3, 0.05)`. The
+renderer measures long things in a hand and prints a `NOTE` when they go somewhere else. `m.across = True` says that it is on purpose, for a barbell or a
+pole to balance with. `render.py --around` shows the pose from the front, turned, from the side and from above. [turned.md](turned.md) has the why.
+
 ## Shapes
 
 A shape is a solid that knows how far any point is from it. That is why shapes can melt into each other.
@@ -250,6 +254,20 @@ of them. The whole way with timing is in [films.md](../../mascot-motion/referenc
 
 Hair is scattered once, in the first moment, and carried along by the limbs after that. So `m.limb()` has to be called with the
 same names in every moment.
+
+## On a phone, a tablet or a monitor
+
+`device.py` of mascot-props takes any recipe with `--on`. A recipe can say more, at its top:
+
+| | |
+| --- | --- |
+| `TURN = 42` | how far he is turned when he sits on it, to the side that it looks to |
+| `SEAT = 0.16` | the height in his own space that lies on its edge. 0 is the ground that he stands on |
+| `BIG = 0.92` | how big he is next to a phone |
+| `SIDES = ("left", "right")` | his poses for something that looks to our left and to our right |
+| `MOMENTS = [dict(), dict(puff=1), dict(look=1)]` | whole pictures that the page lets come and go over the first one. The first one is the pose itself |
+
+and in `build()`: `m.spots = dict(tip=point)`, points that the page needs to know, like the tip of a rod that a button hangs from.
 
 ## Poses and moods
 

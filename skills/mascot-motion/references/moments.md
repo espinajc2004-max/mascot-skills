@@ -71,7 +71,11 @@ button to go on. A still is enough here: `duck-sad.webp`, 40 KB.
 
 - Render it once. The rim light and the soft edge of the fur are made for both. Look at it on both, and if it drowns in the
   dark, take the fur lighter in the recipe, not a glow in CSS.
-- Night can be a mood: `m.mood = dark ? "sleepy" : "calm"`, or a second still with `nightcap()`.
+- **He is the same one in both.** Same hat, same glasses, same thing in his hand, same pose, same size: only the light is another one. Where
+  both themes are seen next to each other, or one turns into the other, any other difference looks like a mistake. It was sent back when he had
+  sunglasses by day and none by night. [Shown together, made together](page.md#shown-together-made-together) says how to make the pair.
+- Night can be a mood on a screen that has no day next to it: `m.mood = dark ? "sleepy" : "calm"`. A `nightcap()` belongs to a pose of its own,
+  "asleep", and that pose is then the same in both themes.
 - It can be the one who switches it. The new theme grows out of it, and everything else stands still:
 
 ```js

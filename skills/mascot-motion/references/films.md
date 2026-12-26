@@ -122,6 +122,12 @@ high it is off the ground, how wide and how tall (1 is normal), how many degrees
 - **The whole of it answers.** A hit goes through the body: 1.4 % up and -1.4 degrees, then a little down and +1.2, then still.
 - **It ends where it began**, so nothing jumps when it starts again.
 
+## A breath and a glance do not need a film
+
+For somebody who sits, sleeps or waits, two or three whole pictures over each other are enough: the pose, the same breathed in, and only his
+open eyes. The page fades them in and out. 60 KB instead of 300, and no step can be seen. How, with the timing:
+[He is alive](page.md#he-is-alive).
+
 ## When two things touch
 
 Clapping, ringing, pressing, pulling a cord, holding with both hands. This is where faked movement is ugliest.
@@ -174,7 +180,7 @@ Open `check.png`. It has every step, then the place that moves most, big, then i
       recipe is random, or the moments were not rendered as one film.
 - [ ] **The hand and the thing** are the same distance apart in every moment.
 - [ ] **Nothing runs through him.** No gum, tooth or button shows through a hand, and no `NOTE` is left.
-- [ ] **Nothing is cut off** at the edge, also not a tail at its widest.
+- [ ] **Nothing is cut off** at the edge, also not a tail at its widest, and nothing of the next moment looks in.
 - [ ] **No step is a jump**, except the hit.
 - [ ] **The last step fits the first.**
 - [ ] Then watch it, once at the size it will have, and once slowly (DevTools, Animations, 10 %, or a `play` with ten times the
@@ -203,6 +209,20 @@ An animated WebP is an ordinary picture that moves: 24 bit colour, soft edges, i
 
 8 to 14 steps at 560 px are 100 to 300 KB. Load the still first when it is on the first screen, one film per screen, and
 `loading="lazy"` for all that are further down.
+
+### On a page, with a strip or a WebP
+
+`--strip` puts all moments side by side, and CSS shows one at a time. Take it when the film has to keep step with the page or starts when
+somebody presses. What went wrong with these, once each:
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| A dot or a thin line next to him | the edge of the next moment, his tail or a fin | the window ends 2 px after him, or leave an empty gutter of 8 px between the moments |
+| He slides instead of moving | the steps are not steps | `step-end`, and `translateX(-N%)` with N = moment / number of moments, four digits |
+| The film plays once and never again | a WebP that has ended stays at its last picture | `img.src = img.src` on the loaded picture starts it again |
+| Pieces of an older moment stay behind | some encoders, like `libwebp_anim` of ffmpeg, only write what has changed | write every moment whole. Then decode the file and compare it with your pictures, block by block |
+| "Frame 30" is another one than picture 30 | equal moments are written once, with a longer time | compare by time, not by number |
+| His tail is cut off in one moment only | the frame was made for the pose at rest | the frame of all moments together. `--film` does this, a crop of your own does not |
 
 ## Film or puppet
 

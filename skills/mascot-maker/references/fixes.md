@@ -38,4 +38,14 @@
 | The arm looks far too long | the prop is too far away, or too big | bring it closer to the body and make it smaller; 1.25 at most from the shoulder to the tip |
 | A costume that stares at things | the outer eyes got `look_at` or a mood | the same fixed eyes in every pose; only the inner face changes |
 | A number or a word looks glued on | it is laid over a 3D thing that moves | let the page show it in a calm place, and let the mascot go to it or point at it |
+| `NOTE rod in arm-right points 28 degrees away from where he looks` | it was laid where the picture had room | `aim(up=20)` for the thing, and turn all of him to see more of it, [turned.md](turned.md). A barbell or a pole to balance with: `m.across = True` |
+| `NOTE ... points straight at the camera, so you only see its end` | the pose is right, and this view does not show it | turn all of him, `--turn 40` |
+| Turned, he looks right, from the front he looks odd (or the other way round) | the pose was made for one camera | `--around`, and mend what is wrong from above |
+| Hands, tool or feet still face us when he is turned | they were placed by looking at the picture | build all of him straight ahead, then one number turns the lot |
+| The fin or the ears lean forward | they were built for the other side | `f = -1` on their x when he looks the other way |
+| A hand in front of the opening of a costume is bald, with a white edge | up to version 1.4 the fur took it for the edge of the opening | it is mended in 1.5. With your own copy of the library: take the new `build.py` |
+| Feet that hang lower than the ground have no fur | what is under `z = 0` is cut | `m.tip()` once, also without numbers |
+| The tail or the fin ends in a straight line | the picture is cut there | look at the alpha along all four edges: it has to be 0. Then a wider frame |
+| Two of him are seen when he breathes | the second picture does not cover the first | only what grows, or only what is inside his outline, [page.md](../../mascot-motion/references/page.md#he-is-alive) |
+| A material of his turned up on another thing | both materials have the same name | a name of its own for each: Blender gives back the first one it finds |
 | A film touches the edge of its picture | it jumps higher or reaches further than the frame | the NOTE of `publish.py` says so: less `up` in `play`, or `--film` again with a new moment, which makes the frame bigger |

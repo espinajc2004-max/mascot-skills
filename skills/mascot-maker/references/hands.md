@@ -2,9 +2,16 @@
 
 Choose the action first. A plush sleeve can carry a letter without individual fingers. A glove needs a thumb and a clear wrap around a trophy stem. A costume can have tiny claws that move with the paw. Use the simplest silhouette that explains the action at the intended size.
 
+## Where it points, before anything else
+
+A tool goes where HE looks: `aim(up=20)`, straight out of his own face. Laid where the picture has room, it is wrong from every other
+side, and people see it without knowing why. What he reads faces him, what he shows faces the way that his face does, umbrellas go up, a barbell goes
+across. The table and the pictures are in [turned.md](turned.md#his-front-not-ours). The renderer measures it and prints a `NOTE`, and
+`--around` shows it from above.
+
 ## Place the prop before drawing the fingers
 
-1. Pick the final view and the part of the prop that must stay readable. For a phone this is the screen, for a sign the lettering, for a cup the opening.
+1. Pick the final view and the part of the prop that must stay readable. For a phone this is the screen, for a sign the lettering, for a cup the opening. If it cannot be read from there, turn all of him, not the prop.
 2. Mark the contact points in object space. On a centered board these are the left and right edges at half its width. Rotate the points with the board if it leans. In the default front view, more negative Y means closer to the camera.
 3. Work back to each shoulder. Start the upper arm inside the torso. For a hug, put the elbow out to the side and the hand in front. Use `m.limb(..., elbow=...)` and assign the returned body before adding fur.
 4. Place the palm behind or beside the grip and let only the tips cross the near edge. Oppose the fingers with a shorter thumb. A little overlap sells contact. A whole finger through the object breaks it.
@@ -57,6 +64,28 @@ as wide as the body.
 For a plush grip, try `m.hold("arm-right", mug("#186ddb"), .68, lean=-6)` after creating the limb. The prop's `grip` lands near the hand. `by=(x,y,z)` overrides the contact in the prop's original coordinates. Increasing `out` shifts the prop toward the viewer in units of arm radius. A large value can separate the palm from the handle.
 
 For a smooth glove, see the **prize** pose in [pip.py](../recipes/pip.py). A small palm sits beside the stem. Three short, rounded fingers start in that palm and curl toward the viewer at different heights. The thumb meets them from the other side. Make the fingers and thumb one shape with soft joins. Put custom glove geometry inside `with m.holding(arm):`. Call `m.hold` outside that block because it attaches the prop itself.
+
+## Both hands on a rod, a broom, a hose
+
+One behind the other, in the middle of him, on a line that goes where he looks.
+
+```python
+way, near = aim(up=20), np.array([0.05, -1.08, 0.80])              # the line, and the hand at its end
+for s, k in ((1, 0), (-1, 0.48)):                                  # the other hand is 0.48 further along
+    p, arm = near + way * k, "arm-right" if s > 0 else "arm-left"
+    body = m.limb(body, arm, (s*.74, -.2, 1.2), p + (s*.17, .09, 0), .25, .175, soft=.22, elbow=(s*.9, -.75, .86))
+```
+
+- The palm is beside the rod, on the side of its own arm. Three fingers go over the top, and their round tips come down on the other side.
+  So you see the back of the near hand and the fingertips of the far one, and both say "held".
+- The thumb lies along the rod, or under it.
+- The rod starts a hand's width behind the near hand, not inside his belly.
+- `grip()` in [kokak.py](../recipes/kokak.py) is such a hand, ready to copy, for every direction.
+
+## Something round that he shows us
+
+A coin, a medal, a cookie. It is in front of the hand: the palm behind it, the thumb over its edge and on its face. A coin behind the hand
+is a moon. Seen from the front you see all of it, only the thumb covers a little of its edge.
 
 ## Sign, phone or card
 

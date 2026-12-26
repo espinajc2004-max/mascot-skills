@@ -38,6 +38,18 @@ def turning(deg, axis="z"):
     )
 
 
+def aim(up=0.0, across=0.0):
+    """The way he looks, as an arrow of length 1: straight ahead out of his own face, `up` degrees up, `across` degrees to the
+    right of the picture (less than 0 is left). What he uses lies along it, a rod, a lamp, a brush, a telescope, and so do his
+    toes:
+
+        tip = hand + aim(up=20) * 3.2
+
+    It is HIS front, not the side where the picture has room. When you see too little of the thing that way, turn all of him."""
+    u, a = rad(up), rad(across)
+    return np.array([math.sin(a) * math.cos(u), -math.cos(a) * math.cos(u), math.sin(u)])
+
+
 def swing(p, joint, up=0.0, ahead=0.0, across=0.0):
     """Where a point of a limb is after the limb has turned about its joint: `up` degrees up (less than 0 is down). An arm that
     hangs comes `ahead` towards you, and one that is out to the side comes `across`, round to the front. For films. Give the

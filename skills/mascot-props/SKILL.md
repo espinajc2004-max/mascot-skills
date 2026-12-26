@@ -1,6 +1,6 @@
 ---
 name: mascot-props
-description: Create toy-like 3D objects, matching illustration sets, hats, glasses and rewards in Blender. Use when a mascot should hold, wear or sit on something, or for transparent product illustrations. Use mascot-icons for app and favicon exports.
+description: Create toy-like 3D objects, matching illustration sets, hats, glasses and rewards in Blender, and realistic phones, tablets and monitors, turned to the side, with a live app or website on the screen. Use when a mascot should hold, wear, sit on or stand next to something, for device mockups on landing pages, or for transparent product illustrations. Use mascot-icons for app and favicon exports.
 license: MIT
 ---
 
@@ -13,7 +13,8 @@ Start with the job the object has in the picture. Use the existing character rec
 | A single object | Render one transparent PNG. Pick a view that shows the identifying feature. |
 | A collection | Share the palette, lighting and scale. Save each PNG separately, then make a comparison sheet. |
 | The same mascot in hats | Keep one head and face. Change only the hat unless the brief calls for different characters. |
-| A character carrying something | Work from the handle or edges back to the wrist and elbow. Check the grip at two angles. |
+| A character carrying something | Work from the handle or edges back to the wrist and elbow. It goes where he looks. Check with `--around`. |
+| A phone, a tablet or a monitor with your app on it, alone or with a mascot | `scripts/device.py`, see [step 5](#5-a-device-with-the-app-live-on-it). |
 
 Things, without a character: a cup, a rocket, a pair of glasses. They come out of the same studio as the mascots, so on one
 page they belong together.
@@ -99,6 +100,10 @@ ones that wait, no words. Read [references/bar-icons.md](references/bar-icons.md
 Read **mascot-maker**'s [hands guide](../mascot-maker/references/hands.md) for placement and grip examples. Pick a method before adjusting fingers.
 
 - A plush hand holds by closing: `fist()` at the point where the handle is, and the handle goes right through it. You see a piece of the thing, the hand, and the thing again. Never an open paw with something lying in front of it.
+- **What he uses points where HE looks:** `nod=70` lays a thing that stands upright down until its top is ahead of him, 20 degrees up, and `aim(up=20)` is the
+  same way for something of your own. What he reads faces him, what he shows faces the way that his face does. Laid across the picture because there was
+  room, it is wrong from every other side. If you see too little of it, turn all of him. See [turned.md](../mascot-maker/references/turned.md).
+- What he shows is in front of the hand: a coin has the palm behind it and the thumb on its edge.
 - Bring the thing to the hand, close to the body. An arm that is stretched to reach a prop is the second thing that people see. A board is at most as wide as the body.
 - A mug or trophy has one grip. Create the limb first, then use `m.hold` once. If the handle is buried, increase `out` a little. If it floats, reduce it. Use `by` for a different point on the object.
 - A sign or a box spans two hands. Place it once, compute the two edges from its dimensions, and bring the fingertips just over those edges. Keep words and labels clear. See `pip.py --pose sign` in mascot-maker.
@@ -116,7 +121,22 @@ m.glasses(body, 1.9, apart=0.5, lens="#0b0b12")           # on its nose
 
 Check at the intended size. The prop should read clearly without covering the face. For a series, compare the same object in each hand or outfit before rendering the full set. A donut already stands upright in this library. Inspect each object's default orientation before rotating it.
 
-## 5. Hand over
+## 5. A device with the app live on it
+
+```bash
+# A phone that looks to our left. <python> is the Python of the render command.
+<python> scripts/device.py --yaw -22 --draft
+# Somebody sits on it, and your own screen is on it.
+<python> scripts/device.py --on ../mascot-maker/recipes/kokak.py --app today.html
+# He stands next to a tablet, in the colour of the product.
+<python> scripts/device.py tablet --on friend.py --at right --accent "#ff5c8a"
+```
+
+It gives a picture with a clear window where the glass is, the `matrix3d` that lays your HTML on it, and a page that shows both. The screen stays sharp and
+live. [references/screens.md](references/screens.md) has all options by what people ask for, how it works, what it stands in, and the check. Read it before you build a
+device in any other way: a white card with round corners is not a phone.
+
+## 6. Hand over
 
 ```bash
 python ../mascot-maker/scripts/publish.py out/things-mug.png --to public/things --sizes 240,480 --kb 40     # light WebP and the <img>

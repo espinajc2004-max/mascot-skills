@@ -1,6 +1,6 @@
 ---
 name: mascot-motion
-description: Make a mascot move, for a website or an app. Films out of Blender for everything that limbs do - waving, jumping, ringing, clapping, pulling, holding - as one light animated picture, and a small web puppet for looking at the pointer and talking. Use for animations, loops, loading and success states, reminders, hover and press reactions, reduced motion. Use mascot-ads for videos.
+description: Make a mascot move, for a website or an app. Films out of Blender for everything that limbs do - waving, jumping, ringing, clapping, pulling, holding - as one light animated picture, and a small web puppet for looking at the pointer and talking. Use for animations, loops, loading and success states, reminders, hover and press reactions, whole landing pages and hero sections with a mascot, matching light and dark versions, reduced motion. Use mascot-ads for videos.
 license: MIT
 ---
 
@@ -19,6 +19,9 @@ top of the rest. Everybody sees that it was laid on.
 | Only a flat picture exists, no recipe | the whole picture may breathe or hop, about its feet. Nothing else: say that a film needs the recipe |
 
 Not sure? A film.
+
+A whole landing page, or a first screen where he sits on a phone and is alive: [references/page.md](references/page.md). It has the order of the
+parts, the layers, his breath and his glance, three sizes, light and dark as one design, and how to do it for another product.
 
 ## 1. A film
 
@@ -50,6 +53,7 @@ moment, only what moves may be dark in the grey row, and nothing may be cut off.
 - A hand and what it holds: one joint, one number.
 - Sound, light and buzzing start at the hit, which the `.json` tells you, not when the film starts.
 - Every screen its own movement, one that only makes sense there.
+- What he holds goes where he looks, in every moment: `aim()`, and `--around` on the pose before you film it.
 
 ## 2. A puppet
 
@@ -150,6 +154,7 @@ way for each. Read the part you need.
 
 Open the page and see it with your own eyes, on a phone's width and on a wide one. Then once slowly: DevTools, Animations, 10 %.
 
+- **Light and dark next to each other:** is the light the only difference? The same hat, glasses, thing and pose in both.
 - **Does anything look laid on top?** An edge at a shoulder, a shade that stays behind, a prop that slides in the hand, one
   part that moves while the rest is stiff. Then it is not finished, whatever the reason is.
 - Before the script, and with `prefers-reduced-motion: reduce`, there is a whole, still mascot in the same place.

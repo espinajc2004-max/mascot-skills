@@ -67,7 +67,7 @@ Made by Claude Opus 5.6. JC, in the middle, came first. Everybody round him star
   <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/dilis/reminder-rings-still.webp" /><img src="examples/dilis/reminder-rings.webp" width="32%" alt="Dilis bangs two cymbals together. He gets ready, they meet, and all of him feels it" /></picture>
 </p>
 
-New: **Dilis**, a small fish in a plush shark suit, for a todo app. He pulls, skips and bangs as one body, because every moment of it is the whole of him, rendered. [How he moves](examples/dilis)
+**Dilis**, a small fish in a plush shark suit, for a todo app. He pulls, skips and bangs as one body, because every moment of it is the whole of him, rendered. [How he moves](examples/dilis#three-films)
 
 <p align="center">
   <img src="examples/mascot-claude/motion/kalaro.webp" width="32%" alt="Kalaro waves and jumps in a corn suit" />
@@ -169,6 +169,27 @@ Open a preview to see the mascot on a phone and in light and dark tabs. The smal
 
 For a sign, the palms sit behind the board and the fingertips curl around the edges. For a trophy, the thumb meets the fingers on the other side of the stem. [How to pose the hands](skills/mascot-maker/references/hands.md) · [Try the recipe](skills/mascot-maker/recipes/pip.py)
 
+## Turned to the side, and right from everywhere
+
+<p align="center">
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/dilis/hero-moves-still.webp" /><img src="examples/dilis/hero-moves.webp" width="45%" alt="Dilis sits on a turned phone in a straw hat, asleep, and fishes the download button. On the phone he floats in a swim ring" /></picture>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/kokak/moves-still.webp" /><img src="examples/kokak/moves.webp" width="33%" alt="Kokak, a green tree frog, sits on a turned phone and fishes. The words on the phone are live" /></picture>
+</p>
+
+New. A mascot who is turned and holds a tool used to be hit or miss: the picture looked fine from the camera, and his rod went somewhere else than he did. Now it is measured. The renderer says how many degrees a tool is away from where he looks, and `--around` shows him from the front, turned, from the side and from above.
+
+<img src="skills/mascot-maker/references/turned/aim.webp" width="100%" alt="Above, a frog who faces us holds his rod across the picture, 28 degrees past where he looks. Below, the rod goes where he looks, in all four views" />
+
+[How to turn anybody, with any tool](skills/mascot-maker/references/turned.md) · [The frog and his page](examples/kokak)
+
+## A phone with your app live on it
+
+<img src="skills/mascot-props/references/screens/others.webp" width="100%" alt="A frog fishes on a phone, a robot stands next to a tablet, a monster stands on a phone that looks to our right, and a whale in a hard hat looks at a monitor" />
+
+A phone, a tablet or a monitor out of Blender, turned as far as you like, with somebody on it or next to it. The screen is your real app or website, so its words stay sharp and it can move. [How it works](skills/mascot-props/references/screens.md)
+
+And the page round it: one world, one sentence for each part, a first screen that is alive, three sizes, light and dark as one design. [How a whole landing page was made](skills/mascot-motion/references/page.md)
+
 ## Things, not only characters
 
 The library includes [46 objects](skills/mascot-props/references/things.md) and [12 hats](skills/mascot-maker/references/library.md#hats). Pick an object, choose its colors and tell your AI how the mascot should hold it.
@@ -208,7 +229,7 @@ One picture becomes every size and shape: browser tabs, iPhone, Android, desktop
 
 No arm that was cut out and turned on top of a picture. Every moment is the whole mascot, rendered in Blender: one body, one fur, one light. The hair stays on the skin that it grows from and goes along with the arm. You get one light picture that moves by itself, on a website and in an app. [How it is done, with timing that works](skills/mascot-motion/references/films.md)
 
-What your AI has to look out for is written down as well: hands that really hold, arms that are not too long, eyes that do not wander, no picture used twice. Every line of it was sent back once. [Read the rules](skills/mascot-maker/references/rules.md)
+What your AI has to look out for is written down as well: hands that really hold, tools that go where he looks, arms that are not too long, eyes that do not wander, light and dark that match, no picture used twice. Every line of it was sent back once. [Read the rules](skills/mascot-maker/references/rules.md)
 
 ## Alive on your page, loud in your ads
 
@@ -393,6 +414,10 @@ Put it on the login page. It should look away while somebody types a password.
 ```
 
 ```text
+Now the landing page. It sits on a phone that is turned to the side, with our app on it, and brings the sign-up button. In light and dark.
+```
+
+```text
 We launch on Friday. Make a feed post, a story and a web banner with it.
 ```
 
@@ -433,18 +458,18 @@ Yes, and you may sell what you make with it.
 | Skill | What your AI can do with it |
 | --- | --- |
 | [mascot&#8209;maker](skills/mascot-maker/SKILL.md) | Design a mascot and render it, in every pose, mood and size |
-| [mascot&#8209;props](skills/mascot-props/SKILL.md) | Make things in the same look: 3D icons, rewards, hats, glasses, something to hold |
+| [mascot&#8209;props](skills/mascot-props/SKILL.md) | Make things in the same look: 3D icons, rewards, hats, glasses, something to hold, and phones, tablets and monitors with your app live on them |
 | [mascot&#8209;icons](skills/mascot-icons/SKILL.md) | Make the app icon, the favicon and every size of both |
-| [mascot&#8209;motion](skills/mascot-motion/SKILL.md) | Make it move: films out of Blender for websites and apps, and a small puppet that looks at the pointer. For plain HTML, React, Next.js, Vue, Svelte, Android and iOS |
+| [mascot&#8209;motion](skills/mascot-motion/SKILL.md) | Make it move: films out of Blender for websites and apps, a whole landing page with a first screen that is alive, and a small puppet that looks at the pointer. For plain HTML, React, Next.js, Vue, Svelte, Android and iOS |
 | [mascot&#8209;ads](skills/mascot-ads/SKILL.md) | Make posts, stories, banners, stickers and short films |
 
-[Presa](examples/presa), [Itik](examples/itik) and [Tugtog](examples/tugtog) show how a brief becomes a character. [Sindi, Buko and Pip](examples/mascot-gpt) show how the same recipe carries a character through poses, props, animation and app icons.
+[Presa](examples/presa), [Itik](examples/itik), [Tugtog](examples/tugtog) and [Kokak](examples/kokak) show how a brief becomes a character. [Sindi, Buko and Pip](examples/mascot-gpt) show how the same recipe carries a character through poses, props, animation and app icons.
 
 ## License
 
 [MIT](LICENSE), for the skills, the recipes and the pictures of every mascot and thing made for this project. Use them, change them, and sell what you make with them.
 
-JC and the small mascots of [jcportfolio.dev](https://www.jcportfolio.dev/) are the face of that site. Their pictures are only here to look at, and are not part of the license.
+JC and the small mascots of [jcportfolio.dev](https://www.jcportfolio.dev/) are the face of that site, and Dilis is the face of a todo app. Their pictures, also those in the guides under `skills/`, are only here to look at, and are not part of the license.
 
 The names and logos of the apps above belong to their owners. This project is not made or endorsed by them.
 

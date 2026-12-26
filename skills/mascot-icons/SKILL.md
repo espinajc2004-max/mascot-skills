@@ -26,6 +26,11 @@ One thing. No words: nobody can read them at this size.
 The render writes a small `.json` next to its picture that says where the face is. Keep them together, and the crop is
 right by itself. Prefer an expression with both eyes open. A wink or a closed smile can disappear at 16 pixels. Avoid the shadow from `--ground` and props across the face. If the only source is a photo or flattened graphic, check that it has real transparency before running the exporter. For an existing logo, keep its proportions and use `--fit whole`.
 
+**Which way he looks.** Straight at the viewer is the normal one: it stays readable at 16 pixels. If the brief wants a turned head, turn all of it, eyes, snout, ears and hat
+together, 20 to 30 degrees and no more, and let what trails lean back. If he holds something in the tile, it goes where he looks. Check the pose with `--around` of
+**mascot-maker** before you cut the icon out of it: at this size nobody can say what is wrong, they only see that something is. The light and the dark icon show the same
+head in the same pose. [Turned to the side, and where he points](../mascot-maker/references/turned.md)
+
 ## 2. On which colour
 
 ```bash

@@ -61,6 +61,9 @@ Then look at every size, not at one: `python <mascot-maker>/scripts/sheet.py ads
 - Can you read it at the size of a thumb? Squint: is it still the mascot and the headline?
 - Is every word whole, and none under what the app puts at the top and bottom of a story?
 - Does the mascot look at the words or at you, not out of the picture?
+- Does what he uses go where he looks? In a layout it is tempting to lay a rod, a brush or a megaphone where there is room for it. Turn all of him instead, and check with
+  `--around` of **mascot-maker**: [turned.md](../mascot-maker/references/turned.md).
+- A light and a dark version, or a left and a right one: same outfit, same thing, same pose. Never a flipped picture.
 - Is there one thing you could take off?
 
 ### Documentation and galleries

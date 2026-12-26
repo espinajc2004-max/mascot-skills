@@ -2,6 +2,7 @@
 
     python render.py recipes/duck.py --draft             a quick look (about 15 seconds)
     python render.py recipes/duck.py --final             the picture to use
+    python render.py recipes/duck.py --around            from the front, turned, from the side and from above, in one picture
     python render.py recipes/duck.py --moods             all of its moods, for stickers
     python render.py recipes/duck.py --taken-apart       in parts, for a mascot that moves on a page
     python render.py recipes/tugtog.py --film clash     a movement: every moment of it the whole mascot, through one camera
@@ -29,6 +30,7 @@ def arguments():
     a.add_argument("--final", action="store_true", help="big and clean")
     a.add_argument("--size", type=int, help="pixels along the longest side (draft 480, else 900, final 1600)")
     a.add_argument("--samples", type=int, help="draft 8, else 14, final 22: the denoiser does the rest, and more is only slower")
+    a.add_argument("--around", action="store_true", help="four small views in one picture: front, turned, side, above. The arrow on the ground is his front: nose, hands, what he holds and toes go the same way as it does, in all four")
     a.add_argument("--pose", help="a pose that the recipe knows; several with commas")
     a.add_argument("--mood", help="calm, cheer, happy, wow, wink, sleepy, sad, grumpy; several with commas")
     a.add_argument("--moods", action="store_true", help="every mood")
@@ -81,19 +83,31 @@ def main():
         if x not in MOODS:
             sys.exit(f"no mood is called {x!r}: {', '.join(MOODS)}")
 
-    def build(pose, mood, px, act=None, seen=None, detail=None):
+    said = set()
+
+    def build(pose, mood, px, act=None, seen=None, detail=None, view=None):
         m = Mascot(mood, o.taken_apart, detail or (0.42 if o.draft else 1.0), act, seen)
         try:
             r.build(m, pose)
+            if view:
+                arrow(m)
         except Exception as e:
             # Only where it went wrong in the recipe.
             at = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == r.__file__]
             sys.exit("".join(f"{pathlib.Path(f.filename).name}, line {f.lineno}: {f.line}\n" for f in at) + f"{type(e).__name__}: {e}")
-        m.finish(camera_at(o.turn, o.up), px)
+        m.finish(camera_at(*(view or (o.turn, o.up))), px)
         for n in m.notes:
-            print("NOTE", n, flush=True)
+            # Four views of one pose say most things four times, and that a rod is seen from its end is no news in the first one.
+            if not view or (n not in said and "camera" not in n and "from here" not in n):
+                print("NOTE", n, flush=True)
+                said.add(n)
         return m
 
+    if o.around:
+        if o.taken_apart or o.film:
+            sys.exit("--around is a look at one pose. Leave out --taken-apart and --film.")
+        around(o, out / f"{name}-around.png", poses[0], moods[0], build, Studio)
+        return
     if o.film:
         if o.taken_apart or o.blend or o.ground:
             sys.exit("--film makes whole pictures. Leave out --taken-apart, --blend and --ground.")
@@ -143,6 +157,43 @@ def main():
                     print(scene_file, flush=True)
             print(f"{file}  {s.size[0]} x {s.size[1]}  {m.hairs // 1000}k hairs, {built:.0f} s to build, {time.time() - t - built:.0f} s to render", flush=True)
             t = time.time()
+
+
+def arrow(m):
+    """On the ground, straight out of his face: his front. Whatever he uses goes the same way."""
+    import bpy
+    from mascot import corners, slab
+
+    low = min([0.0, *((o.matrix_world @ v.co).z for o in bpy.context.scene.objects if o.type == "MESH" for v in o.data.vertices)])
+    flat = slab(corners([(-0.13, 0), (0.13, 0), (0.13, 0.75), (0.40, 0.75), (0, 1.3), (-0.40, 0.75), (-0.13, 0.75)], 0.03), 0.05, (-0.45, 0.45, -0.05, 1.35), 0.02)
+    m.add(flat.turn(90, "x").move(0, -1.75, low - 0.06), "#e8243c", "flat", name="his-front")
+
+
+def around(o, file, pose, mood, build, Studio):
+    """Four views of one pose next to each other. Seen from the camera alone, a rod that lies across the picture looks fine;
+    from above everybody sees that it does not go where he looks."""
+    import numpy as np
+    from mascot.studio import read, write
+
+    size, t, shots, px = o.size or 420, time.time(), [], None
+    for turn, up in ((0, 8), (o.turn or 40, 8), (90, 0), (0, 88)):
+        m = build(pose, mood, 120, detail=0.3, view=(turn, up))
+        s = Studio(m, turn, up)
+        px = px or size / max(s.wide, s.high)
+        s.open(px, o.samples or 6, o.gpu)
+        s.shoot(file)
+        shots.append(read(file))
+    high, gap = max(a.shape[0] for a in shots), 14
+    row = np.ones((high + 2 * gap, sum(a.shape[1] + gap for a in shots) + gap, 4), np.float32)
+    row[..., :3] = (0.86, 0.92, 0.97)
+    x = gap
+    for a in shots:
+        h, w = a.shape[:2]
+        part = row[gap + (high - h) // 2 :][:h, x : x + w]
+        part[..., :3] = part[..., :3] * (1 - a[..., 3:]) + a[..., :3] * a[..., 3:]
+        x += w + gap
+    write(file, row)
+    print(f"{file}  front, turned {o.turn or 40:g}, side, above  {time.time() - t:.0f} s\nLook at the last one first: nose, hands, what he holds and toes go the way of the red arrow.", flush=True)
 
 
 def film(o, folder, name, f, pose, mood, size, samples, build, Studio):
