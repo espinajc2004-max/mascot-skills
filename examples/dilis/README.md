@@ -61,7 +61,7 @@ Nothing in these three was cut out and turned on top of a picture. Every moment 
 | **I keep count** | 12 | The rope is in the same scene as he is, so it goes behind him, over him and under him by itself. He is highest when it is under his feet |
 | **Reminder rings** | 6 | The two cymbals really meet, below his mouth. The hit stays for a quarter of a second, and it goes through all of him |
 
-The eyes of the suit always look at you. It is a costume, so only the fish inside changes his face.
+The eyes of the suit never look around. It is a costume, so only the fish inside changes his face, and when he is turned they turn with his head.
 
 How to make films like these: [Films: movement that comes out of Blender](../../skills/mascot-motion/references/films.md). A recipe with the same three kinds of movement, free to use: [tugtog.py](../../skills/mascot-maker/recipes/tugtog.py).
 
