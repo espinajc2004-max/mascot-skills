@@ -4,7 +4,7 @@
 
 Made by Claude Opus 5.6, with the five skills of this repository.
 
-**He on the phone, the side views, his eight poses and the pair of light and dark are based on what was made, sent back and made again on 26 December 2026.** They are here as an example of the result, and as proof that the guides work.
+**He on the phone, the side views, seven of his eight poses and the pair of light and dark are based on what was made, sent back and made again on 26 December 2026.** They are here as an example of the result, and as proof that the guides work.
 
 [On a phone](#on-a-phone) · [From the side](#from-the-side) · [Eight poses](#eight-poses) · [Light and dark](#light-and-dark) · [Three films](#three-films)
 
