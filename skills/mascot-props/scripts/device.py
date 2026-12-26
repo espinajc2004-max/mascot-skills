@@ -465,8 +465,8 @@ def lay(C, w, h, under=2.2):
     return f"matrix3d({t(a)}, {t(d)}, 0, {t(g)}, {t(b)}, {t(e)}, 0, {t(k)}, 0, 0, 1, 0, {t(c)}, {t(f)}, 0, 1)"
 
 
-PLAIN = """<div class="plain"><header><b>Today</b><i>9:41</i></header><p>2 of 5 done</p>
-        <ul><li class="done">Water the plants</li><li class="done">Send the report</li><li class="now">Review for the quiz</li><li>Buy rice and eggs</li><li>Read 10 pages</li></ul></div>"""
+# A stand-in until the real screen is there: a player, without a word, in the accent of the device.
+PLAIN = """<div class="plain"><div class="cover"></div><p></p><p></p><hr><nav><i></i><b></b><i></i></nav></div>"""
 
 
 def page(name, info, app):
@@ -481,7 +481,7 @@ def page(name, info, app):
         screen = PLAIN
     k = min(aw / 390, ah / 760)          # the plain screen is drawn for a phone
     more = "".join(f'\n    <img class="moment m{i}" src="{q["file"]}" alt="" style="left: {q["left"]:g}px; top: {q["top"]:g}px; width: {q["width"]:g}px; height: {q["height"]:g}px">' for i, q in enumerate(info["moments"], 1))
-    tip, line, long = info["points"].get("tip"), "", round(h * 0.30)
+    tip, line, long, accent = info["points"].get("tip"), "", round(h * 0.30), info.get("accent", "#ffb920")
     if tip:
         line = f'\n    <div class="line" style="left: {tip[0]:g}px; top: {tip[1]:g}px"><span></span><button type="button">Start</button></div>'
     return f"""<!doctype html>
@@ -494,10 +494,13 @@ def page(name, info, app):
   .stage {{ position: relative; width: {w}px; height: {h}px; margin: 40px }}
   .stage > img {{ position: absolute; left: 0; top: 0; width: {w}px; height: {h}px; max-width: none; pointer-events: none }}
   /* The app: always {aw} by {ah}, laid on the glass by the four corners out of {name}.json. */
-  .app {{ position: absolute; left: 0; top: 0; width: {aw}px; height: {ah}px; overflow: hidden; border-radius: {info["round"]:g}px; background: linear-gradient(#7cc6ee, #d9f0fd 46%, #f4fafe 46%); transform-origin: 0 0; transform: {info["css"]} }}
-  .plain {{ position: absolute; left: {(aw - 390 * k) / 2:g}px; top: 0; width: 390px; padding: 74px 26px 0; box-sizing: border-box; transform-origin: 0 0; transform: scale({k:g}) }}
-  .plain header {{ display: flex; justify-content: space-between; font-size: 46px }} .plain i {{ font-style: normal; font-size: 24px }} .plain p {{ margin: 6px 0 180px; font-size: 22px }}
-  .plain ul {{ list-style: none; margin: 0; padding: 0 }} .plain li {{ padding: 20px 22px; margin: 0 0 10px; border-radius: 24px; background: #fff; font-size: 21px }} .plain .done {{ opacity: 0.5; text-decoration: line-through }} .plain .now {{ background: #ffc845 }}
+  .app {{ position: absolute; left: 0; top: 0; width: {aw}px; height: {ah}px; overflow: hidden; border-radius: {info["round"]:g}px; background: linear-gradient({accent} 41%, #fbf7ef 41%); transform-origin: 0 0; transform: {info["css"]} }}
+  .plain {{ position: absolute; left: {(aw - 390 * k) / 2:g}px; top: 0; width: 390px; padding: 128px 46px 0; box-sizing: border-box; transform-origin: 0 0; transform: scale({k:g}) }}
+  .plain .cover {{ height: 298px; border-radius: 48px; background: radial-gradient(circle, #fbf7ef 24px, {accent} 25px 56px, #17324f 57px 74px, #21466d 75px 92px, #17324f 93px 110px, #2b5a89 111px) }}
+  .plain p {{ width: 210px; height: 26px; margin: 40px auto 0; border-radius: 13px; background: #17324f }} .plain p + p {{ width: 130px; height: 18px; margin-top: 14px; opacity: 0.3 }}
+  .plain hr {{ height: 10px; margin: 40px 0; border: 0; border-radius: 5px; background: linear-gradient(90deg, #17324f 38%, #ddd5c6 38%) }}
+  .plain nav {{ display: flex; justify-content: center; align-items: center; gap: 28px }} .plain i {{ width: 52px; height: 52px; border-radius: 50%; background: #e9e1d2 }}
+  .plain nav b {{ width: 86px; height: 86px; border-radius: 50%; background: {accent}; display: grid; place-items: center }} .plain nav b::before {{ content: ""; margin-left: 7px; border: 15px solid transparent; border-left: 24px solid #17324f; border-right: 0 }}
   /* He never moves in parts. These are whole pictures of him that come and go over the first one, on one clock: three breaths, then a look. */
   .stage > .moment {{ opacity: 0 }}
   .stage > .m1 {{ animation: breathe 14s ease-in-out infinite }}
@@ -526,7 +529,7 @@ def arguments():
     size = lambda s: tuple(int(k) for k in s.lower().split("x"))
     a.add_argument("what", nargs="?", choices=tuple(DEVICES), default="phone", help="default: phone")
     a.add_argument("--yaw", type=float, default=-22, help="how far it is turned: minus looks to our left, plus to our right, 0 at us (default -22)")
-    a.add_argument("--app", help="what is on the screen in the preview: a page or a picture, as seen from the folder of --out")
+    a.add_argument("--app", help="what is on the screen in the preview: a page or a picture, as seen from the folder of --out (default: a player without words)")
     a.add_argument("--page", help="render nothing: write the page again from this NAME.json, for another --app")
     a.add_argument("--app-size", type=size, help="the size that the app is made for (phone 390x844, tablet 834x1194, monitor 1440x900)")
     a.add_argument("--wide", type=float, help="how wide the screen is on the page, in css px, before it is turned (phone 300, tablet 420, monitor 680)")
@@ -581,7 +584,7 @@ def main():
     many = getattr(r, "MOMENTS", [{}]) if r and not o.still else [{}]
     H = o.app_size[1] / 100
     view, seen, first, t = View(o, 24.0 * max(o.app_size) / 844, H * (0.60 if r and o.at == "top" else 0.50)), {}, None, time.time()
-    info = dict(name=name, moments=[])
+    info = dict(name=name, accent=o.accent, moments=[])
     for i, act in enumerate(many):
         m, s, C, round_, points = scene(o, r, dict(act), seen, view)
         for n in m.notes:

@@ -1,21 +1,21 @@
 # A whole page with a mascot, and a first screen that is alive
 
-How a landing page with a mascot is built, from the first idea to the last check. The example is the page of
-[Dilis](../../../examples/dilis), a todo app, made on 26 December 2026. **Take the order and the rules, not the sea.** Your product has
-a world of its own, and [For another product](#for-another-product) shows how to find it.
+How a landing page with a mascot is built, from the first idea to the last check. All of it comes from a page that was made, sent back and
+made again on 26 December 2026. [Dilis](../../../examples/dilis) and [Kokak](../../../examples/kokak) stand here for your mascot. **Take the order
+and the rules, not the sea.** Your product has a world of its own, and [For another product](#for-another-product) shows how to find it.
 
 [One world](#one-world) · [One sentence for each part](#one-sentence-for-each-part) · [The first screen, in layers](#the-first-screen-in-layers) ·
 [He is alive](#he-is-alive) · [Three sizes](#three-sizes-three-compositions) · [Shown together, made together](#shown-together-made-together) ·
 [Buttons](#buttons-out-of-blender-words-out-of-the-page) · [A film](#a-film-on-the-page) · [Sent back](#sent-back) · [Weight](#weight) ·
 [For another product](#for-another-product) · [The check](#the-check)
 
-![The first screen: a big headline on the left, an island over a reef, and on the right a phone turned to the left. The mascot sits on it, and the download button hangs from his fishing rod](page/hero.webp)
+![He sits on a phone that is turned to our left, in a straw hat, and fishes. The button hangs from his rod](page/hero.webp)
 
 ## One world
 
 Before the first section, three answers in one sentence each: **who is he, where does he live, what does he do all day?** Every picture on the
-page then comes out of that place, under the same light. Dilis is a small fish. So the first screen is an island over a reef, the phones stand in
-sand, the dark theme is the deep sea with a submarine, the download is a treasure chest, and at the end he floats away and waves.
+page then comes out of that place, under the same light. For a small fish that is an island over a reef, sand to stand things in, the deep sea at
+night, a submarine, a treasure chest. For a baker it is flour and an oven.
 
 A page whose parts each have a look of their own reads as a template with a mascot stuck on it.
 
@@ -27,25 +27,26 @@ A page whose parts each have a look of their own reads as a template with a masc
 
 A part has one sentence, one picture and one movement. If it needs two sentences, it is two parts. He has another pose in each.
 
-| Part | What it has to do | Ours |
+| Part | What it has to do | What he does there, for example |
 | --- | --- | --- |
-| First screen | say what it is, show the app, one button | "Small fish. Big plans." He sits on the phone and fishes the button |
-| Film | a story, 30 to 40 seconds, not a list of functions | a poster with a play button. He stands next to it twice: with a clapperboard and with popcorn |
-| The idea | what nobody else has | "Every todo gets a start and an end." Two posters, and he bangs his cymbals at both |
-| The app | real screens, live | "One app. Four places." One phone that folds out in four |
-| When the app is closed | show where it still works | "He rings, even when the app is closed." Three phones in the sand |
-| A surprise | something to press | "Lights off." His submarine shines over the phone, and the app turns to the light theme where the light falls |
-| What people share | make them want one | "Show what you did." He has a camera, and the pictures hang from a line that is tied to his fin |
-| The button again | the same button, one more reason | "Take him home." He comes out of a treasure chest |
-| The end | a goodbye, a link, a name | "See you tomorrow." He floats in his swim ring and waves |
+| First screen | say what it is, show the app, one button | sits on the phone and fishes for the button |
+| Film | a story, 30 to 40 seconds, not a list of functions | stands next to it twice: with a clapperboard and with popcorn |
+| The idea | what nobody else has | makes it heard: he bangs two cymbals |
+| The app | real screens, live | steps back. Here people look at the app |
+| A surprise | something to press | drives a submarine, and where its lamp shines the dark theme turns light |
+| Sharing | make them want one | takes the picture |
+| The button again | the same button, one more reason | comes out of a treasure chest |
+| Goodbye | a last word, a link, a name | floats away and waves |
 
-![Four of the parts: the film with him on both sides, three phones in the sand, the submarine that lights up the phone, and the goodbye](page/parts.webp)
+![One mascot, eight poses: he fishes, claps a film open, watches it with popcorn, bangs two cymbals, drives a submarine, takes a picture, comes out of a treasure chest and waves in a swim ring](page/poses.webp)
+
+The same one in all of them: one suit, one face, one light. Only what he does is new.
 
 What does not say anything goes: three steps like "1 download, 2 install, 3 open" were left out, everybody knows them.
 
 ## The first screen, in layers
 
-![The same first screen taken apart: the place, the live screen, the mascot on the phone, the sand before it, and the button that hangs from his rod](page/layers.webp)
+![The page of a frog taken apart: the app on the glass, he and the phone, a breath and a look over it, what he brings, and all of it together](page/layers.webp)
 
 From the back to the front:
 
@@ -54,7 +55,7 @@ From the back to the front:
 | 1 | The place | one render for each size of page, calm where the words go | no |
 | 2 | Small life | fish, each a picture of its own | drifts |
 | 3 | The words | a real `<h1>`, a line, a menu | no |
-| 4 | The app | live HTML at 390 by 844, laid on the glass. See [screens.md](../../mascot-props/references/screens.md) | the one on the screen bobs |
+| 4 | The app | live HTML at 390 by 844, laid on the glass. See [screens.md](../../mascot-props/references/screens.md) | what it does by itself |
 | 5 | He on the phone | **one** render of both, clear where the glass is | see below |
 | 6 | The ground before it | a strip of the place, over the foot of the phone, so that it stands | no |
 | 7 | What he brings | the line, the hook, the button. It hangs from a point that the render gives: `points.tip` | swings |
@@ -73,7 +74,7 @@ Nothing of him is cut out and turned. **Whole pictures of him, rendered by the s
 | He breathes | the whole of him a second time, breathed in: 1.4 % taller, the fin 2 degrees back | `opacity` 0 to 1 to 0, 3.6 s, three breaths |
 | He looks who is there | only his open eyes, a third one | on and off in one step, twice, after the third breath |
 | What he holds | the line, the hook and the button in one `<div>`, turned about the tip of the rod | -1.3 to 1.5 degrees, 2.8 s, there and back |
-| The one on the screen | a whole picture | 5 px up and down, 1.2 degrees, 2.6 s |
+| Somebody on the screen, if there is one | a whole picture, turned like the phone | 5 px up and down, 1.2 degrees, 2.6 s |
 | Small life | each fish | 7 to 9 px, 2.1 to 3 s, every one with a time of its own |
 
 ```css
@@ -99,16 +100,14 @@ this CSS.
 
 ## Three sizes, three compositions
 
-A picture that is made smaller is not a layout for a phone. Render the place once for each size, and let him and the phone go where the room is.
-
-![The same part twice. On a wide screen the submarine shines to the side. On a phone it is above the phone and shines down](page/sizes.webp)
+A picture that is made smaller is not a layout for a phone. Render the place once for each size, and let him and the device go where the room is.
 
 | | 1440 | 834 | 390 |
 | --- | --- | --- | --- |
-| First screen | words left, he and the phone right | words above, the phone below on the right, the reef on the left | words above, the phone in the middle, the button before it |
-| Lights off | the submarine left, its light goes right, over the phone | the same, closer | the submarine is **above** the phone and its lamp shines down |
-| Film | he stands left and right of it | the same, smaller | he stands at its two lower corners |
-| Three phones | side by side | two, and one below them | one under the other |
+| First screen | words left, he and the phone right | words above, the phone below on the right | words above, the phone in the middle, the button before it |
+| A lamp that shines on something | from the side | the same, closer | from **above**: there is no room at the side |
+| Two of him, left and right of a thing | level with its middle | the same, smaller | at its two lower corners |
+| Three things | side by side | two, and one below them | one under the other |
 
 - On a phone the headline gets smaller before he does, so that his fin has room.
 - He is level with what he stands next to: his feet and the lower edge of the cards are one line.
@@ -177,7 +176,7 @@ The picture for a shared link is a design of its own: 1200 by 630, the headline,
 
 ## Weight
 
-What the first screen of the example weighs on a desktop: the place 126 KB, the sand 11, he and the phone 262, the breath 55, the eyes 2, the button with its states 80. All of it is WebP
+What such a first screen weighs on a desktop: the place 126 KB, the sand 11, he and the phone 262, the breath 55, the eyes 2, the button with its states 80. All of it is WebP
 at twice its size on the page.
 
 - The place and he: `fetchpriority="high"`, no `loading="lazy"`. Everything further down: `loading="lazy"`.

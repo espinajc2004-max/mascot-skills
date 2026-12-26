@@ -4,27 +4,15 @@
 
 Made by Claude Opus 5.6, with the five skills of this repository.
 
-**His landing page, the side views and the pair of light and dark are based on what was made, sent back and made again on 26 December 2026.** They are here as an example of the result, and as proof that the guides work.
+**He on the phone, the side views, his eight poses and the pair of light and dark are based on what was made, sent back and made again on 26 December 2026.** They are here as an example of the result, and as proof that the guides work.
 
-[His landing page](#his-landing-page) · [From the side](#from-the-side) · [Light and dark](#light-and-dark) · [Three films](#three-films)
+[On a phone](#on-a-phone) · [From the side](#from-the-side) · [Eight poses](#eight-poses) · [Light and dark](#light-and-dark) · [Three films](#three-films)
 
-## His landing page
+## On a phone
 
-<p>
-  <picture><source media="(prefers-reduced-motion: reduce)" srcset="hero-moves-still.webp" /><img src="hero-moves.webp" width="40%" alt="The first screen. Dilis sits on a phone in a straw hat, asleep, and fishes. He breathes, he opens his eyes for a moment, and the download button swings on his line. On the phone he floats in a swim ring" /></picture>
-  <img src="../../skills/mascot-motion/references/page/hero.webp" width="58%" alt="All of the first screen: Small fish. Big plans. An island over a reef, and Dilis on a phone that is turned to the left" />
-</p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="hero-moves-still.webp" /><img src="hero-moves.webp" width="46%" alt="Dilis sits on a turned phone in a straw hat, asleep, and fishes. He breathes, he opens his eyes for a moment, and the button swings on his line. On the phone he floats in a swim ring" /></picture>
 
-He sits on a real phone whose screen is live, and what he does brings the button. Nothing of him was cut out: three whole pictures of him come and go over each other.
-
-<img src="../../skills/mascot-motion/references/page/layers.webp" width="98.5%" alt="The first screen taken apart: the place, the live app, he on the phone, the ground, what he brings, and all of it together" />
-
-<p>
-  <img src="../../skills/mascot-motion/references/page/parts.webp" width="68%" alt="Four parts of the page: the film with him on both sides, three phones in the sand, his submarine that lights up the phone, and the goodbye" />
-  <img src="pages.webp" width="27%" alt="The whole page three times: 1440, 390 and 834 wide" />
-</p>
-
-How to build one, for any product: [A whole page with a mascot](../../skills/mascot-motion/references/page.md).
+What he does brings the button. Nothing of him was cut out: three whole pictures of him come and go over each other. [How he breathes and looks](../../skills/mascot-motion/references/page.md#he-is-alive)
 
 ## From the side
 
@@ -38,6 +26,12 @@ Five rounds, because each time something of him still faced us. Now it is one nu
 </p>
 
 What leans, leans back. And neighbours look at the one in the middle. All of it, for any mascot and any thing in his hand: [Turned to the side, and where he points](../../skills/mascot-maker/references/turned.md). The same with a mascot that you may use: [Kokak](../kokak).
+
+## Eight poses
+
+<img src="../../skills/mascot-motion/references/page/poses.webp" width="98.5%" alt="He fishes, claps a film open, watches it with popcorn, bangs two cymbals, drives a submarine, takes a picture, comes out of a treasure chest and waves in a swim ring" />
+
+One pose for each part of a page, and none of them twice. The suit, the face and the light stay the same, so it is always him. How to plan such a page, for any product: [A whole page with a mascot](../../skills/mascot-motion/references/page.md).
 
 ## Light and dark
 

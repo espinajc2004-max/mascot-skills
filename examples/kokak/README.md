@@ -18,7 +18,7 @@ On the left the finished page. The words on the phone are HTML, the frog and the
 <python> ../mascot-props/scripts/device.py --on recipes/kokak.py --final
 ```
 
-Open [kokak-phone.html](kokak-phone.html) in a browser and copy from it: the order of the layers, the `matrix3d` that lays the app on the glass, the breath, the glance and the line are all in it. It needs the pictures next to it.
+Open [kokak-phone.html](kokak-phone.html) in a browser and copy from it: the order of the layers, the `matrix3d` that lays the app on the glass, the breath, the glance and the line are all in it. It needs the pictures next to it. The list on its screen is only a stand-in: put your own screen there with `--app`.
 
 | Has a front | Turned by |
 | --- | :---: |

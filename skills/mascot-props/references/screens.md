@@ -19,7 +19,7 @@ Four prompts, one script. Who is there, what he does, which device, which side a
 ```
 
 `<python>` is the Python out of the render command that `doctor.py` of **mascot-maker** prints. `--draft` takes 10 to 25 seconds, `--final` two to
-four minutes on two cores.
+four minutes on two cores. Without `--app` there is a player without words on the glass, in your `--accent`: a stand-in, until your screen is there.
 
 | The prompt says | Options |
 | --- | --- |
@@ -107,7 +107,7 @@ function lay(C, w, h) {
 | Turned, and the thick side is on the wrong edge | It looks to our left: we see its **right** edge. device.py cannot get this wrong, a sketch in CSS does |
 | Metal that looks like grey plastic | It has something to show: light above, dark below, and a long bright strip on the side that we see |
 | Corners like a circle | A little squarer than a circle |
-| Four phones in a row, all of them the same | One thing that nobody else has: a phone that folds out in four, or one that is shut and still says the time |
+| Four phones in a row, all of them the same | One thing that nobody else has: a phone that folds out, one that is shut and still shows something |
 | The outer phones look out of the picture | They look at the one in the middle. See [Two or more](../../mascot-maker/references/turned.md#two-or-more) |
 
 ## What it stands in
